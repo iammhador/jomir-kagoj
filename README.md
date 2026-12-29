@@ -1,15 +1,15 @@
 # জমির কাগজ · Jomir Kagoj
 
-A free, offline Android app that helps families in Bangladesh keep the papers of their land, house, flat and shop in one place, see which paper is missing, and understand each paper in simple words.
+A free, offline Android app that helps families in Bangladesh keep the papers of their land, house, flat and shop in one place, see which paper is still to add, and understand each paper in simple words.
 
 **এই অ্যাপ সরকারি নয়। This is not a government app.** It does not check government records.
 
 > **Status: test version.** Not in any app store yet. The land rules in the app are a draft: each one has a source, but no lawyer has checked them. Please do not rely on them for a legal decision.
 
 <p>
-  <img src="docs/screens/home.webp" width="19%" alt="Home: every property with its missing papers">
+  <img src="docs/screens/home.webp" width="19%" alt="Home: every property and how many papers are still to add">
   <img src="docs/screens/add.webp" width="19%" alt="Adding a shop by tapping pictures">
-  <img src="docs/screens/papers.webp" width="19%" alt="The papers of a house, one missing">
+  <img src="docs/screens/papers.webp" width="19%" alt="The papers of a house, one not added yet">
   <img src="docs/screens/term.webp" width="19%" alt="A sale deed explained in simple Bangla">
   <img src="docs/screens/reminders.webp" width="19%" alt="Reminders for land tax and a trade licence">
 </p>
@@ -20,10 +20,10 @@ The names and papers in these pictures are invented.
 
 জমি, বাড়ি, ফ্ল্যাট আর দোকানের কাগজ এক জায়গায় রাখার একটি ফ্রি অ্যাপ।
 
-- কোন কাগজ আছে আর কোনটি নেই, ছবি দেখে বোঝা যায়।
+- কোন কাগজ আছে আর কোনটি রাখা বাকি, ছবি দেখে বোঝা যায়।
 - প্রতিটি কাগজ কী, কোথায় পাওয়া যায় আর হারালে কী করতে হয়, সহজ বাংলায় লেখা আছে।
 - খাজনা বা দলিল নিবন্ধনের শেষ তারিখ মনে করিয়ে দেয়।
-- ইন্টারনেট, অ্যাকাউন্ট বা বিজ্ঞাপন নেই। সব কিছু শুধু আপনার ফোনে থাকে।
+- ইন্টারনেট, অ্যাকাউন্ট বা বিজ্ঞাপন নেই। আপনি নিজে না পাঠালে বা বাইরে ব্যাকআপ না রাখলে, কিছু ফোনের বাইরে যায় না।
 
 ## What it does
 

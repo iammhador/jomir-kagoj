@@ -98,6 +98,8 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
             try { val ids = dao.attachmentIds().toSet(); if (ids.isNotEmpty() && !prefs.value.dataDamaged) app.vault.sweep(ids) } catch (e: Exception) { }
         }
     }
+    /** The property whose page should say how to take a photo (from the simple start page). */
+    var photoHint by mutableStateOf<String?>(null)
     fun checkReminders() { viewModelScope.launch(Dispatchers.Default) { app.reminders.check() } }
     fun wentAway() { leftAt = SystemClock.elapsedRealtime() }
     override fun onCleared() { voice.close() }
@@ -126,7 +128,15 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
             }.join(); adding = false
         }
     }
-    fun saveProperty(p: Property, then: () -> Unit) = change(then) { dao.save(p.copy(updatedAt = System.currentTimeMillis())) }
+    fun saveProperty(p: Property, then: () -> Unit) = change(then) {
+        val old = dao.propertiesNow().firstOrNull { it.id == p.id }
+        dao.save(p.copy(updatedAt = System.currentTimeMillis()))
+        // A reminder whose rule was right for the old answers, and is not for the new ones, would now say something wrong.
+        if (old != null) dao.remindersNow().filter { it.propertyId == p.id && it.remind && !it.done }.forEach { r ->
+            val rule = content.deadlines.firstOrNull { it.id == r.rule } ?: return@forEach
+            if (rule.fits(old.kind, old.how, old.area) && !rule.fits(p.kind, p.how, p.area)) { dao.save(r.copy(remind = false, updatedAt = System.currentTimeMillis())); message = R.string.reminder_switched_off }
+        }
+    }
     fun deleteProperty(id: String) = change({ tab(Go.HOME) }) {
         val ids = dao.papersOf(id).map { it.id }.toSet(); val f = dao.attachmentsNow().filter { it.paperId in ids }.map { it.id }
         dao.deleteProperty(id); f.forEach(app.vault::delete)

@@ -13,6 +13,7 @@ import io.github.iammhador.jomirkagoj.MainActivity
 import io.github.iammhador.jomirkagoj.R
 import io.github.iammhador.jomirkagoj.domain.daysLeft
 import io.github.iammhador.jomirkagoj.reminders.Reminders
+import io.github.iammhador.jomirkagoj.reminders.upcoming
 import kotlinx.coroutines.*
 import java.time.LocalDate
 
@@ -30,7 +31,7 @@ class NextDateWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             Reminders.refreshWidgetAtMidnight(app)
             val c = ContextCompat.getContextForLanguage(app)
-            val r = app.db.dao().remindersNow().filter { it.remind && !it.done }.minByOrNull { it.due }
+            val r = app.db.dao().remindersNow().filter { it.remind && !it.done }.map { it.upcoming(LocalDate.now(), app.settings.now.offsets) }.minByOrNull { it.due }
             val v = RemoteViews(app.packageName, R.layout.widget_next)
             v.setTextViewText(R.id.title, if (r == null) c.getString(R.string.no_reminders) else Reminders.daysText(c, daysLeft(r.due, LocalDate.now())))
             v.setTextViewText(R.id.detail, r?.title ?: c.getString(R.string.app_name))

@@ -94,6 +94,16 @@ class DeviceTest {
         app.settings.update { it.copy(minuteOfDay = 540) }
     }
 
+    @Test fun aNotificationIsTakenAwayWhenItsReminderIsDone() = runBlocking {
+        app.settings.update { it.copy(minuteOfDay = 0) }; fill(0)
+        val m = app.getSystemService(NotificationManager::class.java)
+        app.reminders.check(); Thread.sleep(700); assertEquals(1, m.activeNotifications.size)
+        app.reminders.check(); Thread.sleep(700); assertEquals("still there", 1, m.activeNotifications.size)
+        dao.save(dao.remindersNow().single().copy(done = true)); app.reminders.check(); Thread.sleep(700)
+        assertEquals(0, m.activeNotifications.size)
+        app.settings.update { it.copy(minuteOfDay = 540) }
+    }
+
     @Test fun unreadablePhotoIsReportedNotHidden() {
         val (_, _, files) = fill(2); app.vault.file(files[0].first).writeBytes(ByteArray(50))
         val m = app.backups.make(pw.toCharArray()); assertEquals(1, m.missing); m.file.delete()

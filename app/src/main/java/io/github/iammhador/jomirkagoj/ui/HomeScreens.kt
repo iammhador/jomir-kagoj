@@ -108,6 +108,8 @@ fun HomeScreen(vm: AppViewModel) {
             }
         }
         Column(Modifier.padding(16.dp, 14.dp, 16.dp, 120.dp).navigationBarsPadding(), Arrangement.spacedBy(12.dp)) {
+            BackupRisk(vm)
+            if (d.reminders.any { it.remind && !it.done }) RemindRisk(vm)
             // The last tile always adds a new one, so no place in the grid stays empty for long.
             val cells: List<Triple<Property, Wanted, Pair<Int, Int>>?> = rows.filter { it != hero } + null
             cells.chunked(if (bigText()) 1 else 2).forEach { pair ->
@@ -146,10 +148,11 @@ fun PropertyTile(p: Property, w: Wanted, n: Pair<Int, Int>, modifier: Modifier, 
 private fun EasyScreen(vm: AppViewModel) {
     val prefs by vm.prefs.collectAsStateWithLifecycle(); val title = stringResource(R.string.easy_title)
     val names = listOf(R.string.easy_see, R.string.easy_photo, R.string.easy_tax, R.string.easy_send).map { stringResource(it) }
-    fun pick(why: String) { val l = vm.data.value.properties; if (l.size == 1) vm.open(if (why == "send") Go.share(l[0].id) else Go.property(l[0].id)) else vm.open(Go.pick(why)) }
+    fun pick(why: String) { vm.photoHint = null; val l = vm.data.value.properties; if (l.size == 1) { if (why == "photo") vm.photoHint = l[0].id; vm.open(if (why == "send") Go.share(l[0].id) else Go.property(l[0].id)) } else vm.open(Go.pick(why)) }
     Column(Modifier.semantics { paneTitle = title }.fillMaxSize().background(Color.White).verticalScroll(rememberScrollState()).safeDrawingPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "easy", title + " " + names.joinToString("। ")) }
         if (prefs.dataDamaged) Damaged(vm)
+        BackupRisk(vm); val d by vm.data.collectAsStateWithLifecycle(); if (d.reminders.any { it.remind && !it.done }) RemindRisk(vm)
         Big("deed", names[0], "red") { pick("see") }
         Big("camera", names[1], "blue") { pick("photo") }
         Big("dakhila", names[2], "green") { vm.tab(Go.REMINDERS) }
@@ -169,6 +172,6 @@ fun PickPropertyScreen(vm: AppViewModel, why: String) {
     Page(vm, stringResource(R.string.which_property), d.properties.joinToString("। ") { it.name }) {
         if (d.properties.isEmpty()) { Text(stringResource(R.string.empty_text), style = MaterialTheme.typography.bodyLarge); MainButton(stringResource(R.string.add_new), icon = R.drawable.ic_plus) { vm.swap(Go.ADD) } }
         d.properties.forEach { p -> val w = remember(p) { vm.content.wanted(p.kind, p.how, p.area) }
-            PropertyTile(p, w, d.count(p, w), Modifier.fillMaxWidth()) { vm.swap(if (why == "send") Go.share(p.id) else Go.property(p.id)) } }
+            PropertyTile(p, w, d.count(p, w), Modifier.fillMaxWidth()) { if (why == "photo") vm.photoHint = p.id; vm.swap(if (why == "send") Go.share(p.id) else Go.property(p.id)) } }
     }
 }

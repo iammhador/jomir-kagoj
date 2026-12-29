@@ -30,7 +30,7 @@ lock_app|অ্যাপে তালা দিন|Lock the app
 lock_app_text|ফোনের পিন, প্যাটার্ন বা আঙুলের ছাপ দিয়ে খুলবে|Opens with your phone\'s PIN, pattern or fingerprint
 lock_none|ফোনে কোনো লক নেই। আগে ফোনে লক দিন, পরে সেটিংস থেকে অ্যাপেও তালা দিতে পারবেন।|This phone has no screen lock. Set one first, then you can lock the app in Settings.
 error_no_lock|আগে ফোনের সেটিংসে স্ক্রিন লক দিন|Set a screen lock in your phone\'s settings first
-first_text|জমি, বাড়ি, ফ্ল্যাট আর দোকানের সব কাগজ এক জায়গায় রাখুন। কোন কাগজটি নেই, তা সহজে দেখুন। সব কিছু শুধু এই ফোনেই থাকে।|Keep the papers of your land, house, flat and shop in one place. See easily which paper is missing. Everything stays on this phone.
+first_text|জমি, বাড়ি, ফ্ল্যাট আর দোকানের সব কাগজ এক জায়গায় রাখুন। কোন কাগজ বাকি, তা সহজে দেখুন। আপনি নিজে না পাঠালে কোনো কাগজ এই ফোনের বাইরে যায় না।|Keep the papers of your land, house, flat and shop in one place. See easily which paper is still to add. No paper leaves this phone unless you send it.
 not_government|এই অ্যাপ সরকারি নয়।|This is not a government app.
 easy_mode|সহজ মোড|Easy mode
 easy_mode_text|শুরুতে শুধু চারটি বড় ছবি থাকবে|The first screen shows only four big pictures
@@ -42,7 +42,7 @@ empty_title|কোনো কাগজ যোগ করা হয়নি|No pap
 empty_text|আপনার জমি, বাড়ি, ফ্ল্যাট বা দোকান যোগ করুন। কী কী কাগজ লাগে, আমরা দেখিয়ে দেব।|Add your land, house, flat or shop. We will show which papers it needs.
 add_new|নতুন যোগ করুন|Add new
 all_there|তালিকার সব দরকারি কাগজ আছে|All needed papers on the list are here
-n_missing|%1$sটি কাগজ নেই|%1$s missing
+n_missing|%1$sটি কাগজ রাখা বাকি|%1$s still to add
 no_needed|তালিকা দেখুন|See the list
 not_covered_short|আলাদা নিয়মের এলাকা|Area with separate rules
 easy_title|কী করতে চান?|What do you want to do?
@@ -54,7 +54,7 @@ easy_leave|সাধারণ মোডে ফিরুন|Back to normal mode
 which_property|কোনটি?|Which one?
 what_is_it|এটা কী?|What is it?
 how_got|কীভাবে পেয়েছেন?|How did you get it?
-how_hold|দোকানটি আপনার কাছে কীভাবে আছে?|How do you hold the shop?
+how_hold|দোকানটি কীভাবে নিয়েছেন?|How did you get the shop?
 kind_land|জমি|Land
 kind_house|বাড়ি|House
 kind_flat|ফ্ল্যাট|Flat
@@ -65,7 +65,7 @@ how_gift|দান বা হেবা|Gift
 how_exchange|বদল করে|Exchanged
 how_govt|সরকার থেকে|From the government
 how_unknown|জানি না|I don\'t know
-how_owned|নিজের কেনা|I own it
+how_owned|আমি কিনেছি|I bought it
 how_rented|ভাড়া|Rented
 how_possession|পজেশন|Possession
 how_public|সরকারি বরাদ্দ|Public allotment
@@ -78,7 +78,7 @@ say_gift|দান হিসেবে|as a gift
 say_exchange|বদল করে|by exchange
 say_govt|সরকারের কাছ থেকে|from the government
 say_unknown|জানি না|I don\'t know
-say_owned|আমার নিজের|is my own
+say_owned|আমি কিনেছি|is one I bought
 say_rented|আমি ভাড়া নিয়েছি|is rented by me
 say_possession|আমি পজেশনে নিয়েছি|is held by possession
 say_public|সরকারি বরাদ্দে পাওয়া|was allotted by a public body
@@ -102,17 +102,17 @@ add_paper|অন্য কাগজ যোগ করুন|Add another paper
 paper_name|কাগজের নাম|Name of the paper
 other_paper|অন্য কাগজ|Other paper
 own_paper_text|এই কাগজটি আপনি নিজে যোগ করেছেন।|You added this paper yourself.
-missing_are|যা নেই:|Missing:
-missing_long|এই কাগজটি নেই|This paper is missing
+missing_are|যা রাখা বাকি:|Still to add:
+missing_long|এখনও রাখা হয়নি|Not added yet
 unsure_long|আছে কি না, নিশ্চিত নই|Not sure if we have it
 photo_of|%1$s: ছবি তুলুন|Take a photo of: %1$s
 n_photos|%1$sটি ছবি বা ফাইল|Photos or files: %1$s
-no_photo|ছবি নেই|No photo
+no_photo|ছবি নেই, শুধু নাম যাবে|No photo, only the name will be sent
 not_covered|রাঙামাটি, খাগড়াছড়ি ও বান্দরবানে জমির নিয়ম আলাদা। এই অ্যাপ সেই নিয়ম এখনও জানে না। আপনার যা কাগজ আছে, এখানে রাখতে পারেন। নিয়ম জানতে স্থানীয় অফিস বা আইনজীবীর কাছে যান।|Land rules are different in Rangamati, Khagrachhari and Bandarban. This app does not know those rules yet. You can still keep your papers here. For the rules, ask the local office or a lawyer.
 weak_list|এই তালিকা পুরো নিশ্চিত নয়। অফিস বা আইনজীবীর কাছে জেনে নিন।|We are not fully sure about this list. Please confirm with the office or a lawyer.
 advice|এই অ্যাপ শুধু কাগজ গুছিয়ে রাখে ও সহজ করে বোঝায়। কাগজ আসল কি না বা মালিক কে, তা বলে না। এটি আইনি পরামর্শ নয়।|This app only keeps papers in order and explains them simply. It does not say if a paper is genuine or who the owner is. It is not legal advice.
-story|এটা কীভাবে আমাদের হলো|How it became ours
-story_text|আগে কার ছিল, তারপর কার হলো, পরপর লিখে রাখুন|Write down who had it first, and who came next
+story|আগে কার ছিল, পরে কার কাছে এলো|Who had it before, and who came next
+story_text|প্রথম থেকে একজন একজন করে লিখে রাখুন|Write them down one by one, from the first
 story_empty|আগে কার ছিল, তা দিয়ে শুরু করুন। তারপর একে একে লিখুন কার কাছে গেল। বড়দের জিজ্ঞেস করে লিখে রাখুন।|Start with the first owner you know of. Then add who got it next. Ask the elders and write it down.
 story_add|একজনের নাম যোগ করুন|Add a person
 story_step|এই ধাপে কে ছিলেন?|Who was it at this step?
@@ -209,31 +209,30 @@ reminder|রিমাইন্ডার|Reminder
 reminder_off|মনে করানো বন্ধ|Reminding is off
 finished|যা হয়ে গেছে|Finished
 notify_off|নোটিফিকেশন বন্ধ, তাই মনে করিয়ে দেওয়া যাচ্ছে না।|Notifications are off, so we cannot remind you.
-fix_it|ঠিক করি|Fix it
 what_reminder|কীসের তারিখ?|What is the date for?
 something_else|অন্য কিছু|Something else
 reminder_name|কী মনে করিয়ে দেব?|What should we remind you of?
 start_date|শুরুর তারিখ|Start date
 date_counted|এই তারিখ দিলে শেষ দিন নিজে থেকে হিসাব হবে।|Pick this date and the last day is counted for you.
 last_date|শেষ দিন|Last day
-date_passed|এই তারিখ পার হয়ে গেছে। দেরি না করে আইনজীবী বা অফিসে কথা বলুন।|This date has passed. Speak to a lawyer or the office soon.
+date_passed|এই তারিখ পার হয়ে গেছে। কাজটি বাকি থাকলে অফিসে জেনে নিন।|This date has passed. If it is not done yet, ask the office.
 ask_lawyer|এই তারিখের আগে আইনজীবীর পরামর্শ নিন। আপনার ক্ষেত্রে সময় আলাদা হতে পারে।|Ask a lawyer before this date. The time may differ in your case.
 every_year|প্রতি বছর|Every year
 remind_me|মনে করিয়ে দিন|Remind me
 remind_me_text|কত দিন আগে, তা সেটিংসে বদলানো যায়|Change how many days before in Settings
 to_calendar|ফোনের ক্যালেন্ডারেও রাখুন|Add to the phone\'s calendar
-done_this_year|এ বছরেরটা হয়ে গেছে|Done for this year
+done_this_year|%1$s সালেরটা হয়ে গেছে|Done for %1$s
 mark_done|কাজটি হয়ে গেছে|Mark as done
 delete_reminder|রিমাইন্ডার মুছুন|Delete reminder
 delete_reminder_text|এই রিমাইন্ডার আর আসবে না।|This reminder will not come again.
 due_today|আজ শেষ দিন|Today is the last day
 due_in_days|আর %1$s দিন|%1$s days left
 due_tomorrow|আর ১ দিন|1 day left
-late_days|%1$s দিন পার হয়েছে|%1$s days late
-late_one|১ দিন পার হয়েছে|1 day late
+late_days|%1$s দিন দেরি হয়েছে|%1$s days late
+late_one|১ দিন দেরি হয়েছে|1 day late
 notify_name_owner|%1$s (%2$s)|%1$s (%2$s)
 notify_line|%1$s: %2$s|%1$s: %2$s
-notify_many|%1$sটি তারিখ কাছে এসেছে|%1$s dates are near
+notify_many|%1$sটি তারিখ দেখার আছে|%1$s dates to look at
 notify_open|দেখতে চাপ দিন|Tap to see
 notify_private|একটি রিমাইন্ডার আছে|You have a reminder
 notify_test_title|রিমাইন্ডার কাজ করছে|Reminders work
@@ -256,7 +255,7 @@ open_settings|সেটিংস খুলুন|Open settings
 next_reminder|পরের রিমাইন্ডার|Next reminder
 none_planned|কিছু ঠিক করা নেই|Nothing planned
 last_check|শেষ কবে দেখা হয়েছে|Last check
-never|কখনও নয়|Never
+never|এখনও হয়নি|Not yet
 send_test|একটি পরীক্ষা পাঠান|Send a test
 test_sent|পরীক্ষার রিমাইন্ডার কয়েক মিনিটের মধ্যে আসবে|A test reminder will come within a few minutes
 tip_title|এই ফোনে আরেকটি কাজ বাকি|One more step on this phone
@@ -281,7 +280,7 @@ saved_file|ফাইল সেভ হয়েছে|File saved
 pdf_made|তৈরি: %1$s, জমির কাগজ অ্যাপ|Made on %1$s with the Jomir Kagoj app
 pdf_note|পরিবারের নিজের রাখা তালিকা। এটি সরকারি কাগজ নয়, মালিকানার প্রমাণও নয়।|A list kept by the family. It is not an official paper and not proof of ownership.
 backup|ব্যাকআপ|Backup
-backup_detail|সব কাগজ, ছবি ও রিমাইন্ডার একটি তালা দেওয়া ফাইলে থাকে। ফাইলটি নিজের Google Drive বা অন্য ক্লাউডে রাখুন। ফোন হারালে বা নষ্ট হলে সব ফেরত পাবেন।|All papers, photos and reminders in one locked file. Keep it in your own Google Drive or other cloud. If your phone is lost or broken, you can get everything back.
+backup_detail|সব কাগজ, ছবি ও রিমাইন্ডার একটি তালা দেওয়া ফাইলে থাকে। ফাইলটি নিজের Google Drive বা অন্য ক্লাউডে রাখুন। শুধু এই ফোনে রাখলে ফোনের সঙ্গে সেটিও হারাবে।|All papers, photos and reminders in one locked file. Keep it in your own Google Drive or other cloud. If you keep it only on this phone, it is lost together with the phone.
 backup_why|ব্যাকআপ না থাকলে ফোন হারালে সব হারিয়ে যাবে।|Without a backup, everything is lost if you lose this phone.
 last_backup|শেষ ব্যাকআপ: %1$s|Last backup: %1$s
 changed_since|এরপর নতুন কিছু যোগ হয়েছে।|Things have changed since then.
@@ -299,17 +298,17 @@ auto_failed_detail|শেষবার নিজে থেকে ব্যাক�
 auto_on|নিজে থেকে ব্যাকআপ চালু আছে।|Automatic backup is on.
 choose_folder|ফোল্ডার বাছুন|Choose a folder
 turn_off|বন্ধ করুন|Turn off
-export|খোলা ফাইলে নিন|Export to open files
+export|তালা ছাড়া কপি নিন|Save an unlocked copy
 export_detail|এই অ্যাপ ছাড়াও খোলা যায়, এমন একটি জিপ ফাইল। তাতে তালিকা ও ছবি থাকে।|A ZIP file with lists and photos that opens without this app.
 export_warning|এই ফাইলে তালা থাকে না। যার হাতে যাবে, সে সব পড়তে পারবে।|These files are not locked. Anyone who gets them can read them.
 export_done|ফাইল সেভ হয়েছে|Export saved
 choose_password|একটি পাসওয়ার্ড দিন|Choose a password
 password|পাসওয়ার্ড|Password
-password_new|পাসওয়ার্ড, কমপক্ষে ৮ অক্ষর|Password, at least 8 characters
+password_new|কমপক্ষে ৮ অক্ষর|At least 8 characters
 password_again|আবার পাসওয়ার্ড দিন|Password again
 password_warning|ব্যাকআপ খুলতে এই পাসওয়ার্ড লাগবে। ভুলে গেলে কেউ খুলে দিতে পারবে না, আমরাও না। নিরাপদ জায়গায় লিখে রাখুন।|You need this password to open the backup. Nobody can recover it, not even us. Write it down somewhere safe.
 show_password|পাসওয়ার্ড দেখান|Show password
-backup_saved|ব্যাকআপ সেভ হয়েছে|Backup saved
+backup_saved|ব্যাকআপ সেভ হয়েছে। ফাইলটি এই ফোনের বাইরেও রাখুন।|Backup saved. Keep the file outside this phone too.
 backup_missing|ব্যাকআপ সেভ হয়েছে, কিন্তু কিছু ছবি পড়া যায়নি, তাই সেগুলো এতে নেই|Backup saved, but some photos could not be read and are not in it
 choose_backup|ব্যাকআপ ফাইল বাছুন|Choose the backup file
 choose_other|অন্য ফাইল বাছুন|Choose another file
@@ -324,8 +323,8 @@ merge_detail|কিছুই মুছবে না। একই জিনিস
 replace|সব বদলে দিন|Replace everything
 replace_title|সব বদলে দেবেন?|Replace everything?
 replace_detail|অ্যাপে এখন যা আছে, সব মুছে ব্যাকআপের জিনিস আসবে। আর ফেরত আনা যাবে না।|Everything now in the app will be deleted and replaced by the backup. This cannot be undone.
-restored|সব ফেরত এসেছে|Everything is back
-restored_detail|আপনার কাগজ, ছবি ও রিমাইন্ডার আবার এই ফোনে আছে।|Your papers, photos and reminders are on this phone again.
+restored|ব্যাকআপ ফেরত আনা হয়েছে|Backup restored
+restored_detail|ব্যাকআপে যা ছিল, তা এখন এই ফোনে আছে।|What was in the backup is on this phone now.
 nothing_changed|অ্যাপের কিছু বদলায়নি।|Nothing in the app was changed.
 settings|সেটিংস|Settings
 settings_text|ভাষা, তালা, সহজ মোড, রিমাইন্ডারের সময়|Language, lock, easy mode, reminder time
@@ -338,7 +337,7 @@ reminder_time|কখন মনে করাব|Time of day
 about|এই অ্যাপ সম্পর্কে|About this app
 about_what|জমির কাগজ আপনার পরিবারের জমি, বাড়ি, ফ্ল্যাট ও দোকানের কাগজ গুছিয়ে রাখে এবং কোন কাগজ কী, তা সহজ কথায় বোঝায়।|Jomir Kagoj keeps the papers of your family\'s land, house, flat and shop in order, and explains each paper in simple words.
 about_not|কাগজ আসল কি না, মালিক কে, বা কিছু বৈধ কি না, এই অ্যাপ তা বলে না। এটি আইনি পরামর্শ নয়।|It does not say if a paper is genuine, who the owner is, or if something is legal. It is not legal advice.
-about_private|সব কিছু শুধু আপনার ফোনে থাকে। অ্যাপটি ইন্টারনেট ব্যবহার করে না। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, আপনার তথ্য কেউ পায় না।|Everything stays on your phone. The app does not use the internet. There are no accounts and no ads, and nobody receives your data.
+about_private|আপনি নিজে না পাঠালে বা বাইরে ব্যাকআপ না রাখলে, কোনো তথ্য এই ফোনের বাইরে যায় না। অ্যাপটি ইন্টারনেট ব্যবহার করে না। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই।|Nothing leaves this phone unless you send it or keep a backup elsewhere. The app does not use the internet. There are no accounts and no ads.
 about_draft|নিয়মকানুন সরকারি আইন, ওয়েবসাইট ও খবর থেকে নেওয়া। প্রতিটির সূত্র দেওয়া আছে। কোনো আইনজীবী এখনও এগুলো দেখেননি। নিয়ম বদলাতে পারে, তাই কাজের আগে অফিসে জেনে নিন। অর্পিত সম্পত্তি, সরকারের অধিগ্রহণ করা জমি, আর ওয়াকফ ও দেবোত্তর জমির নিয়ম এই অ্যাপে নেই।|The rules come from laws, government websites and news, with a source for each. No lawyer has checked them yet. Rules can change, so ask the office before you act. This app does not cover vested property, land acquired by the government, or waqf and debottar land.
 about_ai|এই অ্যাপের কোড, ছবি ও লেখা তৈরিতে এআইয়ের সাহায্য নেওয়া হয়েছে।|AI helped make the code, pictures and text of this app.
 about_licence|এটি ফ্রি ও ওপেন সোর্স (GPL-3.0)।|It is free and open source (GPL-3.0).
@@ -365,3 +364,14 @@ pdf_too_big|ফাইলটি এই ফোনের জন্য বেশি 
 start_again_text|আগের তথ্য আর ফিরে আসবে না, আর আগের ছবিও পরে মুছে যাবে। ব্যাকআপ থাকলে আগে সেটি ফেরত আনুন।|The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.
 lock_gone|ফোনে এখন কোনো স্ক্রিন লক নেই, তাই অ্যাপের তালাও কাজ করছে না। ফোনের সেটিংসে লক দিন।|Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.
 photo_saved|রাখা হয়েছে|Saved
+none_long|এই কাগজটি নেই|This paper is missing
+photo_hint|যে কাগজের ছবি তুলবেন, সেটিতে চাপ দিন।|Tap the paper you want to photograph.
+password_differ|দুটি পাসওয়ার্ড মেলেনি|The two passwords are different
+pdf_no_photo|ছবি দেওয়া নেই|No photo included
+remind_risk|রিমাইন্ডার যেন ঠিকমতো আসে, একটি সেটিংস ঠিক করুন|Fix one setting, so that reminders reach you
+remind_off|নোটিফিকেশন বন্ধ, তাই রিমাইন্ডার আসবে না। ঠিক করুন|Notifications are off, so reminders will not come. Fix it
+notify_more|আরও %1$sটি|%1$s more
+reminder_switched_off|নতুন তথ্যের সঙ্গে না মেলায় একটি রিমাইন্ডার বন্ধ করা হয়েছে|A reminder that no longer fits was switched off
+done_early|এত আগে?|So early?
+done_early_text|এর শেষ দিন %1$s। এই কাজটি কি সত্যিই হয়ে গেছে?|The last day for this is %1$s. Is it really done already?
+done_early_yes|হ্যাঁ, হয়ে গেছে|Yes, it is done

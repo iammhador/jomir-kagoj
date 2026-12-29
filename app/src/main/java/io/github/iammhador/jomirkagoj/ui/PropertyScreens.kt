@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.iammhador.jomirkagoj.R
+import io.github.iammhador.jomirkagoj.reminders.upcoming
 import io.github.iammhador.jomirkagoj.data.*
 import io.github.iammhador.jomirkagoj.domain.*
 
@@ -109,6 +110,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             }
             if (!w.covered) Notice(stringResource(R.string.not_covered), icon = R.drawable.ic_warning)
             if (w.weak) Notice(stringResource(R.string.weak_list))
+            if (vm.photoHint == id) Notice(stringResource(R.string.photo_hint), Ink.soft("blue"), R.drawable.ic_camera)
             if (w.needed.isNotEmpty()) Quiet(stringResource(R.string.needed))
             w.needed.forEach { PaperCard(vm, d, id, it) }
             w.notes.forEach { Notice(it.say(say.lang), Ink.soft) }
@@ -130,7 +132,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             SoftButton(stringResource(R.string.add_paper), Modifier.fillMaxWidth(), R.drawable.ic_plus) { own = true }
             Spacer(Modifier.height(6.dp))
             Link(R.drawable.ic_time, stringResource(R.string.story), stringResource(R.string.story_text)) { vm.open(Go.story(id)) }
-            val next = d.reminders.filter { it.propertyId == id && !it.done && it.remind }.minByOrNull { it.due }
+            val next = d.reminders.filter { it.propertyId == id && !it.done && it.remind }.map { it.upcoming(vm.today, vm.prefs.value.offsets) }.minByOrNull { it.due }
             Link(R.drawable.ic_bell, stringResource(R.string.tab_reminders), next?.let { it.title + " · " + say.date(it.due) } ?: stringResource(R.string.no_reminders)) { if (next != null) vm.open(Go.reminder(next.id)) else vm.open(Go.newReminder(id)) }
             if (next != null) SoftButton(stringResource(R.string.new_reminder), Modifier.fillMaxWidth(), R.drawable.ic_plus) { vm.open(Go.newReminder(id)) }
             Link(R.drawable.ic_share, stringResource(R.string.share_property), stringResource(R.string.share_property_text)) { vm.open(Go.share(id)) }
@@ -156,7 +158,7 @@ private fun PaperCard(vm: AppViewModel, d: Snapshot, property: String, i: Item) 
             val unsure = rows.firstOrNull()?.state == State.UNSURE; val cam = rememberCamera(vm, property, i.key, i.term)
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).dashed(if (unsure) Color(0xFF8A6A00) else Ink.red, 20.dp).clickable(role = Role.Button, onClick = open).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                 Pic(t?.pic, 60.dp, 0.4f)
-                Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(stringResource(if (unsure) R.string.unsure_long else R.string.missing_long), color = if (unsure) Color(0xFF6B5200) else Ink.redText, style = MaterialTheme.typography.labelMedium) }
+                Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(stringResource(if (unsure) R.string.unsure_long else if (rows.isEmpty()) R.string.missing_long else R.string.none_long), color = if (unsure) Color(0xFF6B5200) else Ink.redText, style = MaterialTheme.typography.labelMedium) }
                 Round(R.drawable.ic_camera, stringResource(R.string.photo_of, name), Ink.red, Color.White, 54.dp, cam)
             }
         }
@@ -229,14 +231,14 @@ fun StoryScreen(vm: AppViewModel, id: String) {
         bottom = { MainButton(stringResource(R.string.story_add), icon = R.drawable.ic_plus) { editId = newId() } }) {
         Text(stringResource(if (steps.isEmpty()) R.string.story_empty else R.string.story_text), style = MaterialTheme.typography.bodyLarge)
         steps.forEachIndexed { i, s ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // One line joins the people.
+            Row(Modifier.drawBehind { val x = 20.dp.toPx(); drawLine(Ink.dark, androidx.compose.ui.geometry.Offset(x, if (i == 0) size.height / 2 else 0f), androidx.compose.ui.geometry.Offset(x, if (i < steps.lastIndex) size.height + 12.dp.toPx() else size.height / 2), 4.dp.toPx()) }, verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(40.dp).clip(CircleShape).background(Ink.dark), Alignment.Center) { Text(say.number(i + 1), color = Color.White, style = MaterialTheme.typography.titleSmall) }
                 Spacer(Modifier.width(10.dp))
                 Panel(Modifier.weight(1f), onClick = { editId = s.id }) { Row(verticalAlignment = Alignment.CenterVertically) { Pic(howPics[s.how] ?: "family", 48.dp); Spacer(Modifier.width(12.dp)); Column(Modifier.weight(1f)) {
                     Text(s.person, style = MaterialTheme.typography.titleMedium); Quiet(listOf(hows[i], s.year).filter { it.isNotBlank() }.joinToString(" · ")); if (s.notes.isNotBlank()) Quiet(s.notes) }
                     Column { if (i > 0) IconButton({ vm.moveStep(s, -1) }) { Ic(R.drawable.ic_up, label = stringResource(R.string.move_up)) }; if (i < steps.lastIndex) IconButton({ vm.moveStep(s, 1) }) { Ic(R.drawable.ic_down, label = stringResource(R.string.move_down)) } } } }
             }
-            if (i < steps.lastIndex) Box(Modifier.padding(start = 18.dp).size(4.dp, 18.dp).background(Ink.dark))
         }
     }
 }

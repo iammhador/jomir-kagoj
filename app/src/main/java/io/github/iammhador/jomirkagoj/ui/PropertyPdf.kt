@@ -41,11 +41,12 @@ class PropertyPdf(private val app: App) {
                 t.write(say.number(i + 1) + ". " + name(s), 16f, bold)
                 val facts = fieldNames.keys.mapNotNull { f -> r.detail(f).ifBlank { null }?.let { c.getString(fieldNames.getValue(f)) + ": " + it } } + listOfNotNull(r.date?.let { c.getString(R.string.paper_date) + ": " + say.date(it) })
                 if (facts.isNotEmpty()) t.write(facts.joinToString("   "), 12f)
+                if (d.files(d.rows(id, s)).isEmpty()) t.write(c.getString(R.string.pdf_no_photo), 12f, colour = 0xFF4B625A.toInt())
                 t.gap(6f)
             }
             val steps = d.steps.filter { it.propertyId == id }
             if (story && steps.isNotEmpty()) { t.gap(8f); t.write(c.getString(R.string.story), 18f, bold); steps.forEachIndexed { i, s -> t.write(say.number(i + 1) + ". " + listOf(s.person, c.getString(howNames[s.how] ?: R.string.how_unknown), s.year, s.notes).filter { it.isNotBlank() }.joinToString(", "), 12f) } }
-            t.gap(12f); t.write(c.getString(R.string.pdf_note), 10f, colour = 0xFF4B625A.toInt())
+            t.gap(12f); t.write(c.getString(R.string.pdf_note), 13f, bold)
             // Android keeps every picture in memory until the file is written, so many pages get smaller pictures.
             val all = order.flatMap { s -> d.files(d.rows(id, s)) }
             val count = all.sumOf { a -> if (a.mime == "application/pdf") app.vault.get(a.id)?.let { b -> Pdf.open(app, b) { r -> minOf(r.pageCount, MOST) } } ?: 1 else 1 }

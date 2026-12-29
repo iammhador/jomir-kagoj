@@ -6,8 +6,9 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** Anything with a due date: a paper or a service job. [key] stays the same until the date changes. */
-data class Remindable(val key: String, val due: LocalDate)
+/** Anything with a due date: a paper or a service job. [key] stays the same until the date changes.
+ * [turns] is the day on which a yearly one starts to be about the next year. */
+data class Remindable(val key: String, val due: LocalDate, val turns: LocalDate? = null)
 
 data class DueReminder(val item: Remindable, val slot: LocalDate)
 
@@ -18,6 +19,16 @@ data class DueReminder(val item: Remindable, val slot: LocalDate)
 object ReminderPlanner {
     val DEFAULT_OFFSETS = listOf(30, 14, 7, 3, 1, 0)
     private const val WEEK = 7L
+
+    /**
+     * The date a yearly reminder is about now. When nobody marked last year's as done, it still moves on in time
+     * to count down to this year's date. [lead] is the earliest offset in days.
+     */
+    fun thisTime(due: LocalDate, yearly: Boolean, lead: Int, today: LocalDate): LocalDate {
+        var d = due
+        if (yearly) while (d < today && d.plusYears(1).minusDays(lead.toLong()) <= today) d = d.plusYears(1)
+        return d
+    }
 
     /** The latest slot on or before [today], or null if the first one is still ahead. */
     fun currentSlot(due: LocalDate, offsets: List<Int>, today: LocalDate): LocalDate? {
@@ -41,9 +52,11 @@ object ReminderPlanner {
      */
     fun dueNow(items: List<Remindable>, offsets: List<Int>, lastShown: Map<String, LocalDate>,
                now: ZonedDateTime, time: LocalTime): List<DueReminder> {
-        val day = countedDay(now, time)
+        val day = countedDay(now, time); val today = now.toLocalDate()
         return items.mapNotNull { i ->
             val slot = currentSlot(i.due, offsets, day) ?: return@mapNotNull null
+            // Today has its own slot in a few hours: do not say the same thing twice in one morning.
+            if (day < today && currentSlot(i.due, offsets, today) == today) return@mapNotNull null
             // A slot from the future was noted while the phone's clock was wrong. It must not silence real ones.
             val shown = lastShown[i.key]?.takeIf { it <= now.toLocalDate() }
             if (shown != null && shown >= slot) null else DueReminder(i, slot)
@@ -57,6 +70,6 @@ object ReminderPlanner {
     fun nextFire(items: List<Remindable>, offsets: List<Int>, now: ZonedDateTime, time: LocalTime): Instant? {
         val zone: ZoneId = now.zone
         val from = countedDay(now, time)
-        return items.minOfOrNull { nextSlot(it.due, offsets, from) }?.let { ZonedDateTime.of(it, time, zone).toInstant() }
+        return items.minOfOrNull { i -> listOfNotNull(nextSlot(i.due, offsets, from), i.turns?.takeIf { it > from }).min() }?.let { ZonedDateTime.of(it, time, zone).toInstant() }
     }
 }

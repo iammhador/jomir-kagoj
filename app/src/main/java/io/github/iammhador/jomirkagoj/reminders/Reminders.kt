@@ -25,7 +25,9 @@ import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
-data class ReminderLine(val text: String, val due: LocalDate)
+/** A yearly one, with the date it is about now. */
+fun Reminder.upcoming(today: LocalDate, offsets: List<Int>) = copy(due = ReminderPlanner.thisTime(due, yearly, lead(offsets), today))
+private fun lead(offsets: List<Int>) = (offsets.maxOrNull() ?: 0).coerceAtLeast(0)
 
 /** One alarm for the next reminder, a daily safety check, and a check each time the app opens. */
 class Reminders(private val app: App) {
@@ -35,7 +37,8 @@ class Reminders(private val app: App) {
 
     private suspend fun entries(): List<Entry> {
         val names = app.db.dao().propertiesNow().associate { it.id to it.name }
-        return app.db.dao().remindersNow().filter { it.remind && !it.done }.map { Entry(item(it), it.title, names[it.propertyId].orEmpty(), "reminder/${it.id}") }
+        val today = LocalDate.now(); val offsets = app.settings.now.offsets
+        return app.db.dao().remindersNow().filter { it.remind && !it.done }.map { it.upcoming(today, offsets) }.map { Entry(item(it).copy(turns = if (it.yearly && it.due < today) it.due.plusYears(1).minusDays(lead(offsets).toLong()) else null), it.title, names[it.propertyId].orEmpty(), "reminder/${it.id}") }
     }
 
     /** After a date was typed in, the person already knows it: do not announce the slot that is already over. */
@@ -67,7 +70,9 @@ class Reminders(private val app: App) {
         val pi = alarmIntent(app, REMIND, 1)
         if (next == 0L) alarms.cancel(pi) else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
         app.settings.update { it.copy(lastCheck = System.currentTimeMillis(), nextAlarm = next) }
-        app.db.dao().forgetFuture(now.toLocalDate()) // noted while the phone's clock was wrong
+        // Noted while the phone's clock was wrong. When the clock is behind the app's own install time, the clock is what is wrong now.
+        val installed = try { app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime } catch (e: Exception) { 0L }
+        if (System.currentTimeMillis() >= installed) app.db.dao().forgetFuture(now.toLocalDate())
         val log = app.db.dao().logNow().associate { it.key to it.slot }
         val due = ReminderPlanner.dueNow(items, s.offsets, log, now, s.time)
         // When notifications are off, nothing is marked as shown, so it is caught up once they are on.
@@ -75,9 +80,17 @@ class Reminders(private val app: App) {
             val keys = due.map { it.item.key }.toSet()
             val today = now.toLocalDate()
             // One notification replaces the last one, so it always lists everything that needs attention.
-            val shown = all.filter { it.item.key in keys || daysLeft(it.item.due, today) <= SOON_DAYS }.sortedBy { it.item.due }
-            show(context, shown.map { ReminderLine(line(context, it, today), it.item.due) }, shown.singleOrNull()?.place ?: "reminders")
+            val shown = all.filter { it.item.key in keys || daysLeft(it.item.due, today) <= SOON_DAYS }
+            show(context, shown, keys, today)
             app.db.dao().saveLog(due.map { ReminderLog(it.item.key, it.slot, System.currentTimeMillis()) })
+        } else {
+            // One that is still in the list of notifications must stay true: count the days again, or take it away.
+            val m = app.getSystemService(NotificationManager::class.java)
+            m.activeNotifications.firstOrNull { it.id == ID_DUE }?.let { n ->
+                val old = n.notification.extras.getStringArray(KEYS).orEmpty().toSet()
+                val left = all.filter { it.item.key in old }
+                if (left.isEmpty()) m.cancel(ID_DUE) else show(context, left, emptySet(), now.toLocalDate(), silent = true)
+            }
         }
         NextDateWidget.refresh(app)
     }
@@ -87,13 +100,20 @@ class Reminders(private val app: App) {
         return c.getString(R.string.notify_line, name, daysText(c, daysLeft(e.item.due, today)))
     }
 
-    private fun show(c: Context, lines: List<ReminderLine>, place: String) {
-        val first = lines.first().text
-        val title = if (lines.size == 1) first else c.getString(R.string.notify_many, Say(c.resources.configuration.locales[0].language).number(lines.size))
-        val text = if (lines.size == 1) c.getString(R.string.notify_open) else first
+    /** The new ones come first, then what is still ahead, then what is late. */
+    private fun show(c: Context, entries: List<Entry>, new: Set<String>, today: LocalDate, silent: Boolean = false) {
+        val say = Say(c.resources.configuration.locales[0].language)
+        val list = entries.sortedWith(compareBy({ it.item.key !in new }, { it.item.due < today }, { kotlin.math.abs(daysLeft(it.item.due, today)) }))
+        val one = list.singleOrNull()
+        // The date itself stays true, even when the phone could not count the days again.
+        val lines = list.map { line(c, it, today) + ", " + say.date(it.item.due) }
+        val title = one?.let { line(c, it, today) } ?: c.getString(R.string.notify_many, say.number(list.size))
+        val text = one?.let { say.date(it.item.due) + "। " + c.getString(R.string.notify_open) } ?: lines.first()
         val style = NotificationCompat.InboxStyle()
-        lines.take(6).forEach { style.addLine(it.text) }
-        post(c, ID_DUE, title, text, if (lines.size > 1) style else null, place)
+        val fit = if (lines.size > 6) 5 else 6
+        lines.take(fit).forEach(style::addLine)
+        if (lines.size > fit) style.addLine(c.getString(R.string.notify_more, say.number(lines.size - fit)))
+        post(c, ID_DUE, title, text, if (one == null) style else null, one?.place ?: "reminders", list.map { it.item.key }, silent)
     }
 
     fun sendTest() {
@@ -106,7 +126,7 @@ class Reminders(private val app: App) {
         post(c, ID_TEST, c.getString(R.string.notify_test_title), c.getString(R.string.notify_test_text), null)
     }
 
-    private fun post(c: Context, id: Int, title: String, text: String, style: NotificationCompat.Style?, place: String? = null) {
+    private fun post(c: Context, id: Int, title: String, text: String, style: NotificationCompat.Style?, place: String? = null, keys: List<String> = emptyList(), silent: Boolean = false) {
         if (!canNotify(app)) return
         channel(c)
         val open = PendingIntent.getActivity(app, id, Intent(app, MainActivity::class.java).putExtra(PLACE, place).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -116,6 +136,7 @@ class Reminders(private val app: App) {
         val n = NotificationCompat.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(0xFF0E5A3C.toInt())
             .setContentTitle(title).setContentText(text).setStyle(style).setContentIntent(open).setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setSilent(silent).addExtras(android.os.Bundle().apply { putStringArray(KEYS, keys.toTypedArray()) })
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(hidden).build()
         try { NotificationManagerCompat.from(app).notify(id, n) } catch (e: SecurityException) { /* permission was taken away just now */ }
     }
@@ -127,6 +148,7 @@ class Reminders(private val app: App) {
         private const val WIDGET = "io.github.iammhador.jomirkagoj.WIDGET"
         const val PLACE = "place"
         private const val ID_DUE = 1
+        private const val KEYS = "keys"
         private const val ID_TEST = 2
 
         fun item(r: Reminder) = Remindable("${r.id}:${r.due.toEpochDay()}", r.due)

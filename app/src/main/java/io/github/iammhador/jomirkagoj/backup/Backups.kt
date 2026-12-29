@@ -45,7 +45,8 @@ class Backups(private val app: App) {
         val out = File.createTempFile("new", ".jkbackup", work)
         var missing = 0; var written = 0; var expected = 0
         try {
-            ZipOutputStream(BackupCrypto.encrypting(out.outputStream().buffered(), password)).use { z ->
+            val sealed = BackupCrypto.encrypting(out.outputStream().buffered(), password)
+            ZipOutputStream(sealed).use { z ->
                 val json = dump(); expected = json.getJSONObject("tables").getJSONArray("papers").length()
                 z.putNextEntry(ZipEntry(DATA)); z.write(json.toString().toByteArray()); z.closeEntry()
                 val rows = json.getJSONObject("tables").getJSONArray("attachments")
@@ -56,7 +57,7 @@ class Backups(private val app: App) {
                     z.putNextEntry(ZipEntry("files/$id")); z.write(bytes); z.closeEntry(); written++
                 }
             }
-            BackupCrypto.decrypting(out.inputStream().buffered(), password).use { s ->
+            BackupCrypto.checking(out.inputStream().buffered(), sealed).use { s ->
                 var papers = -1; var photos = 0
                 ZipInputStream(s).let { z ->
                     while (true) {

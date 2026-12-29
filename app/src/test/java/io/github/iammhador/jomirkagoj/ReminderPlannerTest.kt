@@ -86,6 +86,20 @@ class ReminderPlannerTest {
         assertEquals(25, ReminderPlanner.dueNow(many, offsets, emptyMap(), at("2027-03-12T09:01"), nine).size)
     }
 
+    @Test fun yearlyNeverMarkedDoneStillCountsDownNextYear() {
+        fun now(day: String, yearly: Boolean = true) = ReminderPlanner.thisTime(d("2026-06-30"), yearly, 30, d(day))
+        assertEquals(d("2026-06-30"), now("2026-06-01")); assertEquals(d("2026-06-30"), now("2027-05-30"))
+        assertEquals(d("2027-06-30"), now("2027-05-31")); assertEquals(d("2029-06-30"), now("2029-06-30"))
+        assertEquals(d("2026-06-30"), now("2027-06-20", false))
+        val late = Remindable("tax", d("2026-06-30"), d("2027-05-31"))
+        assertEquals("the alarm is set for that very day", at("2027-05-31T09:00").toInstant(), ReminderPlanner.nextFire(listOf(late), offsets, at("2027-05-26T10:00"), nine))
+    }
+
+    @Test fun aMissedDayDoesNotSayTheSameTwiceInOneMorning() {
+        assertTrue(ReminderPlanner.dueNow(listOf(paper), offsets, mapOf("p1" to d("2027-03-09")), at("2027-03-12T08:00"), nine).isEmpty())
+        assertEquals(d("2027-03-12"), ReminderPlanner.dueNow(listOf(paper), offsets, mapOf("p1" to d("2027-03-09")), at("2027-03-12T09:00"), nine).single().slot)
+    }
+
     @Test fun noOffsetsStillRemindsAfterExpiry() {
         assertEquals(d("2027-03-19"), ReminderPlanner.nextSlot(paper.due, emptyList(), d("2027-01-01")))
         assertNull(ReminderPlanner.currentSlot(paper.due, emptyList(), d("2027-03-13")))

@@ -93,7 +93,7 @@ private fun PasswordDialog(onClose: () -> Unit, onOk: (String) -> Unit) {
     var a by remember { mutableStateOf("") }; var b by remember { mutableStateOf("") }; var show by remember { mutableStateOf(false) }
     AlertDialog(onClose, modifier = Modifier.imePadding(), properties = Typing, confirmButton = { TextButton({ onClose(); onOk(a) }, enabled = a.length >= 8 && a == b) { Text(stringResource(R.string.next)) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.choose_password), style = MaterialTheme.typography.titleLarge) }, text = { Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.password_warning)); Field(a, { a = it }, stringResource(R.string.password_new), password = !show); Field(b, { b = it }, stringResource(R.string.password_again), password = !show, error = b.isNotEmpty() && a != b); Toggle(stringResource(R.string.show_password), show) { show = it } } })
+            Text(stringResource(R.string.password_warning)); Field(a, { a = it }, stringResource(R.string.password), password = !show, hint = stringResource(R.string.password_new)); Field(b, { b = it }, stringResource(R.string.password_again), password = !show, error = b.isNotEmpty() && a != b, hint = if (b.isNotEmpty() && a != b) stringResource(R.string.password_differ) else null); Toggle(stringResource(R.string.show_password), show) { show = it } } })
 }
 
 @Composable
