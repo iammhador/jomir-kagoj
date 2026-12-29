@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M10 48 L50 14 L90 48Z" fill="#E8502F"/>
+<rect x="20" y="46" width="60" height="40" rx="3" fill="#FBD9A5"/>
+<rect x="28" y="53" width="44" height="22" rx="5" fill="#2F7FD6"/>
+<text x="50" y="70" font-size="16" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">১২/৩</text>
+</svg>

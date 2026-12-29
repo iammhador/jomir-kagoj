@@ -1,0 +1,3780 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "id": "deed",
+      "pic": "deed",
+      "colour": "red",
+      "name": {
+        "bn": "দলিল",
+        "en": "Deed"
+      },
+      "see": {
+        "bn": "লাল সিল আর সই",
+        "en": "Red seal and signature"
+      },
+      "search": [
+        "dolil",
+        "dalil",
+        "deed",
+        "দলীল"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "জমি বিক্রি, দান বা ভাগের লিখিত কাগজ। সাধারণত সাব-রেজিস্ট্রি অফিসে নিবন্ধন (রেজিস্ট্রি) করতে হয়।",
+        "en": "A written paper for selling, giving or dividing land. It usually has to be registered at the sub-registry office."
+      },
+      "notShow": {
+        "bn": "শুধু একটি দলিল দিয়ে মালিকানা চূড়ান্ত হয় না।",
+        "en": "One deed alone does not settle ownership."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": null,
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": {
+        "bn": "যে দলিল নিবন্ধন করা বাধ্যতামূলক, তা নিবন্ধন না হলে জমিতে অধিকার তৈরি হয় না। পুরোনো কাগজে নিয়ম আলাদা হতে পারে; আইনজীবীকে দেখান।",
+        "en": "If a deed must be registered but is not, it creates no right in the land. Rules for old papers may differ; show them to a lawyer."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fee schedule 2014",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rd/2024/12/d31bd9da7343456a83940faf2deda9a4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "saledeed",
+      "pic": "deed",
+      "colour": "red",
+      "name": {
+        "bn": "সাফ কবলা (বিক্রির দলিল)",
+        "en": "Sale deed (saf kabala)"
+      },
+      "see": {
+        "bn": "লাল সিল আর সই",
+        "en": "Red seal and signature"
+      },
+      "search": [
+        "saf kabala",
+        "saf kobla",
+        "kobla",
+        "sale deed",
+        "সাফকবলা",
+        "কবলা"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "জমি বিক্রির চূড়ান্ত দলিল। বিক্রেতা এই দলিলে ক্রেতাকে জমি হস্তান্তর করেন।",
+        "en": "The final deed of a sale. With it the seller transfers the land to the buyer."
+      },
+      "notShow": {
+        "bn": "বিক্রেতা সত্যিই মালিক ছিলেন কি না, তা এই দলিল একা দেখায় না।",
+        "en": "By itself it does not show that the seller truly owned the land."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১.৫%, নিবন্ধন ফি ১%, স্থানীয় কর ২% বা ৩%, সঙ্গে উৎসে কর (নিবন্ধনের সময় কেটে নেওয়া কর)। কিছু ছোট খরচ আলাদা। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp 1.5%, registration 1%, local tax 2% or 3%, plus source tax (tax taken at registration). Some small charges are extra. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "bayna",
+      "pic": "bayna",
+      "colour": "yellow",
+      "name": {
+        "bn": "বায়নাপত্র (বায়না দলিল)",
+        "en": "Sale agreement (bayna)"
+      },
+      "see": {
+        "bn": "হাত মেলানো",
+        "en": "Handshake"
+      },
+      "search": [
+        "bayna",
+        "baina",
+        "bainapatra",
+        "baynanama",
+        "বায়নানামা",
+        "বায়না দলিল",
+        "contract for sale"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "ভবিষ্যতে জমি, ফ্ল্যাট বা দোকান কেনাবেচার লিখিত চুক্তি। দুই পক্ষ সই করেন, আর এটি নিবন্ধন করতে হয়।",
+        "en": "A written agreement to buy and sell later. Both sides sign, and it must be registered."
+      },
+      "notShow": {
+        "bn": "এতে মালিক বদলায় না। মালিক হতে মূল দলিল লাগে।",
+        "en": "It does not change the owner. The final deed is needed for that."
+      },
+      "where": {
+        "bn": "সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ৩০০ + ৩০০ টাকা। ফি মূল্য অনুযায়ী ৫০০, ১,০০০ বা ২,০০০ টাকা। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp Tk 300 + 300. Fee Tk 500, 1,000 or 2,000 by value. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": {
+        "bn": "সই করার ৬০ দিনের মধ্যে নিবন্ধনের জন্য জমা দিতে হয়। এটি ২০২৬ সালের নতুন নিয়ম। অফিসে নিশ্চিত হয়ে নিন, আর যত আগে পারেন জমা দিন।",
+        "en": "It must be presented for registration within 60 days of signing. This is a new 2026 rule. Please confirm with the office, and present it as early as you can."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration (Amendment) Bill 2026, gazette",
+          "url": "http://www.dpp.gov.bd/upload_file/gazettes/61339_81964.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "heba",
+      "pic": "gift",
+      "colour": "red",
+      "name": {
+        "bn": "হেবা",
+        "en": "Heba (Muslim gift)"
+      },
+      "see": {
+        "bn": "উপহারের বাক্স",
+        "en": "Gift box"
+      },
+      "search": [
+        "heba",
+        "hiba",
+        "হিবা",
+        "gift"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "মুসলিম আইনে বিনামূল্যে জমি দান। এখন হেবার ঘোষণা নিবন্ধন করতে হয়।",
+        "en": "Giving land free of charge under Muslim law. The declaration of heba must now be registered."
+      },
+      "notShow": {
+        "bn": "জমির দখল বুঝিয়ে দেওয়া হয়েছে কি না, তা কাগজ একা দেখায় না।",
+        "en": "The paper alone does not show that possession was handed over."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "১ জুলাই ২০০৫-এর আগের হেবার ঘোষণায় আগের নিয়ম ছিল।",
+        "en": "Heba declarations before 1 July 2005 followed earlier rules."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "hebadeclaration",
+      "pic": "gift",
+      "colour": "red",
+      "name": {
+        "bn": "হেবার ঘোষণাপত্র",
+        "en": "Heba declaration"
+      },
+      "see": {
+        "bn": "উপহারের বাক্স",
+        "en": "Gift box"
+      },
+      "search": [
+        "heba ghoshona",
+        "hebar ghoshonapotro",
+        "heba declaration",
+        "হেবানামা",
+        "হেবা দলিল"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "হেবা করা হয়েছে, এ কথার নিবন্ধিত ঘোষণা।",
+        "en": "A registered statement that a heba was made."
+      },
+      "notShow": {
+        "bn": "জমির দখল বুঝিয়ে দেওয়া হয়েছে কি না, তা দেখায় না।",
+        "en": "It does not show that possession was handed over."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১,০০০ + হলফনামা ৩০০ + ফি ১০০ টাকা। ১০০ টাকার ফি শুধু স্বামী-স্ত্রী, বাবা-মা ও সন্তান, দাদা-দাদি বা নানা-নানি ও নাতি-নাতনি, আর আপন ভাইবোনের জন্য। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp Tk 1,000 + affidavit 300 + fee 100. The Tk 100 fee is only for spouses, parent and child, grandparent and grandchild, and full siblings. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": {
+        "bn": "১ জুলাই ২০০৫ থেকে নিবন্ধন বাধ্যতামূলক। এর আগের কাগজে আগের নিয়ম ছিল, তাই নিবন্ধন না থাকাকে দোষ ধরবেন না।",
+        "en": "Registration has been compulsory since 1 July 2005. Older papers followed earlier rules, so do not treat a missing registration as a fault."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "giftdeclaration",
+      "pic": "gift",
+      "colour": "red",
+      "name": {
+        "bn": "দানের ঘোষণাপত্র",
+        "en": "Gift declaration"
+      },
+      "see": {
+        "bn": "উপহারের বাক্স",
+        "en": "Gift box"
+      },
+      "search": [
+        "daner ghoshona",
+        "gift declaration",
+        "দান ঘোষণা"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "হিন্দু, খ্রিস্টান ও বৌদ্ধ পরিবারে দান করা হয়েছে, এ কথার নিবন্ধিত ঘোষণা।",
+        "en": "A registered statement of a gift in Hindu, Christian and Buddhist families."
+      },
+      "notShow": {
+        "bn": "জমির দখল বুঝিয়ে দেওয়া হয়েছে কি না, তা দেখায় না।",
+        "en": "It does not show that possession was handed over."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১,০০০ + হলফনামা ৩০০ + ফি ১০০ টাকা। ১০০ টাকার ফি শুধু কিছু নিকট আত্মীয়ের জন্য। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp Tk 1,000 + affidavit 300 + fee 100. The Tk 100 fee is only for certain close relatives. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": {
+        "bn": "৭ অক্টোবর ২০১২ থেকে এই নিয়ম। এর আগের কাগজে আগের নিয়ম ছিল।",
+        "en": "This rule began on 7 October 2012. Older papers followed earlier rules."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "giftdeed",
+      "pic": "gift",
+      "colour": "red",
+      "name": {
+        "bn": "দানপত্র",
+        "en": "Gift deed"
+      },
+      "see": {
+        "bn": "উপহারের বাক্স",
+        "en": "Gift box"
+      },
+      "search": [
+        "danpatra",
+        "danpotro",
+        "dan dolil",
+        "দান দলিল",
+        "gift deed"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "টাকা ছাড়া নিজের ইচ্ছায় জমি দেওয়ার নিবন্ধিত দলিল। দুজন সাক্ষী লাগে।",
+        "en": "A registered deed for giving land willingly without money. It needs two witnesses."
+      },
+      "notShow": {
+        "bn": "জমির দখল বুঝিয়ে দেওয়া হয়েছে কি না, তা দেখায় না।",
+        "en": "It does not show that possession was handed over."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১.৫%, সঙ্গে অন্যান্য ফি। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp 1.5% plus fees. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "hebabilewaz",
+      "pic": "gift",
+      "colour": "red",
+      "name": {
+        "bn": "হেবা-বিল-এওয়াজ",
+        "en": "Heba-bil-ewaz"
+      },
+      "see": {
+        "bn": "উপহারের বাক্স",
+        "en": "Gift box"
+      },
+      "search": [
+        "heba bil ewaz",
+        "heba bil awaz",
+        "হেবা বিল এওয়াজ"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "কিছুর বিনিময়ে করা হেবার দলিল।",
+        "en": "A deed of heba made in return for something."
+      },
+      "notShow": {
+        "bn": "জমির দখল বুঝিয়ে দেওয়া হয়েছে কি না, তা দেখায় না।",
+        "en": "It does not show that possession was handed over."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১.৫%, সঙ্গে অন্যান্য ফি। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp 1.5% plus fees. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "exchangedeed",
+      "pic": "exchange",
+      "colour": "green",
+      "name": {
+        "bn": "এওয়াজ বদল দলিল",
+        "en": "Exchange deed"
+      },
+      "see": {
+        "bn": "জমির বদলে জমি",
+        "en": "Two plots swapping"
+      },
+      "search": [
+        "ewaz bodol",
+        "ewaj",
+        "awaz bodol",
+        "binimoy",
+        "বিনিময় দলিল",
+        "exchange"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "দুজন মালিকের মধ্যে জমির বদলে জমি দেওয়ার দলিল।",
+        "en": "A deed by which two owners swap land."
+      },
+      "notShow": {
+        "bn": "কোনো পক্ষের আগের মালিকানা ঠিক ছিল কি না, তা দেখায় না।",
+        "en": "It does not show that either side's title was good."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১%, ফি বিক্রির দলিলের মতো। উৎসে কর নেই। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp 1%, fees as for a sale. No source tax. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "partition",
+      "pic": "share",
+      "colour": "green",
+      "name": {
+        "bn": "বণ্টননামা",
+        "en": "Partition deed"
+      },
+      "see": {
+        "bn": "ভাগ করা জমি",
+        "en": "Land cut into shares"
+      },
+      "search": [
+        "bontonnama",
+        "bontannama",
+        "batwara",
+        "বাটোয়ারা দলিল",
+        "বন্টননামা",
+        "partition"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "শরিকরা কে কোন অংশ নিলেন, তার নিবন্ধিত দলিল।",
+        "en": "A registered deed showing which part each co-owner took."
+      },
+      "notShow": {
+        "bn": "পরিবারের মালিকানা ঠিক ছিল কি না, বা সব ওয়ারিশ সই করেছেন কি না, তা দেখায় না।",
+        "en": "It does not show that the family's title was good, or that every heir signed."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "স্ট্যাম্প ১০০ + ৩০০ টাকা। ফি মূল্য অনুযায়ী ৫০০ থেকে ২,০০০ টাকা। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Stamp Tk 100 + 300. Fee Tk 500 to 2,000 by value. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": {
+        "bn": "ওয়ারিশরা আলাদা খতিয়ান চাইলে নিবন্ধিত বণ্টননামা বা আদালতের বণ্টন লাগে। সবাই মিলে এক খতিয়ানে নামজারি করতে এটি লাগে না।",
+        "en": "Heirs need a registered partition deed or a court partition for separate khatians. It is not needed for one joint khatian."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "State Acquisition and Tenancy Act 1950",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-11-15-38-56-259.-Act-No.-XXVIII_1951_1983.pdf"
+        },
+        {
+          "name": "Ministry of Land circular on heirs' namjari, 11 Feb 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/bd689a78b97d4dd4b7305f57f21c88dc.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "poa",
+      "pic": "power",
+      "colour": "purple",
+      "name": {
+        "bn": "আমমোক্তারনামা",
+        "en": "Power of attorney"
+      },
+      "see": {
+        "bn": "অন্যকে দেওয়া ক্ষমতা",
+        "en": "Power given to another"
+      },
+      "search": [
+        "ammoktarnama",
+        "am moktar",
+        "power of attorney",
+        "পাওয়ার অব অ্যাটর্নি",
+        "মোক্তারনামা"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "আপনার হয়ে কাজ করার জন্য অন্যকে দেওয়া লিখিত ক্ষমতা। কী কাজ করা যাবে আর মেয়াদ কত, কাগজে দেখে নিন।",
+        "en": "Written power for someone else to act for you. Check the paper for what they may do and for how long."
+      },
+      "notShow": {
+        "bn": "এতে জমির মালিক বদলায় না। এই ক্ষমতা শেষ বা বাতিল হতে পারে।",
+        "en": "It does not change the owner. It can end or be cancelled."
+      },
+      "where": null,
+      "fee": {
+        "bn": "বিশেষ ৮০০ টাকা, সাধারণ ১,৫০০ টাকা। টাকার বিনিময়ে অপ্রত্যাহারযোগ্য (যা ইচ্ছামতো বাতিল করা যায় না) হলে ১.৫% স্ট্যাম্প + ২% ফি (সর্বোচ্চ ৪০,০০০ টাকা)। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Special Tk 800, general Tk 1,500. Irrevocable (cannot be cancelled at will) with payment: 1.5% stamp + 2% fee (max Tk 40,000). Fees can change; ask the office."
+      },
+      "lost": null,
+      "note": {
+        "bn": "অপ্রত্যাহারযোগ্য আমমোক্তারনামা নিবন্ধন করতে হয় এবং নির্দিষ্ট মেয়াদ থাকতে হয়।",
+        "en": "An irrevocable one must be registered and have a fixed term."
+      },
+      "sources": [
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        },
+        {
+          "name": "Power of Attorney Act 2012 (mirror copy)",
+          "url": "https://advocatetanmoy.com/power-of-attorney-aain-2012/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "bayadeed",
+      "pic": "old",
+      "colour": "yellow",
+      "name": {
+        "bn": "বায়া দলিল (আগের দলিল)",
+        "en": "Earlier deed (baya)"
+      },
+      "see": {
+        "bn": "আগের দলিল আর ঘড়ি",
+        "en": "Old papers and a clock"
+      },
+      "search": [
+        "baya dolil",
+        "via dolil",
+        "bia dolil",
+        "ভায়া দলিল",
+        "বিয়া দলিল",
+        "পুরোনো দলিল"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "বর্তমান দলিলের আগের দলিল। জমি আগে কার কাছ থেকে কার কাছে গেছে, তা বোঝা যায়।",
+        "en": "A deed from before the present one. It shows how the land passed from person to person."
+      },
+      "notShow": {
+        "bn": "প্রতিটি দলিল শুধু নিজের ধাপটুকু দেখায়।",
+        "en": "Each deed shows only its own step."
+      },
+      "where": {
+        "bn": "যে সাব-রেজিস্ট্রি অফিসে দলিলটি নিবন্ধন হয়েছিল, সেখানে।",
+        "en": "The sub-registry office where that deed was registered."
+      },
+      "fee": null,
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fee schedule 2014",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rd/2024/12/d31bd9da7343456a83940faf2deda9a4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "correctiondeed",
+      "pic": "deed",
+      "colour": "red",
+      "name": {
+        "bn": "ভ্রম সংশোধন দলিল",
+        "en": "Correction deed"
+      },
+      "see": {
+        "bn": "লাল সিল আর সই",
+        "en": "Red seal and signature"
+      },
+      "search": [
+        "bhrom songshodhon",
+        "correction deed",
+        "ভুল সংশোধন দলিল"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "আগের দলিলের ভুল ঠিক করার দলিল।",
+        "en": "A deed that fixes a mistake in an earlier deed."
+      },
+      "notShow": {
+        "bn": "এতে নতুন করে জমি হস্তান্তর হয় না।",
+        "en": "It is not a new transfer of land."
+      },
+      "where": {
+        "bn": "জমির সব বা বেশির ভাগ যে এলাকায়, সেখানকার সাব-রেজিস্ট্রি অফিসে।",
+        "en": "The sub-registry office for the area where all or most of the land lies."
+      },
+      "fee": {
+        "bn": "৩০০ টাকা। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "Tk 300. Fees can change; ask the office."
+      },
+      "lost": {
+        "bn": "সাধারণ পরামর্শ হলো আগে থানায় জিডি করা। তারপর দলিল নম্বর, বছর ও অফিসের নাম দিয়ে সাব-রেজিস্ট্রি অফিসে সত্যায়িত কপির (নকল) আবেদন করুন।",
+        "en": "Common advice is to file a GD at the police station first. Then apply to the sub-registry office for a certified copy, giving the deed number, year and office."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "certcopy",
+      "pic": "deed",
+      "colour": "red",
+      "name": {
+        "bn": "সত্যায়িত কপি (নকল)",
+        "en": "Certified copy"
+      },
+      "see": {
+        "bn": "লাল সিল আর সই",
+        "en": "Red seal and signature"
+      },
+      "search": [
+        "nokol",
+        "nakal",
+        "certified copy",
+        "সার্টিফায়েড কপি",
+        "নকল",
+        "জাবেদা"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "সরকারি বই থেকে তোলা দলিল বা রেকর্ডের সত্যায়িত কপি (নকল)। এখানে ‘নকল’ মানে ভুয়া নয়, অফিসের দেওয়া কপি।",
+        "en": "A certified copy of a deed or record, taken from the government register. The Bangla word 'nokol' here does not mean fake."
+      },
+      "notShow": {
+        "bn": "এটি মূল কাগজ নয়। হারানো মূল দলিল আবার দেওয়া হয় না।",
+        "en": "It is not the original. A lost original deed is not issued again."
+      },
+      "where": {
+        "bn": "দলিলের জন্য সাব-রেজিস্ট্রি অফিস। পুরোনো বই ডিসি অফিসের রেকর্ড রুমে থাকতে পারে।",
+        "en": "The sub-registry office for deeds. Older books may be in the DC office record room."
+      },
+      "fee": {
+        "bn": "২০১৪ সালের তালিকায় দলিল খোঁজা প্রথম বছর ২০ টাকা, পরের প্রতি বছর ১৫ টাকা, সর্বোচ্চ ১৫০ টাকা। কপি প্রতি ১০০ বাংলা শব্দে ১০ টাকা, জরুরি হলে আরও ৫০ টাকা, কোর্ট ফি ২০ টাকা। ফি বদলাতে পারে, অফিসে জেনে নিন।",
+        "en": "In the 2014 schedule, a deed search is Tk 20 for one year and Tk 15 for each more, at most 150. The copy is Tk 10 per 100 Bangla words, Tk 50 extra if urgent, and Tk 20 court fee. Fees can change; ask the office."
+      },
+      "lost": null,
+      "note": {
+        "bn": "দলিল নম্বর, বছর ও অফিসের নাম লিখে রাখুন। নম্বর জানা না থাকলে অফিসে সূচি বই খোঁজা (তল্লাশ) যায়।",
+        "en": "Keep the deed number, year and office written down. If you do not know the number, the office index can be searched."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fee schedule 2014",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rd/2024/12/d31bd9da7343456a83940faf2deda9a4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "khatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "খতিয়ান (পর্চা)",
+        "en": "Khatian (porcha)"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "khotian",
+        "khatiyan",
+        "porcha",
+        "parcha",
+        "পর্চা",
+        "পরচা",
+        "record of rights"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "সরকারি রেকর্ডের কাগজ। এতে মালিকের নাম, অংশ, দাগ ও জমির পরিমাণ লেখা থাকে।",
+        "en": "A government record. It lists the owner's name, share, plot and land area."
+      },
+      "notShow": {
+        "bn": "শুধু খতিয়ান দিয়ে মালিকানা চূড়ান্ত হয় না।",
+        "en": "A khatian alone does not settle ownership."
+      },
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "খতিয়ান একটি রেকর্ড, দলিল নয়। ভুল প্রমাণ না হওয়া পর্যন্ত এর লেখা সঠিক ধরা হয়।",
+        "en": "A khatian is a record, not a deed. Its entries are presumed correct until proved wrong."
+      },
+      "sources": [
+        {
+          "name": "State Acquisition and Tenancy Act 1950",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-11-15-38-56-259.-Act-No.-XXVIII_1951_1983.pdf"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "cskhatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "সিএস খতিয়ান",
+        "en": "CS khatian"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "cs",
+        "c.s.",
+        "cadastral survey",
+        "সি এস"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "ব্রিটিশ আমলের প্রথম দাগ ধরে জরিপের রেকর্ড। এই জরিপ ১৮৮৮ থেকে ১৯৪০ সালে হয়।",
+        "en": "The record of the first plot survey, in British times. It ran from 1888 to 1940."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "বৃহত্তর সিলেটে এই জরিপ হয়নি। সেখানে সিএস না থাকা স্বাভাবিক।",
+        "en": "This survey was not done in greater Sylhet. Having no CS there is normal."
+      },
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "sakhatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "এসএ খতিয়ান",
+        "en": "SA khatian"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "sa",
+        "s.a.",
+        "এস এ"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "১৯৫৬ থেকে ১৯৬৩ সালের রেকর্ড। এটি মাঠে মেপে নয়, জমিদারের পুরোনো খাতা দেখে তৈরি।",
+        "en": "A record from 1956 to 1963. It was written from the zamindars' old registers, not measured on the ground."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "জরিপ বিভাগ নিজেই বলে, এর নির্ভুলতা নিয়ে প্রশ্ন আছে। অন্য রেকর্ডের সঙ্গে মিলিয়ে দেখুন।",
+        "en": "The survey department itself calls its accuracy questionable. Compare it with other records."
+      },
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "rskhatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "আরএস খতিয়ান",
+        "en": "RS khatian"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "rs",
+        "r.s.",
+        "revisional survey",
+        "আর এস"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "আগের রেকর্ড সংশোধনের জন্য পরে মাঠে গিয়ে করা জরিপের রেকর্ড।",
+        "en": "A record from a later field survey, done to correct earlier records."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "রাজশাহীতে ১৯৬৫-৬৬ সালে শুরু হয়। কয়েকটি এলাকায় এই জরিপ এখনও শেষ হয়নি।",
+        "en": "It began in Rajshahi in 1965-66. In several zones it is not finished yet."
+      },
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "bskhatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "বিএস বা বিআরএস খতিয়ান",
+        "en": "BS or BRS khatian"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "bs",
+        "brs",
+        "b.s.",
+        "বি এস",
+        "বিআরএস"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "বাংলাদেশ আমলের জরিপের রেকর্ড।",
+        "en": "A record from a survey done in the Bangladesh period."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "আরএস, বিএস ও বিআরএস নাম সব এলাকায় একভাবে ব্যবহার হয় না। আপনার এলাকায় কোনটি চলে, ভূমি অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "The names RS, BS and BRS are not used the same way everywhere. Please confirm at the land office which one your area uses."
+      },
+      "sources": [
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "citykhatian",
+      "pic": "khatian",
+      "colour": "blue",
+      "name": {
+        "bn": "সিটি জরিপ খতিয়ান",
+        "en": "City survey khatian"
+      },
+      "see": {
+        "bn": "নাম লেখা সরকারি খাতা",
+        "en": "Blue record book with a name"
+      },
+      "search": [
+        "city jorip",
+        "mohanagar",
+        "dhaka city survey",
+        "মহানগর জরিপ",
+        "সিটি জরিপ"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "ঢাকা মহানগর এলাকার জরিপের রেকর্ড।",
+        "en": "A record from the Dhaka metropolitan survey."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুমে।",
+        "en": "land.gov.bd, or the DC office record room."
+      },
+      "fee": {
+        "bn": "অনলাইন কপি ১০০ টাকা। সত্যায়িত কপি ১০০ টাকা, ডাকে নিলে আরও ৪০ টাকা।",
+        "en": "Online copy Tk 100. Certified copy Tk 100, plus Tk 40 by post."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "এটি শুধু ঢাকা মহানগরে আছে। অন্য এলাকায় না থাকা স্বাভাবিক।",
+        "en": "It exists only in the Dhaka metropolitan area. Not having it elsewhere is normal."
+      },
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "diara",
+      "pic": "survey",
+      "colour": "blue",
+      "name": {
+        "bn": "দিয়ারা জরিপ",
+        "en": "Diara survey"
+      },
+      "see": {
+        "bn": "জমির জরিপ",
+        "en": "Land survey"
+      },
+      "search": [
+        "diara",
+        "diyara",
+        "char land",
+        "চর জমি"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "নদী ও চরের জমির জরিপ।",
+        "en": "A survey of river and char land."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "bds",
+      "pic": "survey",
+      "colour": "blue",
+      "name": {
+        "bn": "বিডিএস (ডিজিটাল জরিপ)",
+        "en": "BDS (digital survey)"
+      },
+      "see": {
+        "bn": "জমির জরিপ",
+        "en": "Land survey"
+      },
+      "search": [
+        "bds",
+        "digital survey",
+        "ডিজিটাল জরিপ",
+        "বি ডি এস"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "নতুন ডিজিটাল জরিপ। এটি মৌজা ধরে ধরে হচ্ছে।",
+        "en": "The new digital survey. It is being done mouza by mouza."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "আপনার মৌজার অবস্থা settlement.gov.bd-এ দেখুন।",
+        "en": "See the status of your mouza at settlement.gov.bd."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এটি এখনও সারা দেশে হয়নি। আপনার এলাকায় না থাকা স্বাভাবিক।",
+        "en": "It is not nationwide yet. Not having it in your area is normal."
+      },
+      "sources": [
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        },
+        {
+          "name": "Ministry of Land circulars and guidelines list",
+          "url": "https://minland.gov.bd/pages/notification-circulars"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "draftkhatian",
+      "pic": "survey",
+      "colour": "blue",
+      "name": {
+        "bn": "মাঠ পর্চা ও ডিপি খতিয়ান",
+        "en": "Field porcha and DP khatian"
+      },
+      "see": {
+        "bn": "জমির জরিপ",
+        "en": "Land survey"
+      },
+      "search": [
+        "math porcha",
+        "dp khatian",
+        "draft khatian",
+        "ডিপি",
+        "খসড়া খতিয়ান"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "জরিপ চলার সময় দেওয়া খসড়া রেকর্ড।",
+        "en": "Draft records given while a survey is going on."
+      },
+      "notShow": {
+        "bn": "এটি চূড়ান্ত রেকর্ড নয়।",
+        "en": "It is not the final record."
+      },
+      "where": null,
+      "fee": {
+        "bn": "মাঠ পর্চা বিনামূল্যে।",
+        "en": "The field porcha is free."
+      },
+      "lost": null,
+      "note": {
+        "bn": "খসড়া রেকর্ড ৩০ দিন খোলা থাকে। ভুল থাকলে ওই সময়ের মধ্যে আপত্তি করা যায়।",
+        "en": "The draft stays open for 30 days. If there is a mistake, you can object in that time."
+      },
+      "sources": [
+        {
+          "name": "Survey stages, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922dc9c933eb65569e11412"
+        },
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "namjari",
+      "pic": "namjari",
+      "colour": "purple",
+      "name": {
+        "bn": "নামজারি (খারিজ)",
+        "en": "Namjari (mutation)"
+      },
+      "see": {
+        "bn": "পুরোনো নাম থেকে নতুন নাম",
+        "en": "Old name to new name"
+      },
+      "search": [
+        "namjari",
+        "kharij",
+        "mutation",
+        "e-namjari",
+        "ই-নামজারি",
+        "খারিজ",
+        "মিউটেশন"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "জমির নতুন মালিকের নাম সরকারি রেকর্ডে তোলা।",
+        "en": "Putting the new owner's name into the government record."
+      },
+      "notShow": {
+        "bn": "নামজারি একা মালিকানা চূড়ান্ত করে না।",
+        "en": "Namjari alone does not settle ownership."
+      },
+      "where": {
+        "bn": "land.gov.bd-এ আবেদন করুন। এসি (ল্যান্ড) অফিস যাচাই ও শুনানি করে আদেশ দেয়।",
+        "en": "Apply at land.gov.bd. The AC (Land) office checks, holds a hearing and gives the order."
+      },
+      "fee": {
+        "bn": "আবেদনে ৭০ টাকা, অনুমোদনের পর ১,১০০ টাকা। মোট ১,১৭০ টাকা।",
+        "en": "Tk 70 when applying and Tk 1,100 on approval. Total Tk 1,170."
+      },
+      "lost": null,
+      "note": {
+        "bn": "খবরে ২৮ দিনের কথা বলা হয়, তবে বেশি সময়ও লাগতে পারে। এগুলো কর্মদিবস কি না, অফিসে জেনে নিন। এটি সিটি কর্পোরেশনের হোল্ডিং নামজারি থেকে আলাদা।",
+        "en": "News reports say 28 days, but it can take longer. Ask the office whether these are working days. This is separate from the city's holding namjari."
+      },
+      "sources": [
+        {
+          "name": "Namjari leaflet, Land Reforms Board",
+          "url": "https://lrb.gov.bd/pages/static-pages/6922df59933eb65569e2164a"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        },
+        {
+          "name": "Namjari 28 days, bdnews24 (news)",
+          "url": "https://bangla.bdnews24.com/Jenerakun/632315991d16"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "namjarikhatian",
+      "pic": "namjari",
+      "colour": "purple",
+      "name": {
+        "bn": "নামজারি খতিয়ান",
+        "en": "Namjari khatian"
+      },
+      "see": {
+        "bn": "পুরোনো নাম থেকে নতুন নাম",
+        "en": "Old name to new name"
+      },
+      "search": [
+        "namjari khatian",
+        "kharij khatian",
+        "mutation khatian",
+        "খারিজ খতিয়ান",
+        "নামজারি পর্চা"
+      ],
+      "paper": true,
+      "fields": [
+        "khatianNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "কেনা, দান বা মৃত্যুর পর নতুন মালিকের নামে হওয়া খতিয়ান।",
+        "en": "The new khatian made in the new owner's name after a transfer or a death."
+      },
+      "notShow": {
+        "bn": "এটি দলিল নয়, আর একা মালিকানা চূড়ান্ত করে না।",
+        "en": "It is not a deed, and alone it does not settle ownership."
+      },
+      "where": {
+        "bn": "এসি (ল্যান্ড) অফিস দেয়। land.gov.bd-এ আবেদন করা যায়।",
+        "en": "Issued by the AC (Land) office. You can apply at land.gov.bd."
+      },
+      "fee": {
+        "bn": "নামজারির মোট ফি ১,১৭০ টাকা। খতিয়ানের অনলাইন কপি ১০০ টাকা।",
+        "en": "The total namjari fee is Tk 1,170. An online copy of the khatian is Tk 100."
+      },
+      "lost": {
+        "bn": "land.gov.bd বা ডিসি অফিসের রেকর্ড রুম থেকে আবার কপি নেওয়া যায়।",
+        "en": "You can get a copy again from land.gov.bd or the DC office record room."
+      },
+      "note": {
+        "bn": "নিজের নামে সর্বশেষ খতিয়ান ও হালনাগাদ খাজনার রসিদ না থাকলে জমি বিক্রি, দান বা আমমোক্তারনামা করা যায় না। ওয়ারিশ সূত্রে পাওয়া জমির নিয়ম আইনজীবীর কাছে নিশ্চিত হয়ে নিন।",
+        "en": "Without the latest khatian in your own name and an up-to-date land tax receipt, you cannot sell, gift or give a power of attorney over land. For inherited land, please confirm with a lawyer."
+      },
+      "sources": [
+        {
+          "name": "Namjari leaflet, Land Reforms Board",
+          "url": "https://lrb.gov.bd/pages/static-pages/6922df59933eb65569e2164a"
+        },
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        },
+        {
+          "name": "Land Crime Prevention and Remedy Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/f4f1cd067fec473c96a0c7824a419b4d.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "dcr",
+      "pic": "dcr",
+      "colour": "green",
+      "name": {
+        "bn": "ডিসিআর",
+        "en": "DCR"
+      },
+      "see": {
+        "bn": "সরকারি ফির রসিদ",
+        "en": "Government fee receipt"
+      },
+      "search": [
+        "dcr",
+        "duplicate carbon receipt",
+        "ডি সি আর"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "নামজারির মতো সরকারি ফি দেওয়ার রসিদ।",
+        "en": "A receipt for government fees such as the namjari fee."
+      },
+      "notShow": {
+        "bn": "এটি শুধু টাকা দেওয়া দেখায়, মালিকানা নয়।",
+        "en": "It shows payment only, not ownership."
+      },
+      "where": {
+        "bn": "এসি (ল্যান্ড) অফিস।",
+        "en": "The AC (Land) office."
+      },
+      "fee": {
+        "bn": "নামজারির সময় ১,১০০ টাকা।",
+        "en": "Tk 1,100 at namjari."
+      },
+      "lost": null,
+      "note": {
+        "bn": "এটি খাজনার রসিদ নয়।",
+        "en": "This is not the land tax receipt."
+      },
+      "sources": [
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        },
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "landtax",
+      "pic": "dakhila",
+      "colour": "green",
+      "name": {
+        "bn": "ভূমি উন্নয়ন কর (খাজনা)",
+        "en": "Land development tax (khajna)"
+      },
+      "see": {
+        "bn": "টাকার রসিদ আর টিক",
+        "en": "Money receipt with a tick"
+      },
+      "search": [
+        "khajna",
+        "khazna",
+        "land tax",
+        "ldtax",
+        "ভূমি কর",
+        "খাজনা"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "জমির জন্য সরকারকে দেওয়া বছরের কর। জরিমানা ছাড়া দেওয়ার শেষ দিন ৩০ জুন।",
+        "en": "The yearly tax paid to the government for land. The last day to pay without a penalty is 30 June."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "ldtax.gov.bd বা ইউনিয়ন ভূমি অফিসে।",
+        "en": "ldtax.gov.bd or the union land office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "তিন পার্বত্য জেলায় এই আইন চলে না। কৃষির ওপর নির্ভরশীল পরিবারের ২৫ বিঘা পর্যন্ত কৃষিজমির কর মওকুফ, তবে তখনও মওকুফ দাখিলা নিতে হয়। ২৫ বিঘার বেশি হলে সব কৃষিজমির কর দিতে হয়। টানা ৩ বছর কর না দিলে বছরে ৬.২৫% জরিমানা হয়, তারপর সরকার টাকা আদায়ের মামলা করতে পারে।",
+        "en": "This law does not apply in the three hill districts. Families who depend on farming are exempt for up to 25 bigha of farm land, but still take a waiver receipt. Above 25 bigha, all the farm land is taxed. After 3 unpaid years a 6.25% yearly penalty applies, and then the government can bring a recovery case."
+      },
+      "sources": [
+        {
+          "name": "Land Development Tax Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/db0881c8c3e24567b4b2987a20f2d9e4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "dakhila",
+      "pic": "dakhila",
+      "colour": "green",
+      "name": {
+        "bn": "দাখিলা (খাজনার রসিদ)",
+        "en": "Land tax receipt (dakhila)"
+      },
+      "see": {
+        "bn": "টাকার রসিদ আর টিক",
+        "en": "Money receipt with a tick"
+      },
+      "search": [
+        "dakhila",
+        "dakhil",
+        "khajna receipt",
+        "খাজনার রসিদ",
+        "কর রসিদ"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office",
+        "mouza",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "ভূমি উন্নয়ন কর দেওয়ার রসিদ।",
+        "en": "The receipt for paying land development tax."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানার পক্ষে সহায়ক কাগজ, একা চূড়ান্ত প্রমাণ নয়।",
+        "en": "It supports a claim of ownership but does not settle it alone."
+      },
+      "where": {
+        "bn": "ldtax.gov.bd বা ইউনিয়ন ভূমি অফিস।",
+        "en": "ldtax.gov.bd or the union land office."
+      },
+      "fee": null,
+      "lost": {
+        "bn": "ldtax.gov.bd-এ আপনার অ্যাকাউন্ট থেকে আবার প্রিন্ট করা যায়।",
+        "en": "You can print it again from your ldtax.gov.bd account."
+      },
+      "note": {
+        "bn": "যৌথ খতিয়ানে একজন শুধু নিজের অংশের কর দিতে পারেন না। এটি ৯ সেপ্টেম্বর ২০২৬-এর সরকারি নির্দেশ; তিন পার্বত্য জেলায় পাঠানো হয়নি।",
+        "en": "In a joint khatian, one owner cannot pay tax for only their own share. This is from a government circular of 9 September 2026, which was not sent to the three hill districts."
+      },
+      "sources": [
+        {
+          "name": "Land Development Tax Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/db0881c8c3e24567b4b2987a20f2d9e4.pdf"
+        },
+        {
+          "name": "Ministry of Land circular on joint khatian tax, 9 Sept 2026",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2026/8/774b374e-8196-4a3c-9583-9d5127930608.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "waiverreceipt",
+      "pic": "dakhila",
+      "colour": "green",
+      "name": {
+        "bn": "মওকুফ দাখিলা",
+        "en": "Waiver receipt"
+      },
+      "see": {
+        "bn": "টাকার রসিদ আর টিক",
+        "en": "Money receipt with a tick"
+      },
+      "search": [
+        "mowkuf dakhila",
+        "moukuf",
+        "tax waiver",
+        "খাজনা মওকুফ"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office",
+        "mouza",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "যে কৃষিজমির কর মওকুফ, তার জন্য দেওয়া রসিদ।",
+        "en": "A receipt for farm land that is exempt from tax."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "ldtax.gov.bd বা ইউনিয়ন ভূমি অফিস।",
+        "en": "ldtax.gov.bd or the union land office."
+      },
+      "fee": {
+        "bn": "২০১৫ সালের নিয়মে বছরে ১০ টাকা। এখনকার ফি অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "Tk 10 a year under the 2015 notice. Please confirm the present fee at the office."
+      },
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Land Development Tax Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/db0881c8c3e24567b4b2987a20f2d9e4.pdf"
+        },
+        {
+          "name": "Land tax notice 2015",
+          "url": "https://lsg-portal-admin.land.gov.bd/storage/PoripotroProggaponPDFDOCs/ysX7eX1VoysI79Vslw7ZTiFLqH9JtjBOXYX4jp0F.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "mouza",
+      "pic": "mouza",
+      "colour": "yellow",
+      "name": {
+        "bn": "মৌজা",
+        "en": "Mouza"
+      },
+      "see": {
+        "bn": "মৌজা এলাকা",
+        "en": "Mouza area"
+      },
+      "search": [
+        "mouja",
+        "mauza",
+        "mouza",
+        "মৌযা"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "জরিপের জন্য ভাগ করা এলাকা। একটি গ্রাম ও একটি মৌজা সব সময় এক নয়।",
+        "en": "An area marked out for land surveys. A village and a mouza are not always the same."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "jl",
+      "pic": "mouza",
+      "colour": "yellow",
+      "name": {
+        "bn": "জেএল নম্বর",
+        "en": "JL number"
+      },
+      "see": {
+        "bn": "মৌজা এলাকা",
+        "en": "Mouza area"
+      },
+      "search": [
+        "jl",
+        "j.l.",
+        "jurisdiction list",
+        "জে এল"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "উপজেলা বা থানার ভেতরে একটি মৌজার ক্রমিক নম্বর।",
+        "en": "The serial number of a mouza inside an upazila or thana."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "dag",
+      "pic": "map",
+      "colour": "yellow",
+      "name": {
+        "bn": "দাগ নম্বর",
+        "en": "Plot number (dag)"
+      },
+      "see": {
+        "bn": "দাগ আঁকা ভাঁজ করা নকশা",
+        "en": "Folded map with a pin"
+      },
+      "search": [
+        "dag",
+        "plot number",
+        "দাগ",
+        "কিত্তা"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "মৌজার নকশায় একটি জমির টুকরার নম্বর। নতুন জরিপে এই নম্বর বদলাতে পারে।",
+        "en": "The number of one piece of land on the mouza map. It can change in a new survey."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Government school book chapter (2024)",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dlrs/2024/12/6162adca9cac45f2b6e4e58a560fd2e0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "mouzamap",
+      "pic": "map",
+      "colour": "yellow",
+      "name": {
+        "bn": "মৌজা ম্যাপ (নকশা)",
+        "en": "Mouza map"
+      },
+      "see": {
+        "bn": "দাগ আঁকা ভাঁজ করা নকশা",
+        "en": "Folded map with a pin"
+      },
+      "search": [
+        "mouza map",
+        "naksha",
+        "noksha",
+        "land map",
+        "নকশা",
+        "মৌজা নকশা"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag"
+      ],
+      "what": {
+        "bn": "মৌজার সব দাগের সীমানা আঁকা সরকারি মানচিত্র।",
+        "en": "A government map with the borders of every plot in a mouza."
+      },
+      "notShow": {
+        "bn": "জমির অবস্থান ও আকার দেখায়, মালিকানা নয়।",
+        "en": "It shows place and shape, not ownership."
+      },
+      "where": {
+        "bn": "জরিপ বিভাগ বা ডিসি অফিসের রেকর্ড রুম।",
+        "en": "The survey department or the DC office record room."
+      },
+      "fee": {
+        "bn": "৫২০ টাকা। ডাকে নিলে ৬৩০ টাকা।",
+        "en": "Tk 520. By post Tk 630."
+      },
+      "lost": {
+        "bn": "জরিপ বিভাগ বা ডিসি অফিসের রেকর্ড রুম থেকে আবার নেওয়া যায়।",
+        "en": "You can get it again from the survey department or the DC office record room."
+      },
+      "note": null,
+      "sources": [
+        {
+          "name": "Land service fees, land.gov.bd",
+          "url": "https://land.gov.bd/vumisheba-fee"
+        },
+        {
+          "name": "Survey history, survey department",
+          "url": "https://dlrs.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "heircert",
+      "pic": "heir",
+      "colour": "purple",
+      "name": {
+        "bn": "ওয়ারিশ সনদ",
+        "en": "Heir certificate"
+      },
+      "see": {
+        "bn": "পরিবারের গাছ",
+        "en": "Family tree"
+      },
+      "search": [
+        "warish sonod",
+        "oarish",
+        "warishan",
+        "ওয়ারিশান সনদ",
+        "heir certificate"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "মৃত ব্যক্তির ওয়ারিশদের নামের সনদ।",
+        "en": "A certificate naming the heirs of a person who has died."
+      },
+      "notShow": {
+        "bn": "কে কত অংশ পাবেন, তা এই সনদ ঠিক করে না।",
+        "en": "It does not decide how much each heir gets."
+      },
+      "where": {
+        "bn": "ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশন।",
+        "en": "The union parishad, municipality or city corporation."
+      },
+      "fee": {
+        "bn": "এলাকাভেদে আলাদা। অফিসে জেনে নিন।",
+        "en": "It varies locally. Ask the office."
+      },
+      "lost": null,
+      "note": {
+        "bn": "এই সনদ দিয়ে সব ওয়ারিশ একসঙ্গে যৌথ নামজারির আবেদন করতে পারেন।",
+        "en": "With it, all heirs can apply together for a joint namjari."
+      },
+      "sources": [
+        {
+          "name": "Ministry of Land circular on heirs' namjari, 11 Feb 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/bd689a78b97d4dd4b7305f57f21c88dc.pdf"
+        },
+        {
+          "name": "Namjari leaflet, Land Reforms Board",
+          "url": "https://lrb.gov.bd/pages/static-pages/6922df59933eb65569e2164a"
+        },
+        {
+          "name": "Succession certificate, lawhelpbd.com",
+          "url": "https://lawhelpbd.com/article/succession-certificate/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "successioncert",
+      "pic": "court",
+      "colour": "purple",
+      "name": {
+        "bn": "উত্তরাধিকার সনদ",
+        "en": "Succession certificate"
+      },
+      "see": {
+        "bn": "আদালতের কাগজ",
+        "en": "Court paper"
+      },
+      "search": [
+        "uttoradhikar sonod",
+        "succession certificate",
+        "সাকসেশন সার্টিফিকেট"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "মৃত ব্যক্তির ব্যাংকের টাকা বা শেয়ারের মতো অস্থাবর সম্পদের জন্য আদালতের কাগজ।",
+        "en": "A court paper for movable property of a person who has died, such as bank money or shares."
+      },
+      "notShow": {
+        "bn": "সাধারণত এটি জমির জন্য নয়। এটি ওয়ারিশ সনদ থেকে আলাদা।",
+        "en": "It is not normally for land. It is different from the heir certificate."
+      },
+      "where": {
+        "bn": "দেওয়ানি আদালত।",
+        "en": "The civil court."
+      },
+      "fee": {
+        "bn": "২০,০০০ টাকা পর্যন্ত ফি নেই। ১ লাখ টাকা পর্যন্ত ১%, তার ওপরে ২%।",
+        "en": "No fee up to Tk 20,000. 1% up to Tk 1 lakh, and 2% above that."
+      },
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Succession certificate, lawhelpbd.com",
+          "url": "https://lawhelpbd.com/article/succession-certificate/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "deathcert",
+      "pic": "death",
+      "colour": "purple",
+      "name": {
+        "bn": "মৃত্যু সনদ",
+        "en": "Death certificate"
+      },
+      "see": {
+        "bn": "মৃত্যুর সনদ",
+        "en": "Death certificate"
+      },
+      "search": [
+        "mrittu sonod",
+        "mrityu sonod",
+        "death certificate",
+        "মৃত্যু নিবন্ধন"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "একজন মানুষের মৃত্যুর তথ্য লেখা সনদ।",
+        "en": "A certificate recording a person's death."
+      },
+      "notShow": {
+        "bn": "ওয়ারিশ কারা, তা দেখায় না। তার জন্য ওয়ারিশ সনদ আছে।",
+        "en": "It does not show who the heirs are. The heir certificate does that."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "কাছে রাখা ভালো। আপনার কাজে লাগবে কি না, অফিসে নিশ্চিত হয়ে নিন। এটি আমাদের পরামর্শ, কোনো আইনের কথা নয়।",
+        "en": "Good to keep. Please confirm with the office whether you need it. This is our suggestion, not a rule from a law."
+      },
+      "sources": [
+        {
+          "name": "Succession certificate, lawhelpbd.com",
+          "url": "https://lawhelpbd.com/article/succession-certificate/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "sharelist",
+      "pic": "share",
+      "colour": "green",
+      "name": {
+        "bn": "অংশের লিখিত তালিকা",
+        "en": "Written list of shares"
+      },
+      "see": {
+        "bn": "ভাগ করা জমি",
+        "en": "Land cut into shares"
+      },
+      "search": [
+        "ongsher talika",
+        "share list",
+        "fara'id",
+        "ফারায়েজ",
+        "হিস্যা"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "mouza",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "কোন ওয়ারিশের কত অংশ, পরিবারের লেখা সেই তালিকা। যৌথ নামজারিতে প্রত্যেকের অংশ লেখা থাকে।",
+        "en": "The family's written list of each heir's share. In a joint namjari, every share is written."
+      },
+      "notShow": {
+        "bn": "এটি নিবন্ধিত বণ্টননামা নয়।",
+        "en": "It is not a registered partition deed."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "অংশ নিয়ে সন্দেহ থাকলে আইনজীবীর পরামর্শ নিন।",
+        "en": "If you are unsure about the shares, ask a lawyer."
+      },
+      "sources": [
+        {
+          "name": "Ministry of Land circular on heirs' namjari, 11 Feb 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/bd689a78b97d4dd4b7305f57f21c88dc.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "relationproof",
+      "pic": "family",
+      "colour": "purple",
+      "name": {
+        "bn": "সম্পর্কের প্রমাণ",
+        "en": "Proof of relationship"
+      },
+      "see": {
+        "bn": "পরিবারের মানুষ",
+        "en": "Family members"
+      },
+      "search": [
+        "somporker proman",
+        "relationship proof",
+        "সম্পর্ক"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "দাতা ও গ্রহীতার পারিবারিক সম্পর্ক দেখানোর কাগজ।",
+        "en": "A paper showing the family relationship between giver and receiver."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "হেবা বা দানের ঘোষণায় ১০০ টাকার ফি শুধু কিছু নিকট আত্মীয়ের জন্য। কোন কাগজ চলবে, অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "The Tk 100 fee for a heba or gift declaration is only for certain close relatives. Please confirm with the office which paper is accepted."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        },
+        {
+          "name": "Registration fees, Directorate of Registration",
+          "url": "https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "preemption",
+      "pic": "court",
+      "colour": "purple",
+      "name": {
+        "bn": "অগ্রক্রয়",
+        "en": "Pre-emption"
+      },
+      "see": {
+        "bn": "আদালতের কাগজ",
+        "en": "Court paper"
+      },
+      "search": [
+        "ogrokroy",
+        "shufa",
+        "preemption",
+        "শুফা",
+        "প্রিয়েমশন"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "শরিক নিজের অংশ বাইরের কারও কাছে বিক্রি করলে, আদালতের মাধ্যমে সেই জমি নিজে কিনে নেওয়ার দাবি। এর সময়সীমা কম।",
+        "en": "When a co-sharer sells their share to an outsider, a claim through the court to buy that land yourself. The time limit is short."
+      },
+      "notShow": null,
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "ওয়ারিশ সূত্রে শরিক হলে, নোটিশ পাওয়া বা জানার দিন থেকে ২ মাস; নিবন্ধনের ৩ বছর পর আর নয়। দ্রুত আইনজীবীর পরামর্শ নিন।",
+        "en": "For a co-sharer by inheritance: 2 months from notice or knowledge, and never after 3 years from registration. Ask a lawyer quickly."
+      },
+      "sources": [
+        {
+          "name": "State Acquisition and Tenancy Act 1950",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-11-15-38-56-259.-Act-No.-XXVIII_1951_1983.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "courtdecree",
+      "pic": "court",
+      "colour": "purple",
+      "name": {
+        "bn": "আদালতের রায় ও ডিক্রি",
+        "en": "Court judgment and decree"
+      },
+      "see": {
+        "bn": "আদালতের কাগজ",
+        "en": "Court paper"
+      },
+      "search": [
+        "ray",
+        "decree",
+        "dikri",
+        "court order",
+        "ডিক্রি",
+        "রায়"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office",
+        "mouza",
+        "dag"
+      ],
+      "what": {
+        "bn": "জমি নিয়ে আদালতের সিদ্ধান্তের কাগজ। এটি দিয়ে নামজারির আবেদন করা যায়।",
+        "en": "The paper of a court's decision. It can be used to apply for namjari."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "যে আদালত রায় দিয়েছে।",
+        "en": "The court that gave the decision."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "রায়ের অর্থ বুঝতে আইনজীবীর পরামর্শ নিন।",
+        "en": "Ask a lawyer what the decision means."
+      },
+      "sources": [
+        {
+          "name": "Namjari leaflet, Land Reforms Board",
+          "url": "https://lrb.gov.bd/pages/static-pages/6922df59933eb65569e2164a"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "khasland",
+      "pic": "khas",
+      "colour": "green",
+      "name": {
+        "bn": "খাস জমি",
+        "en": "Khas land"
+      },
+      "see": {
+        "bn": "সরকারি জমি",
+        "en": "Government land"
+      },
+      "search": [
+        "khas jomi",
+        "khash",
+        "khas land",
+        "সরকারি জমি"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "সরকারের মালিকানার জমি, যা জেলা প্রশাসন দেখাশোনা করে।",
+        "en": "Land owned by the government and looked after by the district administration."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "জেলা প্রশাসকের (ডিসি) অফিস।",
+        "en": "The Deputy Commissioner's (DC) office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এক দাগে খাস ও ব্যক্তিগত জমি মিশে থাকলে, নামজারি খাস অংশে কোনো অধিকার দেয় না। ২০২৩ সালের আইনে বসতবাড়ির জন্য দেওয়া খাস জমি ওয়ারিশরা পান, কিন্তু বিক্রি বা হস্তান্তর করা যায় না।",
+        "en": "If khas and private land are mixed in one plot, namjari gives no right over the khas part. Under the 2023 Act, khas land given for a homestead can be inherited but not sold or transferred."
+      },
+      "sources": [
+        {
+          "name": "Ministry of Land circular, 28 Sept 2026",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2026/9/397cd83a-26fb-4ed2-b346-49e4eb802283.pdf"
+        },
+        {
+          "name": "Land Reform Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/69421a1bd9264654b49689a7021282b2.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "settlementorder",
+      "pic": "settlement",
+      "colour": "green",
+      "name": {
+        "bn": "বন্দোবস্তের আদেশ",
+        "en": "Settlement order"
+      },
+      "see": {
+        "bn": "সরকারি জমির কাগজ",
+        "en": "Government land paper"
+      },
+      "search": [
+        "bondobosto",
+        "settlement order",
+        "khas bondobosto",
+        "বন্দোবস্ত"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "যে আদেশে সরকার কাউকে খাস জমি দিয়েছে, সেই আদেশ বা তার মামলার নম্বর।",
+        "en": "The order or case number by which the government gave someone khas land."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "জেলা প্রশাসকের (ডিসি) অফিস।",
+        "en": "The DC office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "কী কী কাগজ লাগে, তার পুরো সরকারি তালিকা পাওয়া যায়নি। ডিসি অফিসে নিশ্চিত হয়ে নিন। ২০২৩ সালের আইনে বসতবাড়ির জন্য দেওয়া খাস জমি ওয়ারিশরা পান, কিন্তু বিক্রি বা হস্তান্তর করা যায় না।",
+        "en": "A full official list of papers was not found. Please confirm at the DC office. Under the 2023 Act, khas land given for a homestead can be inherited but not sold or transferred."
+      },
+      "sources": [
+        {
+          "name": "Agricultural khas land policy 1997 (copy)",
+          "url": "https://pamad.disasterdisplacement.org/wp-content/uploads/sites/2/2025/07/06-1997_Agricultural_Khas.pdf"
+        },
+        {
+          "name": "Ministry of Land circulars and guidelines list",
+          "url": "https://minland.gov.bd/pages/notification-circulars"
+        },
+        {
+          "name": "Land Reform Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/69421a1bd9264654b49689a7021282b2.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "kabuliyat",
+      "pic": "settlement",
+      "colour": "green",
+      "name": {
+        "bn": "কবুলিয়ত",
+        "en": "Kabuliyat"
+      },
+      "see": {
+        "bn": "সরকারি জমির কাগজ",
+        "en": "Government land paper"
+      },
+      "search": [
+        "kobuliyat",
+        "kabuliat",
+        "kabuliyot",
+        "কবুলিয়াত"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "সরকারি জমি বন্দোবস্ত নেওয়ার সময়ের একটি কাগজ।",
+        "en": "A paper made when government land is settled on someone."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "জেলা প্রশাসকের (ডিসি) অফিস।",
+        "en": "The DC office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "আপনার জমির জন্য এটি লাগবে কি না, ডিসি অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "Please confirm at the DC office whether your land needs it."
+      },
+      "sources": [
+        {
+          "name": "Ministry of Land circulars and guidelines list",
+          "url": "https://minland.gov.bd/pages/notification-circulars"
+        },
+        {
+          "name": "Agricultural khas land policy 1997 (copy)",
+          "url": "https://pamad.disasterdisplacement.org/wp-content/uploads/sites/2/2025/07/06-1997_Agricultural_Khas.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "possession",
+      "pic": "possession",
+      "colour": "yellow",
+      "name": {
+        "bn": "পজেশন",
+        "en": "Possession (shop)"
+      },
+      "see": {
+        "bn": "দোকান ব্যবহারের কাগজ",
+        "en": "Paper about using a shop"
+      },
+      "search": [
+        "possession",
+        "pojeshon",
+        "pogession",
+        "পজিশন",
+        "দখল"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "দোকান ব্যবহার বা দখলে রাখার বোঝাপড়া। এতে আপনার কী অধিকার আছে, কাগজটি আইনজীবীকে দেখিয়ে জেনে নিন।",
+        "en": "An arrangement for using or holding a shop. Ask a lawyer what right the paper gives."
+      },
+      "notShow": {
+        "bn": "পজেশনের কাগজ থাকলেই দোকানের মালিক হওয়া যায় না।",
+        "en": "Having a possession paper does not by itself make you the owner."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        },
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "marketagreement",
+      "pic": "possession",
+      "colour": "yellow",
+      "name": {
+        "bn": "পজেশন বা মার্কেটের চুক্তিপত্র",
+        "en": "Possession or market agreement"
+      },
+      "see": {
+        "bn": "দোকান ব্যবহারের কাগজ",
+        "en": "Paper about using a shop"
+      },
+      "search": [
+        "possession agreement",
+        "market agreement",
+        "pojeshon chukti",
+        "দোকানের চুক্তি"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "amount"
+      ],
+      "what": {
+        "bn": "দোকান ব্যবহার নিয়ে মার্কেটের মালিক বা কর্তৃপক্ষের সঙ্গে করা চুক্তি।",
+        "en": "An agreement with the market owner or authority about using the shop."
+      },
+      "notShow": {
+        "bn": "এই কাগজ দোকান ব্যবহারের চুক্তি দেখায়। এটি মালিকানা না-ও দেখাতে পারে।",
+        "en": "This paper shows an agreement about using the shop. It may not show ownership."
+      },
+      "where": {
+        "bn": "মার্কেটের মালিক বা কর্তৃপক্ষ।",
+        "en": "The market owner or authority."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এই কাগজ কী অধিকার দেয়, আইনজীবীকে জিজ্ঞেস করুন। এটি ভাড়ার চুক্তি হলে, আর মেয়াদ এক বছরের বেশি হলে, নিবন্ধন লাগে।",
+        "en": "Ask a lawyer what right it gives. If it is a lease for more than one year, it must be registered."
+      },
+      "sources": [
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        },
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "salami",
+      "pic": "advance",
+      "colour": "yellow",
+      "name": {
+        "bn": "সালামি",
+        "en": "Salami (premium)"
+      },
+      "see": {
+        "bn": "আগাম টাকার রসিদ",
+        "en": "Advance money receipt"
+      },
+      "search": [
+        "salami",
+        "selami",
+        "সেলামি",
+        "premium",
+        "পাগড়ি"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "ভাড়ার বাইরে এককালীন নেওয়া টাকা। ভাড়ার আইনে সাধারণত এটি নেওয়া নিষেধ, তবে ভবন তৈরির কিছু দীর্ঘ ইজারায় ব্যতিক্রম আছে।",
+        "en": "A one-time payment on top of rent. The rent law generally prohibits it, with an exception for some long building leases."
+      },
+      "notShow": {
+        "bn": "এই টাকা দিলে দোকানে থাকার আলাদা অধিকার জন্মায় না।",
+        "en": "Paying it does not create a separate right to stay in the shop."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এই টাকা ফেরত চাইলে, টাকা দেওয়ার ৬ মাসের মধ্যে ভাড়া নিয়ন্ত্রকের কাছে আবেদন করতে হয়। দেরি না করে আইনজীবীর পরামর্শ নিন।",
+        "en": "To ask for it back, apply to the Rent Controller within 6 months of paying. Ask a lawyer soon."
+      },
+      "sources": [
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        },
+        {
+          "name": "Premises Rent Control Act 1991 (mirror copy)",
+          "url": "https://advocatetanmoy.com/bari-bhara-niyantran-aain-1991/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "advance",
+      "pic": "advance",
+      "colour": "yellow",
+      "name": {
+        "bn": "অগ্রিমের রসিদ",
+        "en": "Advance receipt"
+      },
+      "see": {
+        "bn": "আগাম টাকার রসিদ",
+        "en": "Advance money receipt"
+      },
+      "search": [
+        "ogrim",
+        "advance",
+        "agrim",
+        "জামানত",
+        "অ্যাডভান্স"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "আগে থেকে দেওয়া ভাড়ার টাকার রসিদ।",
+        "en": "A receipt for rent paid in advance."
+      },
+      "notShow": {
+        "bn": "এতে দোকান বা বাড়িতে থাকার আলাদা অধিকার হয় না।",
+        "en": "It does not give a separate right to stay."
+      },
+      "where": {
+        "bn": "বাড়ি বা দোকানের মালিকের কাছ থেকে।",
+        "en": "From the landlord."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "আইন অনুযায়ী ভাড়া নিয়ন্ত্রকের অনুমতি ছাড়া এক মাসের বেশি ভাড়া অগ্রিম নেওয়া যায় না।",
+        "en": "By law, more than one month's rent cannot be taken in advance without the Rent Controller's approval."
+      },
+      "sources": [
+        {
+          "name": "Premises Rent Control Act 1991 (mirror copy)",
+          "url": "https://advocatetanmoy.com/bari-bhara-niyantran-aain-1991/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "rentagreement",
+      "pic": "rent",
+      "colour": "blue",
+      "name": {
+        "bn": "ভাড়ার চুক্তিপত্র",
+        "en": "Rent agreement"
+      },
+      "see": {
+        "bn": "চাবি আর কাগজ",
+        "en": "Paper and key"
+      },
+      "search": [
+        "bharar chukti",
+        "vara chukti",
+        "rent agreement",
+        "lease",
+        "ভাড়া চুক্তি",
+        "ইজারা"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "amount"
+      ],
+      "what": {
+        "bn": "ভাড়া কত, কত দিনের জন্য আর কী শর্তে, তার লিখিত কাগজ। মেয়াদ এক বছরের বেশি হলে নিবন্ধন করতে হয়।",
+        "en": "A written paper with the rent, the period and the terms. It must be registered if it is for more than one year."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "It does not show ownership."
+      },
+      "where": {
+        "bn": "দুই পক্ষ মিলে করেন। নিবন্ধন হয় সাব-রেজিস্ট্রি অফিসে।",
+        "en": "Both sides make it. It is registered at the sub-registry office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "যে ভাড়া বছর বছর চলে, বা যে চুক্তিতে ভাড়া বছর হিসেবে ধরা, তা-ও নিবন্ধন করতে হয়।",
+        "en": "Year-to-year leases and leases with yearly rent must also be registered."
+      },
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "shortrentagreement",
+      "pic": "rent",
+      "colour": "blue",
+      "name": {
+        "bn": "কম মেয়াদের লিখিত ভাড়ার চুক্তি",
+        "en": "Written agreement for a shorter rent term"
+      },
+      "see": {
+        "bn": "চাবি আর কাগজ",
+        "en": "Paper and key"
+      },
+      "search": [
+        "short rent agreement",
+        "এক বছরের ভাড়া",
+        "bharar chukti"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "এক বছর বা তার কম সময়ের ভাড়ার লিখিত চুক্তি।",
+        "en": "A written rent agreement for one year or less."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "It does not show ownership."
+      },
+      "where": {
+        "bn": "দুই পক্ষ মিলে লিখে সই করেন।",
+        "en": "Both sides write and sign it."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "লিখিত থাকা ভালো অভ্যাস। লেখা না থাকলেও, মুখে কথা বলে জায়গা বুঝে নিলে ভাড়া বৈধ হতে পারে।",
+        "en": "Having it in writing is good practice. Without it, an oral agreement with possession can still be valid."
+      },
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "rentreceipt",
+      "pic": "rentreceipt",
+      "colour": "green",
+      "name": {
+        "bn": "ভাড়ার রসিদ",
+        "en": "Rent receipt"
+      },
+      "see": {
+        "bn": "ভাড়ার রসিদ",
+        "en": "Rent receipt"
+      },
+      "search": [
+        "bharar roshid",
+        "vara roshid",
+        "rent receipt",
+        "ভাড়া রসিদ"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "ভাড়া দেওয়ার প্রমাণ। প্রতি মাসেরটা রেখে দিন।",
+        "en": "Proof that rent was paid. Keep the one for every month."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "It does not show ownership."
+      },
+      "where": {
+        "bn": "ভাড়া নেওয়ার সঙ্গে সঙ্গে মালিকের সই করা রসিদ দেওয়ার কথা।",
+        "en": "The landlord should give a signed receipt as soon as rent is paid."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "একটি মামলায় ভাড়াটিয়া ভাড়ার রসিদ দেখাতে পারেননি। এটি তাঁর হারার একটি কারণ ছিল।",
+        "en": "In one court case, not having rent receipts was part of why the tenant lost."
+      },
+      "sources": [
+        {
+          "name": "Premises Rent Control Act 1991 (mirror copy)",
+          "url": "https://advocatetanmoy.com/bari-bhara-niyantran-aain-1991/"
+        },
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "tradelicence",
+      "pic": "trade",
+      "colour": "red",
+      "name": {
+        "bn": "ট্রেড লাইসেন্স",
+        "en": "Trade licence"
+      },
+      "see": {
+        "bn": "দোকানের সনদ",
+        "en": "Framed shop certificate"
+      },
+      "search": [
+        "trade license",
+        "trade licence",
+        "ব্যবসার লাইসেন্স",
+        "ট্রেড লাইসেন্স"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office",
+        "holdingNo"
+      ],
+      "what": {
+        "bn": "নির্দিষ্ট ঠিকানায় নির্দিষ্ট ব্যবসা করার অনুমতি। মেয়াদ শেষ হলে নবায়ন করতে হয়।",
+        "en": "Permission to do a named business at a named address. It must be renewed when it ends."
+      },
+      "notShow": {
+        "bn": "এটি দোকানের মালিকানা বা সেখানে থাকার অধিকার দেখায় না।",
+        "en": "It does not show ownership of the shop or a right to stay there."
+      },
+      "where": {
+        "bn": "আপনার এলাকার সিটি কর্পোরেশন বা স্থানীয় লাইসেন্স অফিস।",
+        "en": "Your city corporation or local licence office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "সিটি কর্পোরেশনে ৩০ সেপ্টেম্বরের পর নবায়ন করলে মাসে ১০০ টাকা বা লাইসেন্স ফির ১০%, যেটি বেশি, বাড়তি টাকা (সারচার্জ) লাগতে পারে।",
+        "en": "In city corporations, renewing after 30 September can bring a monthly surcharge of Tk 100 or 10% of the licence fee, whichever is more."
+      },
+      "sources": [
+        {
+          "name": "City Corporation Model Tax Schedule 2016",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dncc/2024/12/7f1f5f6f2d104aaebba9c5e53fccdb51.pdf"
+        },
+        {
+          "name": "Trade licence, Dhaka North City Corporation",
+          "url": "https://dncc.gov.bd/pages/static-pages/6922e06d933eb65569e27049"
+        },
+        {
+          "name": "Trade licence, Dhaka South City Corporation",
+          "url": "https://dscc.gov.bd/pages/static-pages/6922dba2933eb65569e0b707"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "allotment",
+      "pic": "allot",
+      "colour": "blue",
+      "name": {
+        "bn": "বরাদ্দপত্র",
+        "en": "Allotment letter"
+      },
+      "see": {
+        "bn": "বরাদ্দের চিঠি",
+        "en": "Allotment letter"
+      },
+      "search": [
+        "boraddo",
+        "boraddopotro",
+        "allotment",
+        "এলটমেন্ট",
+        "বরাদ্দ"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office",
+        "amount"
+      ],
+      "what": {
+        "bn": "সরকারি মার্কেট, কর্তৃপক্ষ বা ডেভেলপার আপনার নামে দোকান, প্লট বা ফ্ল্যাট নির্ধারণ করেছে, তার চিঠি।",
+        "en": "A letter saying a public market, authority or developer has set aside a shop, plot or flat for you."
+      },
+      "notShow": {
+        "bn": "এটি নিবন্ধিত দলিল নয়।",
+        "en": "It is not a registered deed."
+      },
+      "where": {
+        "bn": "যে কর্তৃপক্ষ বা ডেভেলপার বরাদ্দ দিয়েছে।",
+        "en": "The authority or developer that made the allotment."
+      },
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        },
+        {
+          "name": "RAJUK commercial space allotment rules",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2026/3/0cbaead5-1932-49a1-9c02-312396351c78.pdf"
+        },
+        {
+          "name": "Market list, Dhaka South City Corporation",
+          "url": "https://dscc.gov.bd/pages/static-pages/6922df27933eb65569e20397"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "chandina",
+      "pic": "govt",
+      "colour": "yellow",
+      "name": {
+        "bn": "চান্দিনা ভিটি",
+        "en": "Chandina viti"
+      },
+      "see": {
+        "bn": "সরকারি অফিস",
+        "en": "Government office"
+      },
+      "search": [
+        "chandina viti",
+        "chandina bhiti",
+        "hat bazar",
+        "হাট-বাজার",
+        "চান্দিনা ভিটা"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office",
+        "mouza",
+        "dag",
+        "amount"
+      ],
+      "what": {
+        "bn": "সরকারি হাট-বাজারে দোকানের জন্য দেওয়া ছোট জায়গা। এটি এক বছরের জন্য ইজারা দেওয়া হয়।",
+        "en": "A small space for a shop in a government hat-bazar. It is leased for one year."
+      },
+      "notShow": {
+        "bn": "জমির মালিক সরকারই থাকে।",
+        "en": "The government remains the owner of the land."
+      },
+      "where": {
+        "bn": "জেলা প্রশাসকের (ডিসি) অফিস।",
+        "en": "The DC office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "একজনকে সর্বোচ্চ ০.০০৫ একর দেওয়া যায়। সরকারের দরকার হলে জায়গা ফেরত দিতে হয়।",
+        "en": "One person can get at most 0.005 acre. It must be given back if the government needs it."
+      },
+      "sources": [
+        {
+          "name": "Hat and Bazar Act 2023",
+          "url": "http://www.dpp.gov.bd/upload_file/gazettes/47758_51017.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "titlecopy",
+      "pic": "deed",
+      "colour": "red",
+      "name": {
+        "bn": "মালিকের দলিলের কপি",
+        "en": "Copy of the owner's title papers"
+      },
+      "see": {
+        "bn": "লাল সিল আর সই",
+        "en": "Red seal and signature"
+      },
+      "search": [
+        "malik er dolil copy",
+        "landlord title",
+        "seller title",
+        "মালিকানার কপি"
+      ],
+      "paper": true,
+      "fields": [
+        "deedNo",
+        "year",
+        "office",
+        "mouza",
+        "jl",
+        "dag",
+        "khatianNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "যিনি বিক্রি করছেন বা ভাড়া দিচ্ছেন, তাঁর দলিল বা ক্ষমতার কাগজের কপি।",
+        "en": "A copy of the deed or authority of the person selling or letting."
+      },
+      "notShow": {
+        "bn": "মালিকানায় কোনো বিরোধ নেই, তা দেখায় না।",
+        "en": "It does not show that the title is free of disputes."
+      },
+      "where": {
+        "bn": "বিক্রেতা, বাড়ির মালিক বা মার্কেটের মালিকের কাছে চান।",
+        "en": "Ask the seller, landlord or market owner."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "রাখা ভালো অভ্যাস। আপনার কাজে লাগবে কি না, নিশ্চিত হয়ে নিন।",
+        "en": "Good practice to keep. Please confirm whether you need it."
+      },
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "transferconsent",
+      "pic": "possession",
+      "colour": "yellow",
+      "name": {
+        "bn": "হস্তান্তরের সম্মতিপত্র",
+        "en": "Transfer consent"
+      },
+      "see": {
+        "bn": "দোকান ব্যবহারের কাগজ",
+        "en": "Paper about using a shop"
+      },
+      "search": [
+        "hostantor sommoti",
+        "transfer consent",
+        "noc",
+        "অনাপত্তিপত্র"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "দোকান অন্যের কাছে দিতে মার্কেটের মালিকের লিখিত সম্মতি।",
+        "en": "The market owner's written consent to pass the shop to someone else."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "মার্কেটের মালিক বা কর্তৃপক্ষ।",
+        "en": "The market owner or authority."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "চুক্তিতে সম্মতির কথা থাকলে এটি রাখুন। লাগবে কি না, চুক্তি দেখে নিশ্চিত হয়ে নিন।",
+        "en": "Keep it if the agreement asks for consent. Please confirm by reading your agreement."
+      },
+      "sources": [
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "firelicence",
+      "pic": "fire",
+      "colour": "red",
+      "name": {
+        "bn": "ফায়ার লাইসেন্স",
+        "en": "Fire licence"
+      },
+      "see": {
+        "bn": "আগুন থেকে নিরাপত্তা",
+        "en": "Fire safety"
+      },
+      "search": [
+        "fire license",
+        "fire licence",
+        "অগ্নি লাইসেন্স",
+        "ফায়ার সার্ভিস"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "গুদাম বা কারখানা হিসেবে ব্যবহার করা জায়গার জন্য লাইসেন্স। প্রতি বছর নবায়ন করতে হয়।",
+        "en": "A licence for premises used as a warehouse or workshop. It is renewed every year."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "ফায়ার সার্ভিস অফিস।",
+        "en": "The Fire Service office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "সাধারণ ছোট দোকানে এটি লাগে কি না, অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "Please confirm with the office whether an ordinary small shop needs it."
+      },
+      "sources": [
+        {
+          "name": "Fire licence, legalseba.com",
+          "url": "https://legalseba.com/bd-licenses/fire-license-in-bangladesh/"
+        },
+        {
+          "name": "Fire licence renewal notice, Fire Service",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fireservice/2024/12/4749400f88c04e329500aae6dfff9ab3.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B",
+      "reviewed": false
+    },
+    {
+      "id": "holdingno",
+      "pic": "holding",
+      "colour": "yellow",
+      "name": {
+        "bn": "হোল্ডিং নম্বর",
+        "en": "Holding number"
+      },
+      "see": {
+        "bn": "নম্বর লেখা বাড়ি",
+        "en": "House with a number"
+      },
+      "search": [
+        "holding number",
+        "holding no",
+        "বাড়ির নম্বর",
+        "হোল্ডিং রেকর্ড"
+      ],
+      "paper": true,
+      "fields": [
+        "holdingNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "সিটি কর্পোরেশন বা পৌরসভার খাতায় আপনার বাড়ি বা দোকানের নম্বর। এটি কর নেওয়ার জন্য।",
+        "en": "The number of your house or shop in the city or municipality's book. It is used for tax."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানার চূড়ান্ত প্রমাণ নয়।",
+        "en": "It is not final proof of ownership."
+      },
+      "where": {
+        "bn": "সিটি কর্পোরেশন বা পৌরসভা।",
+        "en": "The city corporation or municipality."
+      },
+      "fee": null,
+      "lost": null,
+      "note": null,
+      "sources": [
+        {
+          "name": "Holding tax, Dhaka North City Corporation",
+          "url": "https://dncc.gov.bd/pages/static-pages/6922de25933eb65569e188c5"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "holdingtax",
+      "pic": "holding",
+      "colour": "yellow",
+      "name": {
+        "bn": "হোল্ডিং ট্যাক্স",
+        "en": "Holding tax"
+      },
+      "see": {
+        "bn": "নম্বর লেখা বাড়ি",
+        "en": "House with a number"
+      },
+      "search": [
+        "holding tax",
+        "house tax",
+        "পৌরকর",
+        "গৃহকর",
+        "হোল্ডিং কর"
+      ],
+      "paper": true,
+      "fields": [
+        "holdingNo",
+        "year",
+        "office",
+        "amount"
+      ],
+      "what": {
+        "bn": "বাড়ি, ফ্ল্যাট বা দোকানের জন্য সিটি কর্পোরেশন বা পৌরসভাকে দেওয়া কর। এর রসিদগুলো রেখে দিন।",
+        "en": "Tax paid to the city corporation or municipality for a house, flat or shop. Keep the receipts."
+      },
+      "notShow": {
+        "bn": "রসিদ কর দেওয়া দেখায়, মালিকানা নয়।",
+        "en": "The receipt shows tax was paid, not ownership."
+      },
+      "where": {
+        "bn": "সিটি কর্পোরেশন বা পৌরসভা।",
+        "en": "The city corporation or municipality."
+      },
+      "fee": {
+        "bn": "ঢাকা উত্তরে সিটি কর্পোরেশনের ধরা বার্ষিক মূল্যের ওপর বাড়ির জন্য ১২%, বাণিজ্যিক ২৩%। ঢাকা দক্ষিণে ১২%।",
+        "en": "In Dhaka North, 12% of the yearly value set by the city corporation for homes and 23% for commercial. In Dhaka South, 12%."
+      },
+      "lost": null,
+      "note": {
+        "bn": "এটি ভূমি উন্নয়ন কর (খাজনা) থেকে আলাদা। বিলে লেখা তারিখের মধ্যে দিন।",
+        "en": "It is separate from land development tax (khajna). Pay by the date on the bill."
+      },
+      "sources": [
+        {
+          "name": "Holding tax, Dhaka North City Corporation",
+          "url": "https://dncc.gov.bd/pages/static-pages/6922de25933eb65569e188c5"
+        },
+        {
+          "name": "Holding tax, Dhaka South City Corporation",
+          "url": "https://dscc.gov.bd/pages/static-pages/6922dec2933eb65569e1d2a0"
+        },
+        {
+          "name": "City corporation taxation rules 1986",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dscc/2024/12/02ad66a898f24702924518b1f2723a6f.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "holdingnamjari",
+      "pic": "holding",
+      "colour": "yellow",
+      "name": {
+        "bn": "হোল্ডিং নামজারি",
+        "en": "Holding namjari"
+      },
+      "see": {
+        "bn": "নম্বর লেখা বাড়ি",
+        "en": "House with a number"
+      },
+      "search": [
+        "holding namjari",
+        "holding mutation",
+        "হোল্ডিং নাম পরিবর্তন"
+      ],
+      "paper": true,
+      "fields": [
+        "holdingNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "সিটি কর্পোরেশনের করের খাতায় নতুন মালিকের নাম তোলা। কেনার পর এটি আলাদা করে করতে হয়।",
+        "en": "Putting the new owner's name in the city's tax book. After buying, this must be done separately."
+      },
+      "notShow": {
+        "bn": "এটি জমির নামজারি নয়। জমির নামজারি হয় ভূমি অফিসে।",
+        "en": "This is not land namjari. Land namjari is done at the land office."
+      },
+      "where": {
+        "bn": "সিটি কর্পোরেশন অফিস।",
+        "en": "The city corporation office."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "ঢাকা উত্তর নিবন্ধিত দলিল, পর্চা, ডিসিআর, খাজনার রসিদ ও হালনাগাদ হোল্ডিং ট্যাক্স চায়।",
+        "en": "Dhaka North asks for the registered deed, porcha, DCR, land tax receipt and holding tax paid to date."
+      },
+      "sources": [
+        {
+          "name": "Holding namjari, Dhaka North City Corporation",
+          "url": "https://dncc.gov.bd/pages/static-pages/6922df13933eb65569e1fb17"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "approvedplan",
+      "pic": "plan",
+      "colour": "blue",
+      "name": {
+        "bn": "অনুমোদিত নকশা",
+        "en": "Approved building plan"
+      },
+      "see": {
+        "bn": "বাড়ির নীল নকশা",
+        "en": "Blue house plan"
+      },
+      "search": [
+        "onumodito noksha",
+        "approved plan",
+        "rajuk plan",
+        "পাস করা নকশা",
+        "প্ল্যান পাস"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "ভবন কীভাবে তৈরি হবে, কর্তৃপক্ষের পাস করা সেই নকশা।",
+        "en": "The design of the building, as passed by the authority."
+      },
+      "notShow": {
+        "bn": "ভবনটি নকশা মেনে তৈরি হয়েছে কি না, বা মালিক কে, তা দেখায় না।",
+        "en": "It does not show that the building follows the plan, or who owns it."
+      },
+      "where": {
+        "bn": "রাজউক এলাকায় রাজউক দেয়। অন্য এলাকায় কে দেয়, স্থানীয় অফিসে জেনে নিন।",
+        "en": "RAJUK in the RAJUK area. Elsewhere, ask the local office who gives it."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "ডেভেলপারের কাছ থেকে ফ্ল্যাট কিনলে নকশার কপি আপনাকে দেওয়ার কথা।",
+        "en": "If you buy a flat from a developer, they must give you the plans."
+      },
+      "sources": [
+        {
+          "name": "RAJUK area building rules, December 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/a3be004bf96949a68241eecec1b47d8d.pdf"
+        },
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "occupancy",
+      "pic": "occupancy",
+      "colour": "blue",
+      "name": {
+        "bn": "বসবাস বা ব্যবহার সনদ",
+        "en": "Occupancy certificate"
+      },
+      "see": {
+        "bn": "ব্যবহারের সনদ পাওয়া ভবন",
+        "en": "Building approved for use"
+      },
+      "search": [
+        "occupancy certificate",
+        "bosobash sonod",
+        "অকুপেন্সি সার্টিফিকেট",
+        "ব্যবহার সনদ"
+      ],
+      "paper": true,
+      "fields": [
+        "licenceNo",
+        "year",
+        "office"
+      ],
+      "what": {
+        "bn": "তৈরি হওয়া ভবনটি ব্যবহার করা যাবে, এ কথা জানিয়ে কর্তৃপক্ষের দেওয়া সনদ।",
+        "en": "A certificate from the authority that the finished building may be used."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "It does not show ownership."
+      },
+      "where": {
+        "bn": "রাজউক এলাকায় রাজউক দেয়। ফ্ল্যাটের জন্য ডেভেলপারের কাছে কপি চান।",
+        "en": "RAJUK in the RAJUK area. For a flat, ask the developer for a copy."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "রাজউক এলাকার ডিসেম্বর ২০২৫-এর নিয়মে পুরো ভবন বা ফ্ল্যাট হস্তান্তর, নামজারি ও নিবন্ধনে এটি লাগে। পুরোনো ভবনে নিয়মটি কীভাবে চলে, রাজউকে নিশ্চিত হয়ে নিন।",
+        "en": "Under the December 2025 rules for the RAJUK area, it is needed for transfer of a whole building or a flat, namjari and registration. Please confirm with RAJUK how this applies to older buildings."
+      },
+      "sources": [
+        {
+          "name": "RAJUK area building rules, December 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/a3be004bf96949a68241eecec1b47d8d.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "possessionletter",
+      "pic": "handover",
+      "colour": "green",
+      "name": {
+        "bn": "দখল বুঝিয়ে দেওয়ার চিঠি",
+        "en": "Possession letter"
+      },
+      "see": {
+        "bn": "চাবি বুঝে নেওয়া",
+        "en": "Handing over keys"
+      },
+      "search": [
+        "possession letter",
+        "dokhol potro",
+        "handover",
+        "দখলপত্র",
+        "হস্তান্তর পত্র"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "holdingNo",
+        "amount"
+      ],
+      "what": {
+        "bn": "ডেভেলপার আপনাকে ফ্ল্যাট বুঝিয়ে দিয়েছে, এ কথা লেখা চিঠি।",
+        "en": "A letter showing the developer has handed the flat over to you."
+      },
+      "notShow": {
+        "bn": "এটি নিবন্ধিত দলিল নয়।",
+        "en": "It is not a registered deed."
+      },
+      "where": {
+        "bn": "ডেভেলপারের কাছ থেকে। আইনে এটি ক্রেতাকে দেওয়ার কথা।",
+        "en": "From the developer. The law says it must be given to the buyer."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এটি দোকানের ‘পজেশন’ থেকে আলাদা।",
+        "en": "This is different from shop 'possession'."
+      },
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "paymentreceipts",
+      "pic": "receipts",
+      "colour": "green",
+      "name": {
+        "bn": "টাকা দেওয়ার রসিদ",
+        "en": "Payment receipts"
+      },
+      "see": {
+        "bn": "এক গোছা রসিদ",
+        "en": "A bundle of receipts"
+      },
+      "search": [
+        "payment receipt",
+        "money receipt",
+        "taka roshid",
+        "কিস্তির রসিদ",
+        "মানি রিসিট"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "ফ্ল্যাট বা দোকানের জন্য দেওয়া সব টাকার রসিদ। প্রতিটি কিস্তির রসিদ রেখে দিন।",
+        "en": "Receipts for all money paid for the flat or shop. Keep one for every instalment."
+      },
+      "notShow": {
+        "bn": "টাকা দেওয়া দেখায়, মালিকানা নয়।",
+        "en": "They show payment, not ownership."
+      },
+      "where": {
+        "bn": "ডেভেলপার বা যাকে টাকা দিয়েছেন।",
+        "en": "The developer or whoever you paid."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "ডেভেলপারকে টাকা ব্যাংকের মাধ্যমে দেওয়ার কথা আইনে আছে।",
+        "en": "The law says payments to a developer go through a bank."
+      },
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        },
+        {
+          "name": "Appellate Division judgment, C.A. 96 of 2016",
+          "url": "https://supremecourt.gov.bd/resources/documents/933666_C.A.No.96of2016(Allowed).pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A",
+      "reviewed": false
+    },
+    {
+      "id": "associationreceipts",
+      "pic": "receipts",
+      "colour": "green",
+      "name": {
+        "bn": "মালিক সমিতির রসিদ",
+        "en": "Owners' association receipts"
+      },
+      "see": {
+        "bn": "এক গোছা রসিদ",
+        "en": "A bundle of receipts"
+      },
+      "search": [
+        "somiti roshid",
+        "service charge",
+        "association receipt",
+        "সার্ভিস চার্জ",
+        "ফ্ল্যাট মালিক সমিতি"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "ভবনের সার্ভিস চার্জ বা সমিতির চাঁদা দেওয়ার রসিদ।",
+        "en": "Receipts for the building's service charge or association fees."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "They do not show ownership."
+      },
+      "where": {
+        "bn": "ভবনের মালিক সমিতি।",
+        "en": "The building's owners' association."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "রাখা ভালো অভ্যাস। সমিতির নিয়ম কী, সমিতির কাছে নিশ্চিত হয়ে নিন।",
+        "en": "Good practice to keep. Please confirm the rules with your association."
+      },
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "utilitybill",
+      "pic": "bill",
+      "colour": "yellow",
+      "name": {
+        "bn": "বিদ্যুৎ, গ্যাস বা পানির বিল",
+        "en": "Utility bill"
+      },
+      "see": {
+        "bn": "বিদ্যুৎ, গ্যাস, পানির বিল",
+        "en": "Utility bill"
+      },
+      "search": [
+        "bidyut bill",
+        "electricity bill",
+        "gas bill",
+        "water bill",
+        "বিদ্যুৎ বিল",
+        "গ্যাস বিল",
+        "পানির বিল"
+      ],
+      "paper": true,
+      "fields": [
+        "year",
+        "amount"
+      ],
+      "what": {
+        "bn": "সংযোগ ও বিল দেওয়ার কাগজ।",
+        "en": "A paper showing the connection and payment."
+      },
+      "notShow": {
+        "bn": "এটি মালিকানা দেখায় না।",
+        "en": "It does not show ownership."
+      },
+      "where": null,
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "রাখা ভালো অভ্যাস। কোনো অফিসে লাগবে কি না, নিশ্চিত হয়ে নিন। এটি আমাদের পরামর্শ, কোনো আইনের কথা নয়।",
+        "en": "Good practice to keep. Please confirm whether an office needs it. This is our suggestion, not a rule from a law."
+      },
+      "sources": [
+        {
+          "name": "RAJUK area building rules, December 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/a3be004bf96949a68241eecec1b47d8d.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    },
+    {
+      "id": "undivided",
+      "pic": "share",
+      "colour": "green",
+      "name": {
+        "bn": "জমির অবিভক্ত অংশ",
+        "en": "Undivided land share"
+      },
+      "see": {
+        "bn": "ভাগ করা জমি",
+        "en": "Land cut into shares"
+      },
+      "search": [
+        "obivokto ongsho",
+        "undivided share",
+        "ফ্ল্যাটের জমি",
+        "অবিভক্ত জমি"
+      ],
+      "paper": false,
+      "fields": [],
+      "what": {
+        "bn": "ভবনের নিচের জমিতে ফ্ল্যাট মালিকের ভাগ। জমিটি আলাদা করে মাপা বা ভাগ করা থাকে না।",
+        "en": "A flat owner's share in the land under the building. The land is not measured or divided separately."
+      },
+      "notShow": null,
+      "where": {
+        "bn": "ফ্ল্যাটের দলিলে ভাগটি লেখা আছে কি না দেখুন।",
+        "en": "Check whether the share is written in the flat deed."
+      },
+      "fee": null,
+      "lost": null,
+      "note": {
+        "bn": "এ নিয়ে ফ্ল্যাটের আলাদা নিয়ম পাওয়া যায়নি। আইনজীবীর কাছে নিশ্চিত হয়ে নিন।",
+        "en": "No separate rule for flats was found. Please confirm with a lawyer."
+      },
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "C",
+      "reviewed": false
+    }
+  ]
+}

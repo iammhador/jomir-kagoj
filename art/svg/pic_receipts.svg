@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g transform="rotate(-18 50 20)">
+<path d="M30 16 H70 V78 L63.33 71 L56.67 78 L50.00 71 L43.33 78 L36.67 71 L30.00 78Z" fill="#BFE0FF" stroke="#7FB2E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(18 50 20)">
+<path d="M30 16 H70 V78 L63.33 71 L56.67 78 L50.00 71 L43.33 78 L36.67 71 L30.00 78Z" fill="#FFE08A" stroke="#D9A41C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M30 14 H70 V90 L63.33 83 L56.67 90 L50.00 83 L43.33 90 L36.67 83 L30.00 90Z" fill="#FFFDF6" stroke="#C4D0C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="37" y="38" width="26" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="37" y="47" width="26" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="37" y="56" width="26" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="37" y="65" width="15" height="4" rx="2" fill="#B9C6C0"/>
+<path d="M41 18 Q38 4 50 4 Q62 4 59 18" fill="none" stroke="#17302A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="15" width="36" height="14" rx="3" fill="#17302A"/>
+</svg>

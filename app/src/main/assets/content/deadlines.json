@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "deadlines": [
+    {
+      "id": "landtax",
+      "term": "landtax",
+      "name": {
+        "bn": "খাজনা দেওয়া",
+        "en": "Pay land tax"
+      },
+      "type": "yearly",
+      "month": 6,
+      "day": 30,
+      "from": null,
+      "kinds": [
+        "land",
+        "house"
+      ],
+      "hows": [
+        "*"
+      ],
+      "lawyer": false,
+      "notHill": true,
+      "text": {
+        "bn": "জরিমানা ছাড়া খাজনা দেওয়ার শেষ দিন ৩০ জুন। দেওয়ার পর দাখিলা রেখে দিন।",
+        "en": "30 June is the last day to pay land tax without a penalty. Keep the receipt after paying."
+      },
+      "sources": [
+        {
+          "name": "Land Development Tax Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/db0881c8c3e24567b4b2987a20f2d9e4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "registerdeed",
+      "term": "deed",
+      "name": {
+        "bn": "সই করা দলিল নিবন্ধন",
+        "en": "Register a signed deed"
+      },
+      "type": "after",
+      "amount": 3,
+      "unit": "months",
+      "from": {
+        "bn": "দলিলে কবে সই হয়েছে?",
+        "en": "When was the deed signed?"
+      },
+      "kinds": [
+        "land",
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "bought",
+        "inherited",
+        "gift",
+        "exchange",
+        "owned"
+      ],
+      "lawyer": true,
+      "notHill": false,
+      "text": {
+        "bn": "সই করার ৩ মাসের মধ্যে দলিল নিবন্ধনের জন্য জমা দিতে হয়। দেরি হলে জরিমানা দিয়ে আরও ৪ মাস পর্যন্ত সুযোগ থাকতে পারে। এই তারিখের আগে আইনজীবীর পরামর্শ নিন।",
+        "en": "A deed must be presented for registration within 3 months of signing. If you are late, up to 4 more months may be possible with a fine. Ask a lawyer before this date."
+      },
+      "sources": [
+        {
+          "name": "Registration Act 1908",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-13-54-47-97.-The-Registration-Act,-1908.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "registerbayna",
+      "term": "bayna",
+      "name": {
+        "bn": "বায়না নিবন্ধন",
+        "en": "Register a bayna"
+      },
+      "type": "after",
+      "amount": 60,
+      "unit": "days",
+      "from": {
+        "bn": "বায়নায় কবে সই হয়েছে?",
+        "en": "When was the bayna signed?"
+      },
+      "kinds": [
+        "land",
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "bought",
+        "owned"
+      ],
+      "lawyer": true,
+      "notHill": false,
+      "text": {
+        "bn": "সই করার ৬০ দিনের মধ্যে বায়না নিবন্ধনের জন্য জমা দিতে হয়। এই তারিখের আগে আইনজীবীর পরামর্শ নিন। এটি ২০২৬ সালের নতুন নিয়ম। অফিসে নিশ্চিত হয়ে নিন, আর যত আগে পারেন জমা দিন।",
+        "en": "A bayna must be presented for registration within 60 days of signing. Ask a lawyer before this date. This is a new 2026 rule. Please confirm with the office, and present it as early as you can."
+      },
+      "sources": [
+        {
+          "name": "Registration (Amendment) Bill 2026, gazette",
+          "url": "http://www.dpp.gov.bd/upload_file/gazettes/61339_81964.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B"
+    },
+    {
+      "id": "completebayna",
+      "term": "bayna",
+      "name": {
+        "bn": "বায়নার পর মূল দলিল",
+        "en": "Final deed after a bayna"
+      },
+      "type": "after",
+      "amount": 6,
+      "unit": "months",
+      "from": {
+        "bn": "বায়না কবে নিবন্ধন হয়েছে?",
+        "en": "When was the bayna registered?"
+      },
+      "kinds": [
+        "land",
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "bought",
+        "owned"
+      ],
+      "lawyer": true,
+      "notHill": false,
+      "text": {
+        "bn": "বায়নায় সময় লেখা থাকলে সেই তারিখ মানুন। লেখা না থাকলে নিবন্ধনের ৬ মাসের মধ্যে মূল দলিল করতে হয়। এই তারিখের আগে আইনজীবীর পরামর্শ নিন।",
+        "en": "If the bayna has a date written in it, use that date. If not, the final deed must be completed within 6 months of registration. Ask a lawyer before this date."
+      },
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        },
+        {
+          "name": "Registration (Amendment) Bill 2026, gazette",
+          "url": "http://www.dpp.gov.bd/upload_file/gazettes/61339_81964.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B"
+    },
+    {
+      "id": "namjariappeal",
+      "term": "namjari",
+      "name": {
+        "bn": "নামজারির আদেশে আপিল",
+        "en": "Appeal a namjari order"
+      },
+      "type": "after",
+      "amount": 30,
+      "unit": "days",
+      "from": {
+        "bn": "আদেশ কবে হয়েছে?",
+        "en": "When was the order given?"
+      },
+      "kinds": [
+        "land",
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "bought",
+        "inherited",
+        "gift",
+        "exchange",
+        "govt",
+        "unknown",
+        "owned"
+      ],
+      "lawyer": true,
+      "notHill": true,
+      "text": {
+        "bn": "আদেশে আপত্তি থাকলে ৩০ দিনের মধ্যে কালেক্টরের (ডিসি) কাছে আপিল করা যায়। এই তারিখের আগে আইনজীবীর পরামর্শ নিন। কোন দিন থেকে গোনা হয়, নিশ্চিত হয়ে নিন।",
+        "en": "If you disagree with the order, you can appeal to the Collector (DC) within 30 days. Ask a lawyer before this date. Please confirm which day the count starts from."
+      },
+      "sources": [
+        {
+          "name": "State Acquisition and Tenancy Act 1950",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-11-15-38-56-259.-Act-No.-XXVIII_1951_1983.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "taxobjection",
+      "term": "landtax",
+      "name": {
+        "bn": "খাজনার দাবিতে আপত্তি",
+        "en": "Object to a land tax demand"
+      },
+      "type": "after",
+      "amount": 15,
+      "unit": "workdays",
+      "from": {
+        "bn": "দাবির কাগজ কবে পেয়েছেন?",
+        "en": "When did you get the demand?"
+      },
+      "kinds": [
+        "land",
+        "house"
+      ],
+      "hows": [
+        "bought",
+        "inherited",
+        "gift",
+        "exchange",
+        "govt",
+        "unknown"
+      ],
+      "lawyer": true,
+      "notHill": true,
+      "text": {
+        "bn": "খাজনার দাবিতে ভুল থাকলে ১৫ কর্মদিবসের মধ্যে এসি (ল্যান্ড)-এর কাছে আপত্তি করা যায়। এই তারিখের আগে আইনজীবীর পরামর্শ নিন। কোন দিন থেকে গোনা হয়, নিশ্চিত হয়ে নিন।",
+        "en": "If the tax demand is wrong, you can object to the AC (Land) within 15 working days. Ask a lawyer before this date. Please confirm which day the count starts from."
+      },
+      "sources": [
+        {
+          "name": "Land Development Tax Act 2023",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2024/12/db0881c8c3e24567b4b2987a20f2d9e4.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "leaseholdfiling",
+      "term": "saledeed",
+      "name": {
+        "bn": "রাজউক বা এনএইচএ-তে কাগজ জমা",
+        "en": "File papers with RAJUK or NHA"
+      },
+      "type": "after",
+      "amount": 90,
+      "unit": "days",
+      "from": {
+        "bn": "দলিল কবে হয়েছে?",
+        "en": "When was the deed made?"
+      },
+      "kinds": [
+        "land",
+        "house",
+        "flat"
+      ],
+      "hows": [
+        "bought",
+        "gift",
+        "exchange"
+      ],
+      "lawyer": true,
+      "notHill": false,
+      "text": {
+        "bn": "শুধু রাজউক, এনএইচএ বা এমন সংস্থার আবাসিক প্লট বা ফ্ল্যাটের জন্য। দলিলের ৯০ দিনের মধ্যে দলিলের সত্যায়িত কপি (নকল) ও নামজারির কাগজ জমা দিতে হয়। দেরি হলে দিনে ৫০ টাকা, সর্বোচ্চ ১০,০০০ টাকা। এই তারিখের আগে আইনজীবীর পরামর্শ নিন। কিছু ক্ষেত্রে নিয়ম আলাদা; ওই অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "Only for residential plots or flats from RAJUK, NHA or similar bodies. File a certified copy of the deed and the namjari papers within 90 days of the deed. Late filing costs Tk 50 a day, up to Tk 10,000. Ask a lawyer before this date. Some cases differ; please confirm with that office."
+      },
+      "sources": [
+        {
+          "name": "Housing Ministry notice, November 2025",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nha/2026/1/6c73e1c6-9fa7-4c98-9202-f002280bd11f.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "developerhandover",
+      "term": "possessionletter",
+      "name": {
+        "bn": "ডেভেলপারের দলিল ও ফ্ল্যাট হস্তান্তর",
+        "en": "Developer's deed and handover"
+      },
+      "type": "after",
+      "amount": 3,
+      "unit": "months",
+      "from": {
+        "bn": "সব টাকা কবে শোধ হয়েছে?",
+        "en": "When was the full price paid?"
+      },
+      "kinds": [
+        "flat"
+      ],
+      "hows": [
+        "bought"
+      ],
+      "lawyer": true,
+      "notHill": false,
+      "text": {
+        "bn": "সব টাকা দেওয়ার ৩ মাসের মধ্যে ডেভেলপারের দলিল করে ফ্ল্যাট বুঝিয়ে দেওয়ার কথা। এই তারিখের আগে আইনজীবীর পরামর্শ নিন।",
+        "en": "The developer must complete the deed and hand over the flat within 3 months of full payment. Ask a lawyer before this date."
+      },
+      "sources": [
+        {
+          "name": "Real Estate Development and Management Act 2010",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajuk/2024/12/e7c3d1090ec7466fbde5f5f5bdc4bbc0.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "tradelicence",
+      "term": "tradelicence",
+      "name": {
+        "bn": "ট্রেড লাইসেন্স নবায়ন",
+        "en": "Renew the trade licence"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "dokan"
+      ],
+      "hows": [
+        "*"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "লাইসেন্সে লেখা মেয়াদ শেষের তারিখ দিন। সিটি কর্পোরেশনে ৩০ সেপ্টেম্বরের পর বাড়তি টাকা (সারচার্জ) লাগতে পারে।",
+        "en": "Enter the end date printed on the licence. In city corporations a surcharge can start after 30 September."
+      },
+      "sources": [
+        {
+          "name": "City Corporation Model Tax Schedule 2016",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dncc/2024/12/7f1f5f6f2d104aaebba9c5e53fccdb51.pdf"
+        },
+        {
+          "name": "Trade licence, Dhaka North City Corporation",
+          "url": "https://dncc.gov.bd/pages/static-pages/6922e06d933eb65569e27049"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "holdingtax",
+      "term": "holdingtax",
+      "name": {
+        "bn": "হোল্ডিং ট্যাক্স দেওয়া",
+        "en": "Pay holding tax"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "*"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "বিলে লেখা শেষ তারিখ দিন। সময়মতো দিলে ছাড় মিলতে পারে।",
+        "en": "Enter the last date on the bill. Paying on time may bring a rebate."
+      },
+      "sources": [
+        {
+          "name": "City corporation taxation rules 1986",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dscc/2024/12/02ad66a898f24702924518b1f2723a6f.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "rentend",
+      "term": "rentagreement",
+      "name": {
+        "bn": "ভাড়ার চুক্তি শেষ",
+        "en": "Rent agreement ends"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "dokan"
+      ],
+      "hows": [
+        "rented",
+        "possession"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "চুক্তিতে লেখা শেষ তারিখ দিন। আগে থেকেই নতুন চুক্তির কথা বলুন।",
+        "en": "Enter the end date in the agreement. Talk about a new agreement early."
+      },
+      "sources": [
+        {
+          "name": "Transfer of Property Act 1882",
+          "url": "http://old.bdlaws.minlaw.gov.bd/upload/bdcodeact/2023-12-03-12-53-40-56.-The-Transfer-of-Property-Act,-1882.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    },
+    {
+      "id": "poaend",
+      "term": "poa",
+      "name": {
+        "bn": "আমমোক্তারনামার মেয়াদ শেষ",
+        "en": "Power of attorney ends"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "land",
+        "house",
+        "flat",
+        "dokan"
+      ],
+      "hows": [
+        "*"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "কাগজে মেয়াদ লেখা থাকলে সেই তারিখ দিন।",
+        "en": "If the paper has an end date, enter it."
+      },
+      "sources": [
+        {
+          "name": "Power of Attorney Act 2012 (mirror copy)",
+          "url": "https://advocatetanmoy.com/power-of-attorney-aain-2012/"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B"
+    },
+    {
+      "id": "firelicence",
+      "term": "firelicence",
+      "name": {
+        "bn": "ফায়ার লাইসেন্স নবায়ন",
+        "en": "Renew the fire licence"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "dokan"
+      ],
+      "hows": [
+        "*"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "ফায়ার লাইসেন্স থাকলে তাতে লেখা তারিখ দিন। এটি প্রতি বছর নবায়ন করতে হয়।",
+        "en": "If you have a fire licence, enter the date on it. It is renewed every year."
+      },
+      "sources": [
+        {
+          "name": "Fire licence, legalseba.com",
+          "url": "https://legalseba.com/bd-licenses/fire-license-in-bangladesh/"
+        },
+        {
+          "name": "Fire licence renewal notice, Fire Service",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fireservice/2024/12/4749400f88c04e329500aae6dfff9ab3.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "B"
+    },
+    {
+      "id": "hatbazarlease",
+      "term": "chandina",
+      "name": {
+        "bn": "হাট-বাজারের ইজারা শেষ",
+        "en": "Hat-bazar lease ends"
+      },
+      "type": "date",
+      "from": null,
+      "kinds": [
+        "dokan"
+      ],
+      "hows": [
+        "public"
+      ],
+      "lawyer": false,
+      "notHill": false,
+      "text": {
+        "bn": "সরকারি হাট-বাজারের চান্দিনা ভিটির ইজারা এক বছরের। কাগজে লেখা শেষ তারিখ দিন।",
+        "en": "A chandina viti lease in a government hat-bazar is for one year. Enter the end date on the paper."
+      },
+      "sources": [
+        {
+          "name": "Hat and Bazar Act 2023",
+          "url": "http://www.dpp.gov.bd/upload_file/gazettes/47758_51017.pdf"
+        }
+      ],
+      "checked": "2026-12-29",
+      "grade": "A"
+    }
+  ]
+}

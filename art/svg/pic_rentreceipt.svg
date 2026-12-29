@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect x="9" y="25" width="88" height="58" rx="6" fill="#00000022"/>
+<rect x="6" y="20" width="88" height="58" rx="6" fill="#FFFDF6" stroke="#C4D0C9" stroke-width="2"/>
+<path d="M12 20 H36 V78 H12 Q6 78 6 72 V26 Q6 20 12 20Z" fill="#BFE0FF"/>
+<rect x="10.8" y="50.0" width="20.4" height="12.0" rx="0" fill="#FBD9A5"/>
+<path d="M7.200000000000001 51.2 L21 39.2 L34.8 51.2Z" fill="#E8502F" stroke="#E8502F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18.0" y="53.6" width="6.0" height="8.4" rx="1" fill="#7A4A21"/>
+<circle cx="36" cy="26.0" r="1.8" fill="#8FA39A"/>
+<circle cx="36" cy="35.2" r="1.8" fill="#8FA39A"/>
+<circle cx="36" cy="44.4" r="1.8" fill="#8FA39A"/>
+<circle cx="36" cy="53.599999999999994" r="1.8" fill="#8FA39A"/>
+<circle cx="36" cy="62.8" r="1.8" fill="#8FA39A"/>
+<circle cx="36" cy="72.0" r="1.8" fill="#8FA39A"/>
+<circle cx="65" cy="39" r="13" fill="#1E8A54"/>
+<text x="65" y="46" font-size="20" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">৳</text>
+<rect x="46" y="58" width="40" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="46" y="67" width="26" height="4" rx="2" fill="#B9C6C0"/>
+</svg>

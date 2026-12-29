@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "lists": [
+    {
+      "kind": "land",
+      "how": "bought",
+      "needed": [
+        {
+          "term": "saledeed",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত বিক্রির দলিল",
+            "en": "Registered sale deed"
+          },
+          "note": null
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "আপনার নিজের নামে।",
+            "en": "In your own name."
+          }
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": {
+            "bn": "চলতি বছরের খাজনার রসিদ (দাখিলা)",
+            "en": "This year's land tax receipt (dakhila)"
+          },
+          "note": {
+            "bn": "চলতি বছরের রসিদ রাখুন। কর মওকুফ হলে মওকুফ দাখিলা রাখুন।",
+            "en": "Keep the receipt for the current year. If you are exempt, keep the waiver receipt."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "bayadeed",
+          "when": "always",
+          "name": {
+            "bn": "আগের দলিলগুলো",
+            "en": "Earlier deeds"
+          },
+          "note": null
+        },
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": {
+            "bn": "এলাকার পুরোনো খতিয়ান",
+            "en": "Old khatians for the area"
+          },
+          "note": {
+            "bn": "এলাকাভেদে খতিয়ান আলাদা। বৃহত্তর সিলেটে সিএস নেই, আর সিটি জরিপ শুধু ঢাকা মহানগরে। না থাকলে ‘লাগবে না’ দিন।",
+            "en": "Khatian types depend on the area. Greater Sylhet has no CS, and the city survey is Dhaka only. If yours has none, choose 'Not needed'."
+          }
+        },
+        {
+          "term": "mouzamap",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "dcr",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "bayna",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "বায়না করা হয়ে থাকলে।",
+            "en": "If there was one."
+          }
+        }
+      ],
+      "note": null,
+      "weak": false
+    },
+    {
+      "kind": "land",
+      "how": "inherited",
+      "needed": [
+        {
+          "term": "heircert",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": {
+            "bn": "শেষ মালিকের খতিয়ান",
+            "en": "Last owner's khatian"
+          },
+          "note": {
+            "bn": "যাঁর কাছ থেকে জমি পেয়েছেন, তাঁর নামের খতিয়ান।",
+            "en": "The khatian in the name of the person the land came from."
+          }
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": {
+            "bn": "চলতি বছরের খাজনার রসিদ (দাখিলা)",
+            "en": "This year's land tax receipt (dakhila)"
+          },
+          "note": {
+            "bn": "যৌথ খতিয়ানে একজন শুধু নিজের অংশের কর দিতে পারেন না। সবাই মিলে পুরো কর দিতে না পারলেও, নিবন্ধিত বা আদালতের বণ্টন করে আলাদা খতিয়ানের আবেদন করা যায়। কর মাফ হয় না; নতুন খতিয়ানের মালিককে নিজের অংশের বকেয়া ও চলতি কর দিতে হয়। (৯ সেপ্টেম্বর ২০২৬-এর সরকারি নির্দেশ; তিন পার্বত্য জেলার জন্য নয়।) কর মওকুফ হলে মওকুফ দাখিলা রাখুন।",
+            "en": "In a joint khatian, one owner cannot pay tax for only their share. If the whole tax cannot be paid together, you can still do a registered or court partition and apply for a separate khatian. The tax is not cancelled: the new khatian's owner must pay their share of arrears and current tax. (Government circular of 9 September 2026; not sent to the three hill districts.) If you are exempt, keep the waiver receipt."
+          }
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "সব ওয়ারিশ মিলে ওয়ারিশ সনদ দিয়ে এক খতিয়ানে নামজারির আবেদন করতে পারেন। প্রত্যেকের অংশ লেখা থাকে।",
+            "en": "All heirs can apply together with the heir certificate for one khatian. Each share is written in it."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "deathcert",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "bayadeed",
+          "when": "always",
+          "name": {
+            "bn": "শেষ মালিকের দলিলগুলো",
+            "en": "Last owner's deeds"
+          },
+          "note": null
+        },
+        {
+          "term": "sharelist",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "partition",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "শুধু আলাদা খতিয়ান চাইলে লাগে। জমি একসঙ্গে রাখলে লাগে না, তখন ‘লাগবে না’ দিন।",
+            "en": "Needed only if heirs want separate khatians. If the land is held jointly it is not needed, so choose 'Not needed'."
+          }
+        }
+      ],
+      "note": {
+        "bn": "জমি সবাই মিলে রাখলে বণ্টননামা ছাড়াই যৌথ নামজারির আবেদন করা যায়।",
+        "en": "If the family holds the land jointly, you can apply for a joint namjari without a partition deed."
+      },
+      "weak": false
+    },
+    {
+      "kind": "land",
+      "how": "gift",
+      "needed": [
+        {
+          "term": "giftdeed",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত দানপত্র, হেবার ঘোষণাপত্র বা দানের ঘোষণাপত্র",
+            "en": "Registered gift deed, heba declaration or gift declaration"
+          },
+          "note": {
+            "bn": "হেবার ঘোষণা ১ জুলাই ২০০৫-এর আগের হলে, বা হিন্দু, খ্রিস্টান ও বৌদ্ধ পরিবারের দানের ঘোষণা ৭ অক্টোবর ২০১২-এর আগের হলে, আগের নিয়ম ছিল। নিবন্ধন না থাকাকে দোষ ধরবেন না।",
+            "en": "Heba declarations before 1 July 2005, and gift declarations in Hindu, Christian and Buddhist families before 7 October 2012, followed earlier rules. Do not treat missing registration as a fault."
+          }
+        },
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": {
+            "bn": "দাতার সর্বশেষ খতিয়ান",
+            "en": "Donor's latest khatian"
+          },
+          "note": {
+            "bn": "২০২৬ সালের নতুন নিয়মে দান নিবন্ধনের সময় লাগে। আগের দানে লাগবে কি না, অফিসে নিশ্চিত হয়ে নিন।",
+            "en": "Under the 2026 rule it is needed when a gift is registered. For older gifts, please confirm with the office."
+          }
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": {
+            "bn": "চলতি বছরের খাজনার রসিদ (দাখিলা)",
+            "en": "This year's land tax receipt (dakhila)"
+          },
+          "note": {
+            "bn": "চলতি বছরের রসিদ রাখুন। কর মওকুফ হলে মওকুফ দাখিলা রাখুন।",
+            "en": "Keep the receipt for the current year. If you are exempt, keep the waiver receipt."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "relationproof",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "bayadeed",
+          "when": "always",
+          "name": {
+            "bn": "দাতার দলিলগুলো",
+            "en": "Donor's deeds"
+          },
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "হেবার ঘোষণা ১ জুলাই ২০০৫-এর আগের হলে, বা হিন্দু, খ্রিস্টান ও বৌদ্ধ পরিবারের দানের ঘোষণা ৭ অক্টোবর ২০১২-এর আগের হলে, আগের নিয়ম ছিল। নিবন্ধন না থাকাকে দোষ ধরবেন না।",
+        "en": "Heba declarations before 1 July 2005, and gift declarations in Hindu, Christian and Buddhist families before 7 October 2012, followed earlier rules. Do not treat missing registration as a fault."
+      },
+      "weak": false
+    },
+    {
+      "kind": "land",
+      "how": "exchange",
+      "needed": [
+        {
+          "term": "exchangedeed",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত এওয়াজ বদল দলিল",
+            "en": "Registered exchange deed"
+          },
+          "note": null
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": {
+            "bn": "চলতি বছরের খাজনার রসিদ (দাখিলা)",
+            "en": "This year's land tax receipt (dakhila)"
+          },
+          "note": {
+            "bn": "চলতি বছরের রসিদ রাখুন। কর মওকুফ হলে মওকুফ দাখিলা রাখুন।",
+            "en": "Keep the receipt for the current year. If you are exempt, keep the waiver receipt."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "bayadeed",
+          "when": "always",
+          "name": {
+            "bn": "অন্য পক্ষের দলিলগুলো",
+            "en": "The other side's deeds"
+          },
+          "note": null
+        },
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": {
+            "bn": "অন্য পক্ষের খতিয়ান",
+            "en": "The other side's khatian"
+          },
+          "note": null
+        }
+      ],
+      "note": null,
+      "weak": false
+    },
+    {
+      "kind": "land",
+      "how": "govt",
+      "needed": [
+        {
+          "term": "settlementorder",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "kabuliyat",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": {
+            "bn": "চলতি বছরের খাজনার রসিদ (দাখিলা)",
+            "en": "This year's land tax receipt (dakhila)"
+          },
+          "note": {
+            "bn": "চলতি বছরের রসিদ রাখুন। কর মওকুফ হলে মওকুফ দাখিলা রাখুন।",
+            "en": "Keep the receipt for the current year. If you are exempt, keep the waiver receipt."
+          }
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "এই তালিকা চূড়ান্ত নয়। কোন কাগজ লাগবে, ডিসি অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "This list is not final. Please confirm at the DC office which papers are needed."
+      },
+      "weak": true
+    },
+    {
+      "kind": "land",
+      "how": "unknown",
+      "needed": [],
+      "good": [
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "dakhila",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "deed",
+          "when": "always",
+          "name": {
+            "bn": "যেকোনো পুরোনো দলিল",
+            "en": "Any old deed"
+          },
+          "note": null
+        },
+        {
+          "term": "mouzamap",
+          "when": "always",
+          "name": null,
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "জমি কীভাবে এসেছে, তা জানলে ঠিক তালিকা দেখানো যাবে। এখন যা আছে তা-ই রাখুন, আর পরিবারের বড়দের জিজ্ঞেস করুন।",
+        "en": "Once you know how the land came to you, the right list can be shown. For now keep what you have, and ask older family members."
+      },
+      "weak": true
+    },
+    {
+      "kind": "house",
+      "how": "*",
+      "needed": [
+        {
+          "term": "approvedplan",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "রাজউক এলাকায় লাগে। অন্য এলাকায় লাগবে কি না আর কে দেয়, স্থানীয় অফিসে জেনে নিন।",
+            "en": "Needed in the RAJUK area. Elsewhere, ask the local office whether it is needed and who gives it."
+          }
+        },
+        {
+          "term": "holdingtax",
+          "when": "always",
+          "name": {
+            "bn": "হোল্ডিং ট্যাক্সের রসিদ",
+            "en": "Holding tax receipts"
+          },
+          "note": {
+            "bn": "যেখানে সিটি কর্পোরেশন বা পৌরসভা এই কর নেয়, সেখানে।",
+            "en": "Where the city or municipality charges this tax."
+          }
+        },
+        {
+          "term": "occupancy",
+          "when": "rajuk",
+          "name": null,
+          "note": {
+            "bn": "শুধু রাজউক এলাকায় লাগে। না থাকলে কেনা, বিক্রি বা নামজারির আগে রাজউকে জেনে নিন। পুরোনো ভবনের নিয়মও সেখানে জেনে নিন।",
+            "en": "Only in the RAJUK area. If it is missing, ask RAJUK before you buy, sell or apply for namjari. Ask there about older buildings too."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "utilitybill",
+          "when": "always",
+          "name": null,
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "বাড়ির জন্য জমির কাগজও লাগে। সিটি কর্পোরেশনের হোল্ডিং নামজারি জমির নামজারি থেকে আলাদা।",
+        "en": "A house also needs its land papers. The city's holding namjari is separate from land namjari."
+      },
+      "weak": false
+    },
+    {
+      "kind": "flat",
+      "how": "*",
+      "needed": [
+        {
+          "term": "approvedplan",
+          "when": "always",
+          "name": {
+            "bn": "অনুমোদিত নকশার সেট",
+            "en": "Approved plan set"
+          },
+          "note": {
+            "bn": "ডেভেলপারের কাছ থেকে নিলে। অন্যভাবে পেলে ‘লাগবে না’ দিন।",
+            "en": "If it came from a developer. Otherwise choose 'Not needed'."
+          }
+        },
+        {
+          "term": "possessionletter",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "ডেভেলপারের কাছ থেকে নিলে। অন্যভাবে পেলে ‘লাগবে না’ দিন।",
+            "en": "If it came from a developer. Otherwise choose 'Not needed'."
+          }
+        },
+        {
+          "term": "occupancy",
+          "when": "rajuk",
+          "name": null,
+          "note": {
+            "bn": "শুধু রাজউক এলাকায় লাগে। না থাকলে কেনা, বিক্রি বা নামজারির আগে রাজউকে জেনে নিন। পুরোনো ভবনের নিয়মও সেখানে জেনে নিন।",
+            "en": "Only in the RAJUK area. If it is missing, ask RAJUK before you buy, sell or apply for namjari. Ask there about older buildings too."
+          }
+        },
+        {
+          "term": "holdingtax",
+          "when": "always",
+          "name": {
+            "bn": "হোল্ডিং ট্যাক্সের রসিদ",
+            "en": "Holding tax receipts"
+          },
+          "note": {
+            "bn": "যেখানে সিটি কর্পোরেশন বা পৌরসভা এই কর নেয়, সেখানে।",
+            "en": "Where the city or municipality charges this tax."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "allotment",
+          "when": "always",
+          "name": {
+            "bn": "ফ্ল্যাটের বরাদ্দপত্র",
+            "en": "Flat allotment letter"
+          },
+          "note": null
+        },
+        {
+          "term": "paymentreceipts",
+          "when": "always",
+          "name": {
+            "bn": "সব টাকা দেওয়ার রসিদ",
+            "en": "All payment receipts"
+          },
+          "note": null
+        },
+        {
+          "term": "associationreceipts",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "namjarikhatian",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "ফ্ল্যাটের জন্য লাগবে কি না, ভূমি অফিসে নিশ্চিত হয়ে নিন।",
+            "en": "Please confirm at the land office whether your flat needs it."
+          }
+        }
+      ],
+      "note": {
+        "bn": "দলিলে জমির অবিভক্ত অংশ লেখা আছে কি না দেখুন। ফ্ল্যাটের নামজারির নিয়ম ভূমি অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "Check whether the undivided land share is written in the deed. Please confirm the rules for flat namjari at the land office."
+      },
+      "weak": false
+    },
+    {
+      "kind": "flat",
+      "how": "bought",
+      "needed": [
+        {
+          "term": "saledeed",
+          "when": "always",
+          "name": {
+            "bn": "ফ্ল্যাটের নিবন্ধিত দলিল",
+            "en": "Registered flat deed"
+          },
+          "note": null
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "রাজউক, এনএইচএ বা এমন সংস্থার আবাসিক ফ্ল্যাট হলে, দলিলের পর ৯০ দিনের মধ্যে সেখানে কাগজ জমা দিতে হয়। কিছু ক্ষেত্রে নিয়ম আলাদা; ওই অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "For a residential flat from RAJUK, NHA or a similar body, papers must be filed with it within 90 days after the deed. Some cases differ; please confirm with that office."
+      },
+      "weak": false
+    },
+    {
+      "kind": "flat",
+      "how": "inherited",
+      "needed": [
+        {
+          "term": "heircert",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "saledeed",
+          "when": "always",
+          "name": {
+            "bn": "শেষ মালিকের ফ্ল্যাটের দলিল",
+            "en": "Last owner's flat deed"
+          },
+          "note": null
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "ফ্ল্যাটের জন্য এই তালিকা নিশ্চিত নয়। আইনজীবী বা অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "This list is not certain for flats. Please confirm with a lawyer or the office."
+      },
+      "weak": true
+    },
+    {
+      "kind": "flat",
+      "how": "gift",
+      "needed": [
+        {
+          "term": "giftdeed",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত দানপত্র, হেবার ঘোষণাপত্র বা দানের ঘোষণাপত্র",
+            "en": "Registered gift deed, heba declaration or gift declaration"
+          },
+          "note": {
+            "bn": "হেবার ঘোষণা ১ জুলাই ২০০৫-এর আগের হলে, বা হিন্দু, খ্রিস্টান ও বৌদ্ধ পরিবারের দানের ঘোষণা ৭ অক্টোবর ২০১২-এর আগের হলে, আগের নিয়ম ছিল। নিবন্ধন না থাকাকে দোষ ধরবেন না।",
+            "en": "Heba declarations before 1 July 2005, and gift declarations in Hindu, Christian and Buddhist families before 7 October 2012, followed earlier rules. Do not treat missing registration as a fault."
+          }
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "রাজউক, এনএইচএ বা এমন সংস্থার আবাসিক ফ্ল্যাট হলে, দলিলের পর ৯০ দিনের মধ্যে সেখানে কাগজ জমা দিতে হয়। কিছু ক্ষেত্রে নিয়ম আলাদা; ওই অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "For a residential flat from RAJUK, NHA or a similar body, papers must be filed with it within 90 days after the deed. Some cases differ; please confirm with that office."
+      },
+      "weak": false
+    },
+    {
+      "kind": "flat",
+      "how": "exchange",
+      "needed": [
+        {
+          "term": "exchangedeed",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত এওয়াজ বদল দলিল",
+            "en": "Registered exchange deed"
+          },
+          "note": null
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "রাজউক, এনএইচএ বা এমন সংস্থার আবাসিক ফ্ল্যাট হলে, দলিলের পর ৯০ দিনের মধ্যে সেখানে কাগজ জমা দিতে হয়। কিছু ক্ষেত্রে নিয়ম আলাদা; ওই অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "For a residential flat from RAJUK, NHA or a similar body, papers must be filed with it within 90 days after the deed. Some cases differ; please confirm with that office."
+      },
+      "weak": false
+    },
+    {
+      "kind": "flat",
+      "how": "govt",
+      "needed": [
+        {
+          "term": "saledeed",
+          "when": "always",
+          "name": {
+            "bn": "ফ্ল্যাটের নিবন্ধিত দলিল",
+            "en": "Registered flat deed"
+          },
+          "note": null
+        }
+      ],
+      "good": [],
+      "note": {
+        "bn": "ফ্ল্যাটের জন্য এই তালিকা নিশ্চিত নয়। আইনজীবী বা অফিসে নিশ্চিত হয়ে নিন।",
+        "en": "This list is not certain for flats. Please confirm with a lawyer or the office."
+      },
+      "weak": true
+    },
+    {
+      "kind": "flat",
+      "how": "unknown",
+      "needed": [],
+      "good": [
+        {
+          "term": "deed",
+          "when": "always",
+          "name": {
+            "bn": "ফ্ল্যাটের যেকোনো দলিল",
+            "en": "Any deed for the flat"
+          },
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "ফ্ল্যাট কীভাবে এসেছে, তা জানলে ঠিক তালিকা দেখানো যাবে।",
+        "en": "Once you know how the flat came to you, the right list can be shown."
+      },
+      "weak": true
+    },
+    {
+      "kind": "dokan",
+      "how": "owned",
+      "needed": [
+        {
+          "term": "saledeed",
+          "when": "always",
+          "name": {
+            "bn": "দোকানের নিবন্ধিত দলিল",
+            "en": "Registered deed for the shop"
+          },
+          "note": null
+        },
+        {
+          "term": "khatian",
+          "when": "always",
+          "name": {
+            "bn": "বিক্রেতার খতিয়ান",
+            "en": "Seller's khatian"
+          },
+          "note": null
+        },
+        {
+          "term": "holdingno",
+          "when": "always",
+          "name": {
+            "bn": "হোল্ডিং রেকর্ড",
+            "en": "Holding record"
+          },
+          "note": {
+            "bn": "কেনার পর এখানে নাম বদলাতে আলাদা হোল্ডিং নামজারি করতে হয়। এটি জমির নামজারি নয়।",
+            "en": "After buying, changing the name here needs a separate holding namjari. It is not land namjari."
+          }
+        },
+        {
+          "term": "tradelicence",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "এখানে ব্যবসা করলে লাগে।",
+            "en": "Needed if you do business here."
+          }
+        },
+        {
+          "term": "holdingtax",
+          "when": "always",
+          "name": {
+            "bn": "হোল্ডিং ট্যাক্সের রসিদ",
+            "en": "Holding tax receipts"
+          },
+          "note": {
+            "bn": "যেখানে সিটি কর্পোরেশন বা পৌরসভা এই কর নেয়, সেখানে।",
+            "en": "Where the city or municipality charges this tax."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "bayadeed",
+          "when": "always",
+          "name": {
+            "bn": "বিক্রেতার পুরোনো দলিলগুলো",
+            "en": "Seller's old deeds"
+          },
+          "note": null
+        },
+        {
+          "term": "approvedplan",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "রাজউক এলাকায় লাগে। অন্য এলাকায় লাগবে কি না আর কে দেয়, স্থানীয় অফিসে জেনে নিন।",
+            "en": "Needed in the RAJUK area. Elsewhere, ask the local office whether it is needed and who gives it."
+          }
+        },
+        {
+          "term": "occupancy",
+          "when": "rajuk",
+          "name": null,
+          "note": {
+            "bn": "শুধু রাজউক এলাকায় লাগে। না থাকলে কেনা, বিক্রি বা নামজারির আগে রাজউকে জেনে নিন। পুরোনো ভবনের নিয়মও সেখানে জেনে নিন।",
+            "en": "Only in the RAJUK area. If it is missing, ask RAJUK before you buy, sell or apply for namjari. Ask there about older buildings too."
+          }
+        }
+      ],
+      "note": {
+        "bn": "জমি রাজউক, এনএইচএ বা এমন সংস্থার হলে দোকান হস্তান্তরে তাদের অনুমতি এখনও লাগে।",
+        "en": "If the land belongs to RAJUK, NHA or a similar body, their permission is still needed to transfer a shop."
+      },
+      "weak": false
+    },
+    {
+      "kind": "dokan",
+      "how": "rented",
+      "needed": [
+        {
+          "term": "rentagreement",
+          "when": "always",
+          "name": {
+            "bn": "নিবন্ধিত ভাড়ার চুক্তিপত্র",
+            "en": "Registered rent agreement"
+          },
+          "note": {
+            "bn": "মেয়াদ এক বছরের বেশি হলে, ভাড়া বছর হিসেবে হলে, বা চুক্তি বছর বছর চললে নিবন্ধন লাগে। এর কোনোটি না হলে ‘লাগবে না’ দিন।",
+            "en": "Registration is needed if the term is over one year, the rent is yearly, or the lease runs year to year. If none of these apply, choose 'Not needed'."
+          }
+        },
+        {
+          "term": "rentreceipt",
+          "when": "always",
+          "name": {
+            "bn": "প্রতি মাসের ভাড়ার রসিদ",
+            "en": "Monthly rent receipts"
+          },
+          "note": null
+        },
+        {
+          "term": "tradelicence",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "এখানে ব্যবসা করলে লাগে।",
+            "en": "Needed if you do business here."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "shortrentagreement",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "advance",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "অগ্রিম দিয়ে থাকলে।",
+            "en": "If you paid an advance."
+          }
+        },
+        {
+          "term": "titlecopy",
+          "when": "always",
+          "name": {
+            "bn": "দোকান মালিকের দলিলের কপি",
+            "en": "Copy of the landlord's title papers"
+          },
+          "note": null
+        }
+      ],
+      "note": null,
+      "weak": false
+    },
+    {
+      "kind": "dokan",
+      "how": "possession",
+      "needed": [
+        {
+          "term": "marketagreement",
+          "when": "always",
+          "name": {
+            "bn": "পজেশনের চুক্তিপত্র",
+            "en": "Possession agreement"
+          },
+          "note": {
+            "bn": "যে চুক্তি আছে, সেটিই রাখুন।",
+            "en": "Keep whatever agreement you have."
+          }
+        },
+        {
+          "term": "paymentreceipts",
+          "when": "always",
+          "name": {
+            "bn": "টাকা দেওয়ার সব রসিদ",
+            "en": "All money receipts"
+          },
+          "note": {
+            "bn": "যে রসিদগুলো আছে, সব রাখুন।",
+            "en": "Keep every receipt you have."
+          }
+        },
+        {
+          "term": "tradelicence",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "এখানে ব্যবসা করলে লাগে।",
+            "en": "Needed if you do business here."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "titlecopy",
+          "when": "always",
+          "name": {
+            "bn": "মার্কেট মালিকের দলিলের কপি",
+            "en": "Copy of the market owner's title papers"
+          },
+          "note": null
+        },
+        {
+          "term": "transferconsent",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "rentreceipt",
+          "when": "always",
+          "name": {
+            "bn": "প্রতি মাসের ভাড়ার রসিদ",
+            "en": "Monthly rent receipts"
+          },
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "এই কাগজ দোকান ব্যবহারের চুক্তি দেখায়। এটি মালিকানা না-ও দেখাতে পারে। কী অধিকার দেয়, আইনজীবীকে জিজ্ঞেস করুন।",
+        "en": "This paper shows an agreement about using the shop. It may not show ownership. Ask a lawyer what right it gives."
+      },
+      "weak": false
+    },
+    {
+      "kind": "dokan",
+      "how": "public",
+      "needed": [
+        {
+          "term": "allotment",
+          "when": "always",
+          "name": {
+            "bn": "দোকানের বরাদ্দপত্র",
+            "en": "Shop allotment letter"
+          },
+          "note": null
+        },
+        {
+          "term": "rentreceipt",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "tradelicence",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "এখানে ব্যবসা করলে লাগে।",
+            "en": "Needed if you do business here."
+          }
+        }
+      ],
+      "good": [
+        {
+          "term": "chandina",
+          "when": "always",
+          "name": null,
+          "note": {
+            "bn": "সরকারি হাট-বাজারের দোকান হলে।",
+            "en": "If the shop is in a government hat-bazar."
+          }
+        }
+      ],
+      "note": {
+        "bn": "সরকারি মার্কেটের পুরো নিয়ম পাওয়া যায়নি। সিটি কর্পোরেশনের মার্কেট শাখায় নিশ্চিত হয়ে নিন।",
+        "en": "The full rules for public markets were not found. Please confirm with the market section of your city corporation."
+      },
+      "weak": true
+    },
+    {
+      "kind": "dokan",
+      "how": "unknown",
+      "needed": [],
+      "good": [
+        {
+          "term": "marketagreement",
+          "when": "always",
+          "name": {
+            "bn": "দোকানের যেকোনো চুক্তি",
+            "en": "Any agreement for the shop"
+          },
+          "note": null
+        },
+        {
+          "term": "rentreceipt",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "paymentreceipts",
+          "when": "always",
+          "name": null,
+          "note": null
+        },
+        {
+          "term": "tradelicence",
+          "when": "always",
+          "name": null,
+          "note": null
+        }
+      ],
+      "note": {
+        "bn": "দোকানটি নিজের, ভাড়া, পজেশন, না সরকারি বরাদ্দ, তা জানলে ঠিক তালিকা দেখানো যাবে।",
+        "en": "Once you know whether the shop is owned, rented, on possession or allotted, the right list can be shown."
+      },
+      "weak": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+name: সমস্যা · Problem in the app
+description: Something does not work
+body:
+  - type: markdown
+    attributes: { value: "আসল কাগজের ছবি, নাম বা নম্বর দেবেন না। Please do not add photos, names or numbers from real papers." }
+  - type: textarea
+    id: what
+    attributes: { label: "কী হয়েছে, আর কী হওয়ার কথা ছিল? · What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: input
+    id: phone
+    attributes: { label: "ফোন ও Android সংস্করণ · Phone and Android version" }

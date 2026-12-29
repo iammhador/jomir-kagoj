@@ -1,0 +1,17 @@
+name: ভুল নিয়ম · Wrong land rule
+description: A paper, fee, date or explanation in the app is wrong
+body:
+  - type: markdown
+    attributes: { value: "আসল কাগজের ছবি, নাম বা নম্বর দেবেন না। Please do not add photos, names or numbers from real papers." }
+  - type: input
+    id: where
+    attributes: { label: "কোন কাগজ বা নিয়ম? · Which paper or rule?" }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: "সঠিক কী? · What is right?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "সূত্র · Source (law, circular, government page)" }
+    validations: { required: true }

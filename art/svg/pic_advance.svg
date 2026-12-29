@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g transform="rotate(-24 50 66)">
+<rect x="29" y="10" width="42" height="46" rx="4" fill="#5DB56B" stroke="#0E5A3C" stroke-width="2.5"/>
+</g>
+<g transform="rotate(24 50 66)">
+<rect x="29" y="10" width="42" height="46" rx="4" fill="#5DB56B" stroke="#0E5A3C" stroke-width="2.5"/>
+</g>
+<rect x="29" y="6" width="42" height="50" rx="4" fill="#1E8A54" stroke="#0E5A3C" stroke-width="2.5"/>
+<circle cx="50" cy="28" r="14" fill="#D8F2D3"/>
+<text x="50" y="36.5" font-size="25" font-weight="800" text-anchor="middle" fill="#0E5A3C" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">৳</text>
+<rect x="38" y="72" width="24" height="24" rx="5" fill="#A9683F"/>
+<rect x="35" y="82" width="30" height="20" rx="4" fill="#2F7FD6"/>
+<rect x="32" y="50" width="36" height="28" rx="10" fill="#A9683F"/>
+<path d="M36 58 H54 M36 66 H54" fill="none" stroke="#7F4A2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 62 L59 44" fill="none" stroke="#A9683F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

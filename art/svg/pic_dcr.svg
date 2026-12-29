@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g transform="rotate(9 50 50)">
+<rect x="28" y="16" width="54" height="68" rx="5" fill="#FF9DB0"/>
+<rect x="60" y="72" width="16" height="4" rx="2" fill="#D9607A"/>
+</g>
+<g transform="rotate(2 50 50)">
+<rect x="22" y="14" width="54" height="68" rx="5" fill="#22417A"/>
+</g>
+<g transform="rotate(-6 50 50)">
+<rect x="15" y="11" width="54" height="68" rx="5" fill="#FFFDF6" stroke="#C4D0C9" stroke-width="2"/>
+<rect x="15" y="11" width="54" height="13" rx="5" fill="#1E8A54"/>
+<circle cx="42" cy="40" r="11" fill="#FFC22E"/>
+<text x="42" y="46.5" font-size="18" font-weight="800" text-anchor="middle" fill="#17302A" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">৳</text>
+<rect x="23" y="57" width="38" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="23" y="66" width="24" height="4" rx="2" fill="#B9C6C0"/>
+</g>
+</svg>
