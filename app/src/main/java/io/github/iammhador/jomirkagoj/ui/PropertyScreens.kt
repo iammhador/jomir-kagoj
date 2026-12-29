@@ -110,7 +110,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             }
             if (!w.covered) Notice(stringResource(R.string.not_covered), icon = R.drawable.ic_warning)
             if (w.weak) Notice(stringResource(R.string.weak_list))
-            if (vm.photoHint == id) Notice(stringResource(R.string.photo_hint), Ink.soft("blue"), R.drawable.ic_camera)
+            if (vm.photoHint == id && vm.prefs.value.easy) Notice(stringResource(R.string.photo_hint), Ink.soft("blue"), R.drawable.ic_camera)
             if (w.needed.isNotEmpty()) Quiet(stringResource(R.string.needed))
             w.needed.forEach { PaperCard(vm, d, id, it) }
             w.notes.forEach { Notice(it.say(say.lang), Ink.soft) }
@@ -158,7 +158,7 @@ private fun PaperCard(vm: AppViewModel, d: Snapshot, property: String, i: Item) 
             val unsure = rows.firstOrNull()?.state == State.UNSURE; val cam = rememberCamera(vm, property, i.key, i.term)
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).dashed(if (unsure) Color(0xFF8A6A00) else Ink.red, 20.dp).clickable(role = Role.Button, onClick = open).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                 Pic(t?.pic, 60.dp, 0.4f)
-                Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(stringResource(if (unsure) R.string.unsure_long else if (rows.isEmpty()) R.string.missing_long else R.string.none_long), color = if (unsure) Color(0xFF6B5200) else Ink.redText, style = MaterialTheme.typography.labelMedium) }
+                Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(stringResource(if (unsure) R.string.unsure_long else R.string.missing_long), color = if (unsure) Color(0xFF6B5200) else Ink.redText, style = MaterialTheme.typography.labelMedium) }
                 Round(R.drawable.ic_camera, stringResource(R.string.photo_of, name), Ink.red, Color.White, 54.dp, cam)
             }
         }

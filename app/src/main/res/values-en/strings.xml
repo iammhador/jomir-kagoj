@@ -110,7 +110,7 @@
     <string name="unsure_long">Not sure if we have it</string>
     <string name="photo_of">Take a photo of: %1$s</string>
     <string name="n_photos">Photos or files: %1$s</string>
-    <string name="no_photo">No photo, only the name will be sent</string>
+    <string name="no_photo">No photo, only the written details will be sent</string>
     <string name="not_covered">Land rules are different in Rangamati, Khagrachhari and Bandarban. This app does not know those rules yet. You can still keep your papers here. For the rules, ask the local office or a lawyer.</string>
     <string name="weak_list">We are not fully sure about this list. Please confirm with the office or a lawyer.</string>
     <string name="advice">This app only keeps papers in order and explains them simply. It does not say if a paper is genuine or who the owner is. It is not legal advice.</string>
@@ -367,7 +367,6 @@
     <string name="start_again_text">The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.</string>
     <string name="lock_gone">Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.</string>
     <string name="photo_saved">Saved</string>
-    <string name="none_long">This paper is missing</string>
     <string name="photo_hint">Tap the paper you want to photograph.</string>
     <string name="password_differ">The two passwords are different</string>
     <string name="pdf_no_photo">No photo included</string>
@@ -378,4 +377,5 @@
     <string name="done_early">So early?</string>
     <string name="done_early_text">The last day for this is %1$s. Is it really done already?</string>
     <string name="done_early_yes">Yes, it is done</string>
+    <string name="date_passed_lawyer">This date has passed. Speak to a lawyer or the office soon.</string>
 </resources>

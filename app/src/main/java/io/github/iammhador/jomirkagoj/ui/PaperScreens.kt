@@ -81,7 +81,7 @@ fun PaperScreen(vm: AppViewModel, property: String, slot: String) {
     var remove by remember { mutableStateOf(false) }; var rename by remember { mutableStateOf(false) }
     if (remove) Confirm(stringResource(R.string.delete_paper), stringResource(R.string.delete_paper_text), stringResource(R.string.delete), { remove = false }) { vm.deletePaper(property, slot) }
     if (rename) NameDialog(stringResource(R.string.paper_name), stringResource(R.string.paper_name), name, { rename = false }) { n -> edit { it.copy(name = n) } }
-    val stateWord = stringResource(stateNames.getValue(state)); val note = item?.note?.say(say.lang)
+    val stateWord = stringResource(if (row == null) R.string.missing_long else stateNames.getValue(state)); val note = item?.note?.say(say.lang)
     Page(vm, name, listOfNotNull(stateWord, term?.what?.say(say.lang), note, row?.original?.ifBlank { null }?.let { stringResource(R.string.original) + ": " + it }).joinToString("। ")) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Ink.soft(term?.colour ?: "yellow")).padding(14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             Pic(term?.pic ?: "sign", 92.dp); Text(term?.what?.say(say.lang) ?: stringResource(R.string.own_paper_text), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
@@ -89,7 +89,7 @@ fun PaperScreen(vm: AppViewModel, property: String, slot: String) {
         if (term != null) SoftButton(stringResource(R.string.learn_more), Modifier.fillMaxWidth(), R.drawable.ic_info) { vm.open(Go.term(term.id)) }
         if (note != null) Notice(note)
         Head(stringResource(R.string.do_you_have))
-        Choices(State.ALL, state, { stringResource(stateNames.getValue(it)) }) { s -> edit { it.copy(state = s) } }
+        Choices(State.ALL, state.takeIf { row != null }, { stringResource(stateNames.getValue(it)) }) { s -> edit { it.copy(state = s) } }
         Head(stringResource(R.string.photos)); Quiet(stringResource(R.string.photos_text))
         if (files.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) { files.forEachIndexed { i, a -> Thumb(vm, a, i + 1) } }
         MainButton(stringResource(R.string.take_photo), icon = R.drawable.ic_camera, colour = Ink.red, onClick = camera)

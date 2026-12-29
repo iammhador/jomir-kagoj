@@ -84,7 +84,6 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
     val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay(); val c = LocalContext.current
     val old = id?.let { x -> d.reminders.firstOrNull { it.id == x }?.upcoming(vm.today, vm.prefs.value.offsets) ?: return Gone(vm, Go.reminder(id)) }
     val here = if (id != null) Go.reminder(id) else Go.newReminder(property, rule)
-    val finish = { vm.checkReminders(); if (!Reminders.canNotify(c)) vm.message = R.string.notify_off; vm.backFrom(here) }; val ask = rememberNotifyAsk(finish)
     var owner by rememberSaveable { mutableStateOf(old?.propertyId ?: property ?: d.properties.singleOrNull()?.id) }
     var ruleId by rememberSaveable { mutableStateOf(old?.rule ?: rule) }
     val x = vm.content.deadlines.firstOrNull { it.id == ruleId }
@@ -92,6 +91,7 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
     var from by rememberSaveable { mutableStateOf<Long?>(null) }
     var due by rememberSaveable { mutableStateOf(old?.due?.toEpochDay() ?: x?.takeIf { it.type == "yearly" }?.let { Deadlines.nextYearly(it.month, it.day, vm.today).toEpochDay() }) }
     var yearly by rememberSaveable { mutableStateOf(old?.yearly ?: (x?.type == "yearly")) }; var remind by rememberSaveable { mutableStateOf(old?.remind ?: true) }; var remove by remember { mutableStateOf(false) }
+    val finish = { vm.checkReminders(); if (remind && !Reminders.canNotify(c)) vm.message = R.string.notify_off; vm.backFrom(here) }; val ask = rememberNotifyAsk(finish)
     // The same new reminder keeps one id, so a double tap cannot save it twice.
     val newOne = rememberSaveable { newId() }
     fun choose(r: Deadline?) { ruleId = r?.id; title = r?.name?.say(say.lang).orEmpty(); from = null; yearly = r?.type == "yearly"; due = if (r?.type == "yearly") Deadlines.nextYearly(r.month, r.day, vm.today).toEpochDay() else null }
@@ -118,8 +118,8 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
             Spoken(due?.let { stringResource(R.string.last_date) + ": " + say.date(LocalDate.ofEpochDay(it)) }.orEmpty())
         }
         DateRow(stringResource(R.string.last_date), due?.let(LocalDate::ofEpochDay)) { due = it.toEpochDay() }
-        val passed = due != null && due!! < vm.today.toEpochDay(); Spoken(if (passed) stringResource(R.string.date_passed) else "")
-        if (passed) Notice(stringResource(R.string.date_passed), Ink.soft("red"), R.drawable.ic_warning)
+        val passed = due != null && due!! < vm.today.toEpochDay(); val late = stringResource(if (x?.lawyer == true) R.string.date_passed_lawyer else R.string.date_passed); Spoken(if (passed) late else "")
+        if (passed) Notice(late, Ink.soft("red"), R.drawable.ic_warning)
         Panel { Toggle(stringResource(R.string.every_year), yearly) { yearly = it }; Toggle(stringResource(R.string.remind_me), remind, stringResource(R.string.remind_me_text)) { remind = it } }
         if (due != null && title.isNotBlank()) SoftButton(stringResource(R.string.to_calendar), Modifier.fillMaxWidth(), R.drawable.ic_calendar) {
             val t = due!! * 86_400_000L // all-day events are given in UTC

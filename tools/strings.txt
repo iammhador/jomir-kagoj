@@ -107,7 +107,7 @@ missing_long|এখনও রাখা হয়নি|Not added yet
 unsure_long|আছে কি না, নিশ্চিত নই|Not sure if we have it
 photo_of|%1$s: ছবি তুলুন|Take a photo of: %1$s
 n_photos|%1$sটি ছবি বা ফাইল|Photos or files: %1$s
-no_photo|ছবি নেই, শুধু নাম যাবে|No photo, only the name will be sent
+no_photo|ছবি নেই, শুধু লেখা তথ্য যাবে|No photo, only the written details will be sent
 not_covered|রাঙামাটি, খাগড়াছড়ি ও বান্দরবানে জমির নিয়ম আলাদা। এই অ্যাপ সেই নিয়ম এখনও জানে না। আপনার যা কাগজ আছে, এখানে রাখতে পারেন। নিয়ম জানতে স্থানীয় অফিস বা আইনজীবীর কাছে যান।|Land rules are different in Rangamati, Khagrachhari and Bandarban. This app does not know those rules yet. You can still keep your papers here. For the rules, ask the local office or a lawyer.
 weak_list|এই তালিকা পুরো নিশ্চিত নয়। অফিস বা আইনজীবীর কাছে জেনে নিন।|We are not fully sure about this list. Please confirm with the office or a lawyer.
 advice|এই অ্যাপ শুধু কাগজ গুছিয়ে রাখে ও সহজ করে বোঝায়। কাগজ আসল কি না বা মালিক কে, তা বলে না। এটি আইনি পরামর্শ নয়।|This app only keeps papers in order and explains them simply. It does not say if a paper is genuine or who the owner is. It is not legal advice.
@@ -364,7 +364,6 @@ pdf_too_big|ফাইলটি এই ফোনের জন্য বেশি 
 start_again_text|আগের তথ্য আর ফিরে আসবে না, আর আগের ছবিও পরে মুছে যাবে। ব্যাকআপ থাকলে আগে সেটি ফেরত আনুন।|The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.
 lock_gone|ফোনে এখন কোনো স্ক্রিন লক নেই, তাই অ্যাপের তালাও কাজ করছে না। ফোনের সেটিংসে লক দিন।|Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.
 photo_saved|রাখা হয়েছে|Saved
-none_long|এই কাগজটি নেই|This paper is missing
 photo_hint|যে কাগজের ছবি তুলবেন, সেটিতে চাপ দিন।|Tap the paper you want to photograph.
 password_differ|দুটি পাসওয়ার্ড মেলেনি|The two passwords are different
 pdf_no_photo|ছবি দেওয়া নেই|No photo included
@@ -375,3 +374,4 @@ reminder_switched_off|নতুন তথ্যের সঙ্গে না ম
 done_early|এত আগে?|So early?
 done_early_text|এর শেষ দিন %1$s। এই কাজটি কি সত্যিই হয়ে গেছে?|The last day for this is %1$s. Is it really done already?
 done_early_yes|হ্যাঁ, হয়ে গেছে|Yes, it is done
+date_passed_lawyer|এই তারিখ পার হয়ে গেছে। দেরি না করে আইনজীবী বা অফিসে কথা বলুন।|This date has passed. Speak to a lawyer or the office soon.

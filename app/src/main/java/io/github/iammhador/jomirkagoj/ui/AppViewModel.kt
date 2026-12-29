@@ -171,6 +171,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
                 } catch (e: FileTooLargeException) { bad = true; message = R.string.error_too_large }
                 catch (e: Exception) { if (e is CancellationException) throw e; bad = true; message = if (full(e)) R.string.error_storage else R.string.error_photo }
                 catch (e: OutOfMemoryError) { bad = true; message = R.string.error_too_large }
+                if (kept > 0) photoHint = null
                 if (kept > 0 && !bad) message = R.string.photo_saved
                 app.backups.changed()
             }

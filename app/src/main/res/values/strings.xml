@@ -110,7 +110,7 @@
     <string name="unsure_long">আছে কি না, নিশ্চিত নই</string>
     <string name="photo_of">%1$s: ছবি তুলুন</string>
     <string name="n_photos">%1$sটি ছবি বা ফাইল</string>
-    <string name="no_photo">ছবি নেই, শুধু নাম যাবে</string>
+    <string name="no_photo">ছবি নেই, শুধু লেখা তথ্য যাবে</string>
     <string name="not_covered">রাঙামাটি, খাগড়াছড়ি ও বান্দরবানে জমির নিয়ম আলাদা। এই অ্যাপ সেই নিয়ম এখনও জানে না। আপনার যা কাগজ আছে, এখানে রাখতে পারেন। নিয়ম জানতে স্থানীয় অফিস বা আইনজীবীর কাছে যান।</string>
     <string name="weak_list">এই তালিকা পুরো নিশ্চিত নয়। অফিস বা আইনজীবীর কাছে জেনে নিন।</string>
     <string name="advice">এই অ্যাপ শুধু কাগজ গুছিয়ে রাখে ও সহজ করে বোঝায়। কাগজ আসল কি না বা মালিক কে, তা বলে না। এটি আইনি পরামর্শ নয়।</string>
@@ -367,7 +367,6 @@
     <string name="start_again_text">আগের তথ্য আর ফিরে আসবে না, আর আগের ছবিও পরে মুছে যাবে। ব্যাকআপ থাকলে আগে সেটি ফেরত আনুন।</string>
     <string name="lock_gone">ফোনে এখন কোনো স্ক্রিন লক নেই, তাই অ্যাপের তালাও কাজ করছে না। ফোনের সেটিংসে লক দিন।</string>
     <string name="photo_saved">রাখা হয়েছে</string>
-    <string name="none_long">এই কাগজটি নেই</string>
     <string name="photo_hint">যে কাগজের ছবি তুলবেন, সেটিতে চাপ দিন।</string>
     <string name="password_differ">দুটি পাসওয়ার্ড মেলেনি</string>
     <string name="pdf_no_photo">ছবি দেওয়া নেই</string>
@@ -378,4 +377,5 @@
     <string name="done_early">এত আগে?</string>
     <string name="done_early_text">এর শেষ দিন %1$s। এই কাজটি কি সত্যিই হয়ে গেছে?</string>
     <string name="done_early_yes">হ্যাঁ, হয়ে গেছে</string>
+    <string name="date_passed_lawyer">এই তারিখ পার হয়ে গেছে। দেরি না করে আইনজীবী বা অফিসে কথা বলুন।</string>
 </resources>

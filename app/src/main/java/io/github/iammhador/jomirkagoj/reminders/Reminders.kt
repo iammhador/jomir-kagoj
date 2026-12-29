@@ -45,7 +45,7 @@ class Reminders(private val app: App) {
     suspend fun markSeen(list: List<Reminder>) = safely {
         val s = app.settings.now
         val today = ReminderPlanner.countedDay(ZonedDateTime.now(), s.time)
-        app.db.dao().saveLog(list.mapNotNull { r -> ReminderPlanner.currentSlot(r.due, s.offsets, today)?.let { ReminderLog(item(r).key, it, System.currentTimeMillis()) } })
+        app.db.dao().saveLog(list.map { it.upcoming(LocalDate.now(), s.offsets) }.mapNotNull { r -> ReminderPlanner.currentSlot(r.due, s.offsets, today)?.let { ReminderLog(item(r).key, it, System.currentTimeMillis()) } })
     }
 
     /** Recalculate everything, announce what is due, set the next alarm. Safe to call at any time: it never throws. */
@@ -136,7 +136,8 @@ class Reminders(private val app: App) {
         val n = NotificationCompat.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(0xFF0E5A3C.toInt())
             .setContentTitle(title).setContentText(text).setStyle(style).setContentIntent(open).setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setSilent(silent).addExtras(android.os.Bundle().apply { putStringArray(KEYS, keys.toTypedArray()) })
+            .setDefaults(NotificationCompat.DEFAULT_ALL).setSilent(silent) // defaults matter on Android 7 only, which has no channels
+            .addExtras(android.os.Bundle().apply { putStringArray(KEYS, keys.toTypedArray()) })
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(hidden).build()
         try { NotificationManagerCompat.from(app).notify(id, n) } catch (e: SecurityException) { /* permission was taken away just now */ }
     }
