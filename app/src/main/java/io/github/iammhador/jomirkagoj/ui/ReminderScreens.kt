@@ -36,11 +36,11 @@ import java.time.*
 @Composable
 fun <T> resumed(first: T, read: () -> T): T { var v by remember { mutableStateOf(first) }; LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { v = read() }; return v }
 
-/** Asks for the notification permission once, then carries on either way. */
+/** Asks for the notification permission once, then carries on either way. [lost] runs instead when the phone was turned meanwhile. */
 @Composable
-fun rememberNotifyAsk(): (() -> Unit) -> Unit {
+fun rememberNotifyAsk(lost: () -> Unit = {}): (() -> Unit) -> Unit {
     val c = LocalContext.current; var next by remember { mutableStateOf<(() -> Unit)?>(null) }
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { next?.invoke(); next = null }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { (next ?: lost)(); next = null }
     return { then -> if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) { next = then; ask.launch(Manifest.permission.POST_NOTIFICATIONS) } else then() }
 }
 
@@ -52,14 +52,15 @@ fun RemindersScreen(vm: AppViewModel) {
     val open = d.reminders.filter { !it.done }.sortedBy { it.due }; val done = d.reminders.filter { it.done }.sortedByDescending { it.due }; val names = d.properties.associate { it.id to it.name }
     val notify = resumed(true) { Reminders.canNotify(c) }; val title = stringResource(R.string.reminders_title)
     fun left(r: Reminder) = Reminders.daysText(c, daysLeft(r.due, vm.today))
-    Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
+    val pane = stringResource(R.string.tab_reminders)
+    Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             Listen(vm, "reminders", title + "। " + if (open.isEmpty()) stringResource(R.string.no_reminders) else open.joinToString("। ") { listOfNotNull(it.title, names[it.propertyId], left(it)).joinToString(", ") }) }
         if (!notify) { Notice(stringResource(R.string.notify_off), Ink.soft("red"), R.drawable.ic_warning); SoftButton(stringResource(R.string.fix_it), Modifier.fillMaxWidth(), R.drawable.ic_bell) { vm.open(Go.CHECK) } }
         val first = open.firstOrNull { it.remind }
         if (first != null) {
             val n = daysLeft(first.due, vm.today); val soon = n <= SOON_DAYS
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(if (soon) Ink.red else Ink.dark).clickable { vm.open(Go.reminder(first.id)) }.padding(18.dp), Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(if (soon) Ink.red else Ink.dark).clickable(role = Role.Button) { vm.open(Go.reminder(first.id)) }.padding(18.dp), Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(84.dp).clip(CircleShape).background(Color(0x2EFFFFFF)), Alignment.Center) { Pic(pic(vm, first) ?: "dakhila", 66.dp) }; Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) { Text(first.title, color = Color.White, style = MaterialTheme.typography.headlineSmall); names[first.propertyId]?.let { Text(it, color = Color.White, style = MaterialTheme.typography.bodyMedium) } } }
                 Text(left(first), color = Color.White, style = MaterialTheme.typography.displaySmall); Text(say.date(first.due), color = Color.White, style = MaterialTheme.typography.bodyLarge)
@@ -79,9 +80,10 @@ private fun ReminderRow(vm: AppViewModel, r: Reminder, owner: String?, left: Str
 
 @Composable
 fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: String?) {
-    val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay(); val c = LocalContext.current; val ask = rememberNotifyAsk()
+    val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay(); val c = LocalContext.current
     val old = id?.let { x -> d.reminders.firstOrNull { it.id == x } ?: return Gone(vm, Go.reminder(id)) }
     val here = if (id != null) Go.reminder(id) else Go.newReminder(property, rule)
+    val finish = { vm.checkReminders(); vm.backFrom(here) }; val ask = rememberNotifyAsk(finish)
     var owner by rememberSaveable { mutableStateOf(old?.propertyId ?: property ?: d.properties.singleOrNull()?.id) }
     var ruleId by rememberSaveable { mutableStateOf(old?.rule ?: rule) }
     val x = vm.content.deadlines.firstOrNull { it.id == ruleId }
@@ -99,7 +101,7 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
     val p = d.properties.firstOrNull { it.id == owner }; val rules = if (p == null) emptyList() else vm.content.deadlines.filter { it.fits(p.kind, p.how, p.area) }
     Page(vm, stringResource(if (old == null) R.string.new_reminder else R.string.reminder), listOfNotNull(title.ifBlank { null }, due?.let { say.date(LocalDate.ofEpochDay(it)) }, x?.text?.say(say.lang)).joinToString("। "), bottom = {
         MainButton(stringResource(R.string.save), enabled = title.isNotBlank() && due != null) {
-            filled(true)?.let { r -> vm.saveReminder(r) { ask { vm.backFrom(here) } } } }
+            filled(true)?.let { r -> vm.saveReminder(r) { ask(finish) } } }
     }) {
         if (old != null && !old.done) SoftButton(stringResource(if (old.yearly) R.string.done_this_year else R.string.mark_done), Modifier.fillMaxWidth(), R.drawable.ic_check, Ink.dark, Color.White) { vm.reminderDone(filled(false) ?: old); vm.backFrom(here) }
         if (old == null && d.properties.isNotEmpty()) { Head(stringResource(R.string.which_property)); Choices(d.properties, p, { it.name }) { owner = it.id; if (x != null && !x.fits(it.kind, it.how, it.area)) choose(null) } }
@@ -109,9 +111,11 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
         if (x?.type == "after") {
             DateRow(x.from?.say(say.lang) ?: stringResource(R.string.start_date), from?.let(LocalDate::ofEpochDay)) { from = it.toEpochDay(); due = Deadlines.after(it, x.amount, x.unit).toEpochDay() }
             Quiet(stringResource(R.string.date_counted))
+            Spoken(due?.let { stringResource(R.string.last_date) + ": " + say.date(LocalDate.ofEpochDay(it)) }.orEmpty())
         }
         DateRow(stringResource(R.string.last_date), due?.let(LocalDate::ofEpochDay)) { due = it.toEpochDay() }
-        if (due != null && due!! < vm.today.toEpochDay()) Notice(stringResource(R.string.date_passed), Ink.soft("red"), R.drawable.ic_warning)
+        val passed = due != null && due!! < vm.today.toEpochDay(); Spoken(if (passed) stringResource(R.string.date_passed) else "")
+        if (passed) Notice(stringResource(R.string.date_passed), Ink.soft("red"), R.drawable.ic_warning)
         Panel { Toggle(stringResource(R.string.every_year), yearly) { yearly = it }; Toggle(stringResource(R.string.remind_me), remind, stringResource(R.string.remind_me_text)) { remind = it } }
         if (due != null && title.isNotBlank()) SoftButton(stringResource(R.string.to_calendar), Modifier.fillMaxWidth(), R.drawable.ic_calendar) {
             val t = due!! * 86_400_000L // all-day events are given in UTC

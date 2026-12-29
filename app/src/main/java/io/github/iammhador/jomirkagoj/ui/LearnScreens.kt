@@ -23,7 +23,8 @@ fun LearnScreen(vm: AppViewModel) {
     var q by rememberSaveable { mutableStateOf("") }; val say = rememberSay(); val found = remember(q) { vm.content.terms.filter { it.matches(q) } }
     val title = stringResource(R.string.learn_title); val intro = stringResource(R.string.learn_text)
     val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
-    LazyVerticalGrid(if (bigText()) GridCells.Fixed(1) else GridCells.Adaptive(150.dp), Modifier.fillMaxSize().background(Ink.paper).statusBarsPadding().imePadding(),
+    val pane = stringResource(R.string.tab_papers)
+    LazyVerticalGrid(if (bigText()) GridCells.Fixed(1) else GridCells.Adaptive(150.dp), Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).statusBarsPadding().imePadding(),
         contentPadding = PaddingValues(16.dp, 14.dp, 16.dp, 130.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item("top", full) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -51,7 +52,7 @@ fun TermScreen(vm: AppViewModel, id: String) {
     val notShow = stringResource(R.string.t_notshow); val name = t.name.say(say.lang)
     DarkBars()
     val scroll = rememberScrollState()
-    Box(Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
+    Box(Modifier.semantics { paneTitle = t.name.say(say.lang) }.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
         Column(Modifier.fillMaxWidth().background(deep).statusBarsPadding().padding(16.dp, 10.dp, 16.dp, 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { Round(R.drawable.ic_back, stringResource(R.string.back), onClick = vm::back)
                 Listen(vm, "term-" + t.id, listOfNotNull(name, s(t.what), s(t.notShow)?.let { "$notShow: $it" }, s(t.note)).plus(rows.map { it.second + ": " + it.third }).joinToString("। ") { it.trimEnd('।', '.', ' ') }, Color.White, Ink.text) }

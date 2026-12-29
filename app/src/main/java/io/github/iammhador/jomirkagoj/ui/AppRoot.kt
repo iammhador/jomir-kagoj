@@ -36,23 +36,26 @@ fun AppRoot(vm: AppViewModel, unlock: () -> Unit) {
         seen.clear(); seen.addAll(vm.stack)
     }
     val moving = rememberMoving(); val context = androidx.compose.ui.platform.LocalContext.current
-    vm.ready?.let { i -> LaunchedEffect(i) { vm.ready = null; if (!context.go(i)) vm.message = R.string.no_app } }
+    if (!vm.locked) vm.ready?.let { i -> LaunchedEffect(i) { vm.ready = null; if (!context.go(i)) vm.message = R.string.no_app } }
     Box(Modifier.fillMaxSize().background(Ink.paper)) {
         // While something is being saved, a screen reader cannot reach the buttons behind the cover either.
         Box(if (vm.busy) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { when {
             vm.locked -> LockScreen(unlock)
             !data.loaded -> Unit
-            !prefs.onboarded -> if (vm.stack.last() == Go.RESTORE) { BackHandler { vm.back() }; keep.SaveableStateProvider(Go.RESTORE) { RestoreScreen(vm) } } else keep.SaveableStateProvider("first") { FirstStart(vm) }
+            !prefs.onboarded -> if (vm.stack.last() == Go.RESTORE) { BackHandler { if (!vm.busy) vm.back() }; keep.SaveableStateProvider(Go.RESTORE) { RestoreScreen(vm) } } else keep.SaveableStateProvider("first") { FirstStart(vm) }
             else -> {
                 val place = vm.stack.last()
-                BackHandler(vm.stack.size > 1) { vm.back() }
+                // The cover stops touches, and this stops the back button, while something is being saved.
+                BackHandler(vm.busy || vm.stack.size > 1) { if (!vm.busy) vm.back() }
                 AnimatedContent(place, transitionSpec = {
                     if (!moving) EnterTransition.None togetherWith ExitTransition.None
                     else if (targetState in Go.TABS) fadeIn(tween(160)) togetherWith fadeOut(tween(120))
                     else (slideInVertically(tween(260)) { it / 12 } + fadeIn(tween(200))) togetherWith fadeOut(tween(140))
                 }, label = "place") { p -> keep.SaveableStateProvider(p) { Place(vm, p) } }
                 if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Ink.paper.copy(alpha = 0f), Ink.paper))))
-                if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) BottomBar(vm, place, Modifier.align(Alignment.BottomCenter))
+                // Opened from a notification above a half-filled form: the tabs would throw that form away.
+                if (place in Go.TABS && vm.stack.size > 2) MainButton(stringResource(R.string.back), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp, 14.dp).widthIn(max = 520.dp), icon = R.drawable.ic_back) { vm.back() }
+                else if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) BottomBar(vm, place, Modifier.align(Alignment.BottomCenter))
             }
         } }
         NoVoice(vm)

@@ -60,7 +60,7 @@ private val ONE = kotlinx.coroutines.sync.Mutex()
 private fun Thumb(vm: AppViewModel, a: Attachment, n: Int) {
     val pic by produceState<Bitmap?>(null, a.id) { value = withContext(Dispatchers.IO) { ONE.withLock { vm.app.vault.get(a.id)?.let { if (a.mime == "application/pdf") Pdf.page(vm.app, it, 0, 400)?.first else Vault.decode(it, 400) } } } }
     val say = rememberSay(); val label = stringResource(if (a.mime == "application/pdf") R.string.pdf_n else R.string.photo_n, say.number(n))
-    Box(Modifier.size(104.dp, 132.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).border(2.dp, Ink.line, RoundedCornerShape(16.dp)).clickable(onClickLabel = label) { vm.open(Go.file(a.id)) }.semantics { contentDescription = label }, Alignment.Center) {
+    Box(Modifier.size(104.dp, 132.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).border(2.dp, Ink.line, RoundedCornerShape(16.dp)).clickable(onClickLabel = stringResource(R.string.see), role = Role.Button) { vm.open(Go.file(a.id)) }.semantics { contentDescription = label }, Alignment.Center) {
         pic?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } ?: Ic(R.drawable.ic_file, Ink.quiet, 36.dp)
     }
 }
@@ -172,7 +172,7 @@ fun ShareScreen(vm: AppViewModel, id: String) {
     val slots = (w.all.map { it.key } + d.papers.filter { it.propertyId == id }.map { it.slot }).distinct().filter { d.state(id, it) == State.HAVE }
     var off by rememberSaveable { mutableStateOf(listOf<String>()) }; var sure by remember { mutableStateOf(false) }; var saveIt by rememberSaveable { mutableStateOf<Uri?>(null) }; var story by rememberSaveable { mutableStateOf(false) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { to -> val from = saveIt; if (to != null) { if (from != null) vm.copyOut(from, to) else vm.dropEmpty(to) } }
-    vm.toSave?.let { u -> LaunchedEffect(u) { vm.toSave = null; saveIt = u; try { save.launch("jomir-kagoj.pdf") } catch (e: Exception) { vm.message = R.string.no_app } } }
+    vm.toSave?.let { (whose, u) -> LaunchedEffect(u) { vm.toSave = null; if (whose != id) return@LaunchedEffect; saveIt = u; try { save.launch("jomir-kagoj.pdf") } catch (e: Exception) { vm.message = R.string.no_app } } }
     val chosen = slots.filter { it !in off }.toSet(); val title = stringResource(R.string.share_property)
     if (sure) Confirm(stringResource(R.string.share_warn_title), stringResource(R.string.share_warn), stringResource(R.string.share_yes), { sure = false }, false) {
         vm.makePdf(id, chosen, story, say.lang) { uri ->
@@ -182,7 +182,7 @@ fun ShareScreen(vm: AppViewModel, id: String) {
     }
     Page(vm, title, stringResource(R.string.share_text) + " " + stringResource(R.string.share_warn), bottom = {
         MainButton(stringResource(R.string.share_send), enabled = chosen.isNotEmpty() || story, icon = R.drawable.ic_share) { sure = true }
-        if (chosen.isNotEmpty() || story) SoftButton(stringResource(R.string.share_save), Modifier.fillMaxWidth(), R.drawable.ic_file) { vm.makePdf(id, chosen, story, say.lang) { vm.toSave = it } }
+        if (chosen.isNotEmpty() || story) SoftButton(stringResource(R.string.share_save), Modifier.fillMaxWidth(), R.drawable.ic_file) { vm.makePdf(id, chosen, story, say.lang) { vm.toSave = id to it } }
     }) {
         Text(stringResource(R.string.share_text), style = MaterialTheme.typography.bodyLarge); Notice(stringResource(R.string.share_warn), icon = R.drawable.ic_warning)
         if (d.steps.any { it.propertyId == id }) Panel { Toggle(stringResource(R.string.story), story, stringResource(R.string.share_story)) { story = it } }

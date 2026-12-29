@@ -36,7 +36,8 @@ fun FamilyScreen(vm: AppViewModel) {
     val p by vm.prefs.collectAsStateWithLifecycle(); val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay()
     val title = stringResource(R.string.family_title); val text = stringResource(R.string.family_text); val last = stringResource(R.string.last_backup, ago(p.lastBackup, say))
     val safe = p.lastBackup > 0 && !p.changedSinceBackup && !p.photosMissing && !p.autoError
-    Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
+    val pane = stringResource(R.string.tab_family)
+    Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "family", "$title। $text। $last") }
         Panel(colour = Ink.soft("yellow")) { Row(verticalAlignment = Alignment.CenterVertically) { Pic("family", 84.dp); Spacer(Modifier.width(14.dp)); Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge) } }
         MainButton(stringResource(R.string.share_property), icon = R.drawable.ic_share) { vm.open(d.properties.singleOrNull()?.let { Go.share(it.id) } ?: Go.pick("send")) }
@@ -120,12 +121,14 @@ fun BackupScreen(vm: AppViewModel) {
 
 @Composable
 fun RestoreScreen(vm: AppViewModel) {
-    val say = rememberSay(); val d by vm.data.collectAsStateWithLifecycle(); val ask = rememberNotifyAsk()
+    val say = rememberSay(); val d by vm.data.collectAsStateWithLifecycle(); 
+    val finish = { vm.restore = RestoreState.Idle; vm.settings { it.copy(onboarded = true) }; vm.opened(); vm.tab(Go.HOME) }; val ask = rememberNotifyAsk(finish)
     var uri by rememberSaveable { mutableStateOf<String?>(null) }; var pw by remember { mutableStateOf("") }; var sure by remember { mutableStateOf(false) }; var show by remember { mutableStateOf(false) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) { uri = it.toString(); vm.restore = RestoreState.Idle } }
     if (sure) Confirm(stringResource(R.string.replace_title), stringResource(R.string.replace_detail), stringResource(R.string.replace), { sure = false }) { vm.applyBackup(true) }
     val s = vm.restore
     Page(vm, stringResource(R.string.restore), stringResource(R.string.restore_detail)) {
+        Spoken(when (s) { is RestoreState.Working -> stringResource(R.string.please_wait); is RestoreState.Ready -> stringResource(R.string.inside_backup); is RestoreState.Done -> stringResource(R.string.restored); is RestoreState.Failed -> stringResource(s.message) + "। " + stringResource(R.string.nothing_changed); else -> "" })
         when (s) {
             is RestoreState.Working -> Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(); Spacer(Modifier.width(16.dp)); Text(stringResource(R.string.please_wait)) }
             is RestoreState.Ready -> { val x = s.preview
@@ -135,7 +138,7 @@ fun RestoreScreen(vm: AppViewModel) {
                 if (d.properties.isEmpty() && d.reminders.isEmpty()) MainButton(stringResource(R.string.restore_now)) { vm.applyBackup(true) }
                 else { MainButton(stringResource(R.string.merge)) { vm.applyBackup(false) }; Quiet(stringResource(R.string.merge_detail)); SoftButton(stringResource(R.string.replace), Modifier.fillMaxWidth(), colour = Ink.red, on = Color.White) { sure = true } } }
             is RestoreState.Done -> { Panel(colour = Ink.soft("green")) { Text(stringResource(R.string.restored), style = MaterialTheme.typography.titleLarge); Text(stringResource(R.string.restored_detail)) }
-                MainButton(stringResource(R.string.done)) { ask { vm.restore = RestoreState.Idle; vm.settings { it.copy(onboarded = true) }; vm.opened(); vm.tab(Go.HOME) } } }
+                MainButton(stringResource(R.string.done)) { ask(finish) } }
             else -> {
                 Text(stringResource(R.string.restore_detail), style = MaterialTheme.typography.bodyLarge)
                 SoftButton(stringResource(if (uri == null) R.string.choose_backup else R.string.choose_other), Modifier.fillMaxWidth(), R.drawable.ic_cloud) { try { pick.launch(arrayOf("*/*")) } catch (e: ActivityNotFoundException) { vm.message = R.string.no_app } }

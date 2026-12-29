@@ -41,7 +41,7 @@ fun MainButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = t
 
 @Composable
 fun SoftButton(text: String, modifier: Modifier = Modifier, icon: Int? = null, colour: Color = Ink.soft, on: Color = Ink.text, onClick: () -> Unit) =
-    Surface(onClick, modifier.heightIn(min = 54.dp), shape = RoundedCornerShape(22.dp), color = colour, contentColor = on) {
+    Surface(onClick, modifier.semantics { role = Role.Button }.heightIn(min = 54.dp), shape = RoundedCornerShape(22.dp), color = colour, contentColor = on) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.Center, Alignment.CenterVertically) {
             if (icon != null) { Ic(icon, size = 24.dp); Spacer(Modifier.width(8.dp)) }
             Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
@@ -50,19 +50,19 @@ fun SoftButton(text: String, modifier: Modifier = Modifier, icon: Int? = null, c
 
 @Composable
 fun Panel(modifier: Modifier = Modifier, colour: Color = Ink.card, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) =
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colour).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(16.dp), content = content)
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colour).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(16.dp), content = content)
 
 @Composable fun Head(text: String, modifier: Modifier = Modifier) = Text(text, modifier.padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
 @Composable fun Quiet(text: String, modifier: Modifier = Modifier, colour: Color = Ink.quiet) = Text(text, modifier, colour, style = MaterialTheme.typography.bodyMedium)
 
 @Composable
 fun Round(icon: Int, label: String, colour: Color = Ink.card, on: Color = Ink.text, size: Dp = 48.dp, onClick: () -> Unit) =
-    Surface(onClick, Modifier.size(size), shape = CircleShape, color = colour, contentColor = on) { Box(contentAlignment = Alignment.Center) { Ic(icon, label = label, size = size / 2) } }
+    Surface(onClick, Modifier.semantics { role = Role.Button }.size(size), shape = CircleShape, color = colour, contentColor = on) { Box(contentAlignment = Alignment.Center) { Ic(icon, label = label, size = size / 2) } }
 
 @Composable
 fun Listen(vm: AppViewModel, key: String, text: String, colour: Color = Ink.dark, on: Color = Color.White) {
     val say = rememberSay(); val busy = vm.voice.speaking == key
-    Surface({ vm.voice.toggle(key, text, say.lang) }, Modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(24.dp), color = colour, contentColor = on) {
+    Surface({ vm.voice.toggle(key, text, say.lang) }, Modifier.semantics { role = Role.Button }.heightIn(min = 48.dp), shape = RoundedCornerShape(24.dp), color = colour, contentColor = on) {
         Row(Modifier.padding(16.dp, 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Ic(if (busy) R.drawable.ic_stop else R.drawable.ic_sound); Text(stringResource(if (busy) R.string.stop else R.string.listen), style = MaterialTheme.typography.labelLarge, maxLines = 1) }
     }
 }
@@ -90,6 +90,9 @@ fun Damaged(vm: AppViewModel) = Panel(colour = Ink.soft("red")) {
     TextButton({ sure = true }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.start_again)) }
 }
 
+/** Told to a screen reader when it changes, and not visible. */
+@Composable fun Spoken(text: String) = Box(Modifier.size(1.dp).semantics { contentDescription = text; liveRegion = LiveRegionMode.Polite })
+
 /** False when the phone has no app for it. */
 fun Context.go(i: Intent): Boolean = try { startActivity(i); true } catch (e: ActivityNotFoundException) { false } catch (e: SecurityException) { false }
 fun Context.web(url: String): Boolean = go(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -97,7 +100,7 @@ fun Context.web(url: String): Boolean = go(Intent(Intent.ACTION_VIEW, Uri.parse(
 /** A screen with a back button, a title and room for one more button. */
 @Composable
 fun Page(vm: AppViewModel, title: String, listen: String? = null, colour: Color = Ink.paper, bottom: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().background(colour).windowInsetsPadding(WindowInsets.safeDrawing)) {
+    Column(Modifier.semantics { paneTitle = title }.fillMaxSize().background(colour).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Round(R.drawable.ic_back, stringResource(R.string.back), onClick = vm::back)
             if (listen != null) Listen(vm, "page:" + vm.stack.last().substringBefore('/'), "$title। $listen")
@@ -160,7 +163,7 @@ fun DateDialog(start: LocalDate?, onClose: () -> Unit, onPick: (LocalDate) -> Un
 fun DateRow(label: String, date: LocalDate?, onClear: (() -> Unit)? = null, onPick: (LocalDate) -> Unit) {
     var open by remember { mutableStateOf(false) }; val say = rememberSay()
     if (open) DateDialog(date, { open = false }, onPick)
-    Surface({ open = true }, Modifier.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(18.dp), color = Ink.card, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+    Surface({ open = true }, Modifier.semantics { role = Role.Button }.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(18.dp), color = Ink.card, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
         Row(Modifier.padding(16.dp, 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { Quiet(label); Text(date?.let(say::date) ?: stringResource(R.string.choose_date), style = MaterialTheme.typography.bodyLarge) }
             if (date != null && onClear != null) IconButton(onClear) { Ic(R.drawable.ic_close, label = stringResource(R.string.clear)) } else Ic(R.drawable.ic_calendar, Ink.quiet)

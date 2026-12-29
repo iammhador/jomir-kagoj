@@ -58,7 +58,8 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     var asking = false
     /** Finished work that the screen must pass on: something to share, or a PDF to save. Kept here so turning the phone does not lose it. */
     var ready by mutableStateOf<Intent?>(null)
-    var toSave by mutableStateOf<Uri?>(null)
+    /** With the property it belongs to, so it is never saved from the page of another one. */
+    var toSave by mutableStateOf<Pair<String, Uri>?>(null)
     /** The backup password while the person picks a place for the file. In memory only. */
     var pending: String? = null
     /** Removes the empty file that the phone made, when there is nothing to write into it. */
@@ -97,6 +98,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
             try { val ids = dao.attachmentIds().toSet(); if (ids.isNotEmpty() && !prefs.value.dataDamaged) app.vault.sweep(ids) } catch (e: Exception) { }
         }
     }
+    fun checkReminders() { viewModelScope.launch(Dispatchers.Default) { app.reminders.check() } }
     fun wentAway() { leftAt = SystemClock.elapsedRealtime() }
     override fun onCleared() { voice.close() }
 
@@ -147,6 +149,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
         busy = true
         try {
             withContext(Dispatchers.IO + NonCancellable) {
+                var kept = 0; var bad = false
                 // One bad file must not stop the others.
                 for (u in uris) try {
                     val (mime, bytes) = app.vault.import(u)
@@ -154,10 +157,11 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
                         val p = row(property, slot, term).copy(state = State.HAVE, updatedAt = System.currentTimeMillis())
                         val a = Attachment(paperId = p.id, mime = mime)
                         app.vault.put(a.id, bytes); dao.save(p); dao.save(a)
-                    }
-                } catch (e: FileTooLargeException) { message = R.string.error_too_large }
-                catch (e: Exception) { if (e is CancellationException) throw e; message = if (full(e)) R.string.error_storage else R.string.error_photo }
-                catch (e: OutOfMemoryError) { message = R.string.error_too_large }
+                    }; kept++
+                } catch (e: FileTooLargeException) { bad = true; message = R.string.error_too_large }
+                catch (e: Exception) { if (e is CancellationException) throw e; bad = true; message = if (full(e)) R.string.error_storage else R.string.error_photo }
+                catch (e: OutOfMemoryError) { bad = true; message = R.string.error_too_large }
+                if (kept > 0 && !bad) message = R.string.photo_saved
                 app.backups.changed()
             }
         } catch (e: Exception) { if (e is CancellationException) throw e; message = if (full(e)) R.string.error_storage else R.string.error_photo }
@@ -215,7 +219,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
         try { val (i, missing) = withContext(Dispatchers.IO) { app.backups.shareIntent(pw.toCharArray()) }; if (missing > 0) message = R.string.backup_missing; ready = Intent.createChooser(i, null) }
         catch (e: Exception) { if (e is CancellationException) throw e; message = if (full(e)) R.string.error_storage else R.string.error_backup } finally { busy = false }
     }
-    fun setAuto(folder: Uri?, pw: String?) = backupWork { app.backups.setAuto(folder, pw?.toCharArray())?.let(::result) }
+    fun setAuto(folder: Uri?, pw: String?) = backupWork { app.backups.setAuto(folder, pw?.toCharArray())?.let(::result) ?: if (folder != null) R.string.error_backup else null }
     fun export(uri: Uri) = backupWork { if (app.backups.exportPlain(uri) > 0) R.string.export_missing else R.string.export_done }
     fun openBackup(uri: Uri, pw: String) = viewModelScope.launch {
         restore = RestoreState.Working

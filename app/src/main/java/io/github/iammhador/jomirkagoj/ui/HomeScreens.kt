@@ -96,7 +96,7 @@ fun HomeScreen(vm: AppViewModel) {
     val hero = rows.firstOrNull { it.second.covered && it.third.first < it.third.second } ?: rows.firstOrNull()
     val spoken = if (rows.isEmpty()) title + "। " + stringResource(R.string.empty_text) else title + "। " + rows.map { (p, w, n) -> p.name + ", " + statusText(n.first, n.second, w) }.joinToString("। ")
     val scroll = rememberScrollState()
-    Box(Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
+    Box(Modifier.semantics { paneTitle = title }.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
         Sky(Modifier.fillMaxWidth()) {
             Column(Modifier.statusBarsPadding().padding(20.dp, 14.dp, 20.dp, 14.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "home", spoken) }
@@ -128,7 +128,7 @@ private fun AddTile(modifier: Modifier, onClick: () -> Unit) =
 
 @Composable
 private fun HeroCard(p: Property, w: Wanted, n: Pair<Int, Int>, say: Say, onClick: () -> Unit) =
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Ink.card).clickable(onClick = onClick).semantics(mergeDescendants = true) {}.padding(16.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Ink.card).clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) {}.padding(16.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         if (n.second > 0 && !bigText()) Text(buildAnnotatedString { append(say.number(n.first)); withStyle(SpanStyle(fontSize = 22.sp, color = Ink.quiet)) { append("/" + say.number(n.second)) } }, color = Ink.dark, style = MaterialTheme.typography.displayMedium)
         Column(Modifier.weight(1f)) { Text(p.name, style = MaterialTheme.typography.titleLarge); Quiet(statusText(n.first, n.second, w)) }
         Box(Modifier.clip(RoundedCornerShape(22.dp)).background(if (n.first < n.second) Ink.red else Ink.dark).padding(16.dp, 10.dp)) { Text(stringResource(R.string.see), color = Color.White, style = MaterialTheme.typography.titleMedium) }
@@ -136,7 +136,7 @@ private fun HeroCard(p: Property, w: Wanted, n: Pair<Int, Int>, say: Say, onClic
 
 @Composable
 fun PropertyTile(p: Property, w: Wanted, n: Pair<Int, Int>, modifier: Modifier, onClick: () -> Unit) =
-    Column(modifier.clip(RoundedCornerShape(24.dp)).background(Ink.kind(p.kind)).clickable(onClick = onClick).padding(12.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+    Column(modifier.clip(RoundedCornerShape(24.dp)).background(Ink.kind(p.kind)).clickable(role = Role.Button, onClick = onClick).padding(12.dp), Arrangement.Center, Alignment.CenterHorizontally) {
         World(p.kind, Modifier.widthIn(max = 220.dp).fillMaxWidth())
         Text(p.name, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { if (n.second > 0) Mark(n.first == n.second); Text(statusText(n.first, n.second, w), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center) }
@@ -147,7 +147,7 @@ private fun EasyScreen(vm: AppViewModel) {
     val prefs by vm.prefs.collectAsStateWithLifecycle(); val title = stringResource(R.string.easy_title)
     val names = listOf(R.string.easy_see, R.string.easy_photo, R.string.easy_tax, R.string.easy_send).map { stringResource(it) }
     fun pick(why: String) { val l = vm.data.value.properties; if (l.size == 1) vm.open(if (why == "send") Go.share(l[0].id) else Go.property(l[0].id)) else vm.open(Go.pick(why)) }
-    Column(Modifier.fillMaxSize().background(Color.White).verticalScroll(rememberScrollState()).safeDrawingPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.semantics { paneTitle = title }.fillMaxSize().background(Color.White).verticalScroll(rememberScrollState()).safeDrawingPadding().padding(16.dp), Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "easy", title + " " + names.joinToString("। ")) }
         if (prefs.dataDamaged) Damaged(vm)
         Big("deed", names[0], "red") { pick("see") }

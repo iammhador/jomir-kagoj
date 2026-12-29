@@ -367,4 +367,5 @@
     <string name="pdf_too_big">The file is too big for this phone. Choose fewer papers and try again.</string>
     <string name="start_again_text">The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.</string>
     <string name="lock_gone">Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.</string>
+    <string name="photo_saved">Saved</string>
 </resources>

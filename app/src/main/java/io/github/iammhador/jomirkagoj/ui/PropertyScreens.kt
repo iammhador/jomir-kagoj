@@ -45,7 +45,8 @@ fun AddScreen(vm: AppViewModel) {
     val template = stringResource(if (how == "unknown") R.string.sentence_unknown else if (dokan) R.string.sentence_dokan else R.string.sentence)
     val sentence = String.format(template, kindWord, howWord)
     val suggested = kind?.let { stringResource(R.string.our_kind, kindWord) } ?: ""; val tax = stringResource(R.string.land_tax_title)
-    Column(Modifier.fillMaxSize().background(Ink.sky).windowInsetsPadding(WindowInsets.safeDrawing)) {
+    val newTitle = stringResource(R.string.add_new)
+    Column(Modifier.semantics { paneTitle = newTitle }.fillMaxSize().background(Ink.sky).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp), Arrangement.SpaceBetween) {
             Round(R.drawable.ic_back, stringResource(R.string.back), onClick = vm::back)
             Listen(vm, "add", listOf(sentence.takeIf { kind != null && how != null } ?: "", stringResource(R.string.what_is_it), stringResource(if (dokan) R.string.how_hold else R.string.how_got)).filter { it.isNotEmpty() }.joinToString("। "))
@@ -93,7 +94,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
     if (remove) Confirm(stringResource(R.string.delete_property), stringResource(R.string.delete_property_text, p.name), stringResource(R.string.delete), { remove = false }) { vm.deleteProperty(id) }
     if (own) NameDialog(stringResource(R.string.add_paper), stringResource(R.string.paper_name), "", { own = false }) { vm.addOwnPaper(id, it) }
     val scroll = rememberScrollState()
-    Box(Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
+    Box(Modifier.semantics { paneTitle = p.name }.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
         Box(Modifier.fillMaxWidth().background(Ink.kind(p.kind))) {
             World(p.kind, Modifier.statusBarsPadding().padding(top = 36.dp, bottom = 14.dp).height(180.dp).align(Alignment.TopCenter))
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp, 10.dp), Arrangement.SpaceBetween) {
@@ -113,7 +114,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             w.notes.forEach { Notice(it.say(say.lang), Ink.soft) }
             if (w.good.isNotEmpty()) { Head(stringResource(R.string.good_to_have)); Quiet(stringResource(R.string.good_text)) }
             Grid(w.good, if (bigText()) 1 else 3) { i, m -> val have = d.state(id, i.key) == State.HAVE
-                Column(m.clip(RoundedCornerShape(18.dp)).background(if (have) Ink.soft(vm.content[i.term]?.colour) else Ink.card).clickable { vm.open(Go.paper(id, i.key)) }.padding(6.dp, 8.dp), Arrangement.Top, Alignment.CenterHorizontally) {
+                Column(m.clip(RoundedCornerShape(18.dp)).background(if (have) Ink.soft(vm.content[i.term]?.colour) else Ink.card).clickable(role = Role.Button) { vm.open(Go.paper(id, i.key)) }.padding(6.dp, 8.dp), Arrangement.Top, Alignment.CenterHorizontally) {
                     Box { Pic(vm.content[i.term]?.pic, 50.dp); if (have) Box(Modifier.align(Alignment.BottomEnd).offset(8.dp)) { Mark(true, 22.dp) } }
                     Text(vm.content.itemName(i, say.lang) , style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
                     if (have) Text(stringResource(R.string.state_have), style = MaterialTheme.typography.labelSmall, color = Ink.dark)
@@ -122,10 +123,10 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             val keys = w.all.map { it.key }.toSet()
             val earlier = d.papers.filter { it.propertyId == id && !it.slot.startsWith("x-") && it.slot !in keys }.map { it.slot }.distinct().map { it to d.rows(id, it) }.filter { (_, r) -> r.first().state == State.HAVE || d.files(r).isNotEmpty() }
             if (earlier.isNotEmpty()) { Head(stringResource(R.string.kept_papers)); Quiet(stringResource(R.string.kept_text)) }
-            earlier.forEach { (slot, r) -> val t = vm.content.termOf(r.first().term ?: slot); Card(paperName(vm, slot, r, null), subtitle(d, r), t?.pic, t?.colour ?: "yellow") { vm.open(Go.paper(id, slot)) } }
+            earlier.forEach { (slot, r) -> val t = vm.content.termOf(r.first().term ?: slot); Card(paperName(vm, slot, r, null), subtitle(d, r), t?.pic, (t?.colour ?: "yellow").takeIf { r.first().state == State.HAVE }) { vm.open(Go.paper(id, slot)) } }
             val mine = d.own(id)
             if (mine.isNotEmpty()) Head(stringResource(R.string.own_papers))
-            mine.forEach { x -> Card(x.name.ifBlank { stringResource(R.string.other_paper) }, subtitle(d, listOf(x)), "sign", "yellow") { vm.open(Go.paper(id, x.slot)) } }
+            mine.forEach { x -> Card(x.name.ifBlank { stringResource(R.string.other_paper) }, subtitle(d, listOf(x)), "sign", "yellow".takeIf { x.state == State.HAVE }) { vm.open(Go.paper(id, x.slot)) } }
             SoftButton(stringResource(R.string.add_paper), Modifier.fillMaxWidth(), R.drawable.ic_plus) { own = true }
             Spacer(Modifier.height(6.dp))
             Link(R.drawable.ic_time, stringResource(R.string.story), stringResource(R.string.story_text)) { vm.open(Go.story(id)) }
@@ -142,7 +143,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
 
 @Composable
 private fun subtitle(d: Snapshot, rows: List<Paper>): String { val say = rememberSay(); val files = d.files(rows).size; val o = rows.firstOrNull()?.original.orEmpty()
-    return listOfNotNull(o.ifBlank { null }, if (files > 0) stringResource(R.string.n_photos, say.number(files)) else null).joinToString(" · ").ifEmpty { stringResource(R.string.state_have) } }
+    return listOfNotNull(o.ifBlank { null }, if (files > 0) stringResource(R.string.n_photos, say.number(files)) else null).let { l -> val s = rows.firstOrNull()?.state ?: State.NONE; if (s == State.HAVE && l.isNotEmpty()) l else listOf(stringResource(stateNames.getValue(s))) + l }.joinToString(" · ") }
 
 @Composable
 private fun PaperCard(vm: AppViewModel, d: Snapshot, property: String, i: Item) {
@@ -153,7 +154,7 @@ private fun PaperCard(vm: AppViewModel, d: Snapshot, property: String, i: Item) 
         State.NA -> Card(name, stringResource(R.string.state_na), t?.pic, null, open)
         else -> {
             val unsure = rows.firstOrNull()?.state == State.UNSURE; val cam = rememberCamera(vm, property, i.key, i.term)
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).dashed(if (unsure) Color(0xFF8A6A00) else Ink.red, 20.dp).clickable(onClick = open).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).dashed(if (unsure) Color(0xFF8A6A00) else Ink.red, 20.dp).clickable(role = Role.Button, onClick = open).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                 Pic(t?.pic, 60.dp, 0.4f)
                 Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(stringResource(if (unsure) R.string.unsure_long else R.string.missing_long), color = if (unsure) Color(0xFF6B5200) else Ink.redText, style = MaterialTheme.typography.labelMedium) }
                 Round(R.drawable.ic_camera, stringResource(R.string.photo_of, name), Ink.red, Color.White, 54.dp, cam)
@@ -167,10 +168,10 @@ private fun Card(name: String, sub: String, pic: String?, colour: String?, onCli
     // A paper that has just arrived slides into its place.
     val slide = remember { Animatable(if (colour == null) 0f else 1f) }; val moving = rememberMoving()
     LaunchedEffect(Unit) { if (moving) slide.animateTo(0f, spring(0.7f, 320f)) else slide.snapTo(0f) }
-    Row(Modifier.graphicsLayer { translationX = slide.value * 60.dp.toPx() }.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(if (colour == null) Color(0xFFE6EBE8) else Ink.soft(colour)).clickable(onClick = onClick).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Row(Modifier.graphicsLayer { translationX = slide.value * 60.dp.toPx() }.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(if (colour == null) Color(0xFFE6EBE8) else Ink.soft(colour)).clickable(role = Role.Button, onClick = onClick).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Pic(pic, 60.dp, if (colour == null) 0.5f else 1f)
         Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(sub, style = MaterialTheme.typography.bodySmall) }
-        if (colour != null) Box(Modifier.size(38.dp).clip(CircleShape).background(Color.White), Alignment.Center) { Ic(R.drawable.ic_check, Ink.green, 28.dp, stringResource(R.string.state_have)) }
+        if (colour != null) Box(Modifier.size(38.dp).clip(CircleShape).background(Color.White), Alignment.Center) { stringResource(R.string.state_have).let { have -> Ic(R.drawable.ic_check, Ink.green, 28.dp, have.takeIf { it != sub }) } }
     }
 }
 
