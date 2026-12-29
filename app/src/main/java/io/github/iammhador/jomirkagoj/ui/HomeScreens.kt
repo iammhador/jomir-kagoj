@@ -30,10 +30,11 @@ import io.github.iammhador.jomirkagoj.domain.*
 @Composable
 fun Sky(modifier: Modifier, hills: Boolean = true, content: @Composable BoxScope.() -> Unit) {
     val drift = if (rememberMoving()) rememberInfiniteTransition(label = "sky").animateFloat(0f, 1f, infiniteRepeatable(tween(14_000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "cloud") else null
-    val topInset = WindowInsets.statusBars.getTop(androidx.compose.ui.platform.LocalDensity.current).toFloat()
+    val topInset = WindowInsets.statusBars.getTop(androidx.compose.ui.platform.LocalDensity.current).toFloat(); val big = bigText()
     Box(modifier.background(Ink.sky).drawBehind {
         val u = minOf(size.width / 390f, 3.2f * density); val top = topInset; val x = (drift?.value ?: 0.5f) * 26 * u
-        drawCircle(Color(0x44FFC22E), 46 * u, Offset(196 * u, top + 104 * u)); drawCircle(Ink.sun, 34 * u, Offset(196 * u, top + 104 * u))
+        // A large title needs the place of the sun.
+        if (!big) { drawCircle(Color(0x44FFC22E), 46 * u, Offset(196 * u, top + 104 * u)); drawCircle(Ink.sun, 34 * u, Offset(196 * u, top + 104 * u)) }
         fun cloud(cx: Float, cy: Float, s: Float, a: Float) { val c = Color.White.copy(alpha = a)
             drawCircle(c, 14 * s, Offset(cx, cy)); drawCircle(c, 19 * s, Offset(cx + 22 * s, cy - 7 * s)); drawCircle(c, 14 * s, Offset(cx + 44 * s, cy)); drawRoundRect(c, Offset(cx - 14 * s, cy), androidx.compose.ui.geometry.Size(72 * s, 14 * s), androidx.compose.ui.geometry.CornerRadius(7 * s)) }
         cloud(46 * u + x, top + 118 * u, 1.1f * u, 1f); cloud(size.width - 120 * u - x, top + 140 * u, 0.8f * u, 0.75f)

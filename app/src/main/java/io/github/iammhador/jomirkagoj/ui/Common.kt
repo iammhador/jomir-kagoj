@@ -78,14 +78,16 @@ fun NoVoice(vm: AppViewModel) {
 
 /** Keeps the clock readable while the page moves under it. */
 @Composable
-fun BoxScope.StatusShade(scroll: ScrollState, colour: Color = Ink.paper) { if (scroll.value > 40) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(colour.copy(alpha = 0.94f))) }
+fun BoxScope.StatusShade(scroll: ScrollState, colour: Color = Ink.paper) { val on by remember { derivedStateOf { scroll.value > 40 } }; if (on) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(colour.copy(alpha = 0.94f))) }
 
 /** The saved data was damaged. Nothing old is removed until the person decides. */
 @Composable
 fun Damaged(vm: AppViewModel) = Panel(colour = Ink.soft("red")) {
+    var sure by remember { mutableStateOf(false) }
+    if (sure) Confirm(stringResource(R.string.start_again), stringResource(R.string.start_again_text), stringResource(R.string.start_again), { sure = false }) { vm.settings { it.copy(dataDamaged = false) } }
     Text(stringResource(R.string.data_damaged), style = MaterialTheme.typography.titleMedium); Text(stringResource(R.string.data_damaged_detail))
     MainButton(stringResource(R.string.restore), Modifier.padding(top = 10.dp)) { vm.restore = RestoreState.Idle; vm.open(Go.RESTORE) }
-    TextButton({ vm.settings { it.copy(dataDamaged = false) } }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.start_again)) }
+    TextButton({ sure = true }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.start_again)) }
 }
 
 /** False when the phone has no app for it. */
@@ -109,9 +111,9 @@ fun Page(vm: AppViewModel, title: String, listen: String? = null, colour: Color 
 }
 
 @Composable
-fun Choice(text: String, chosen: Boolean, modifier: Modifier = Modifier, pic: String? = null, onClick: () -> Unit) =
+fun Choice(text: String, chosen: Boolean, modifier: Modifier = Modifier, pic: String? = null, role: Role = Role.RadioButton, onClick: () -> Unit) =
     Row(modifier.clip(RoundedCornerShape(20.dp)).background(if (chosen) Ink.dark else Ink.card).border(2.dp, if (chosen) Ink.dark else Ink.line, RoundedCornerShape(20.dp))
-        .selectable(chosen, role = Role.RadioButton, onClick = onClick).heightIn(min = 52.dp).padding(14.dp, 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        .selectable(chosen, role = role, onClick = onClick).heightIn(min = 52.dp).padding(14.dp, 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         val on = if (chosen) Color.White else Ink.text
         if (chosen) Ic(R.drawable.ic_check, on, 22.dp)
         if (pic != null) Pic(pic, 32.dp)
@@ -141,6 +143,9 @@ fun Field(value: String, onChange: (String) -> Unit, label: String, modifier: Mo
         keyboardOptions = KeyboardOptions(capitalization = if (password) KeyboardCapitalization.None else KeyboardCapitalization.Sentences, autoCorrectEnabled = !password,
             keyboardType = if (password) KeyboardType.Password else if (number) KeyboardType.Decimal else KeyboardType.Text),
         colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Ink.card, unfocusedContainerColor = Ink.card, errorContainerColor = Ink.card))
+
+/** For a window with a text box. Together with imePadding it stays above the keyboard. */
+val Typing = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -176,7 +181,7 @@ fun Modifier.dashed(colour: Color, radius: Dp) = drawBehind {
 
 /** Green tick, or a dotted ring with "!". The shape tells the state, not only the colour. */
 @Composable
-fun Mark(done: Boolean, size: Dp = 20.dp) = if (done) Box(Modifier.size(size).clip(CircleShape).background(Ink.green), Alignment.Center) { Ic(R.drawable.ic_check, Color.White, size * 0.75f) }
+fun Mark(done: Boolean, size: Dp = 20.dp, label: String? = null) = if (done) Box(Modifier.size(size).clip(CircleShape).background(Ink.green), Alignment.Center) { Ic(R.drawable.ic_check, Color.White, size * 0.75f, label) }
     else Column(Modifier.size(size).dashedCircle(), Arrangement.spacedBy(size * 0.08f, Alignment.CenterVertically), Alignment.CenterHorizontally) { Box(Modifier.size(size * 0.13f, size * 0.32f).clip(CircleShape).background(Ink.red)); Box(Modifier.size(size * 0.13f).clip(CircleShape).background(Ink.red)) }
 private fun Modifier.dashedCircle() = drawBehind { val w = 2.5.dp.toPx(); drawCircle(Color.White); drawCircle(Ink.red, size.minDimension / 2 - w / 2, style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())))) }
 

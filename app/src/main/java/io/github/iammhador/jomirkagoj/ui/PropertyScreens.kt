@@ -80,7 +80,7 @@ fun AddScreen(vm: AppViewModel) {
 
 @Composable
 fun paperName(vm: AppViewModel, slot: String, rows: List<Paper>, item: Item?): String { val say = rememberSay()
-    return rows.firstOrNull()?.name?.ifBlank { null } ?: item?.let { vm.content.itemName(it, say.lang) } ?: vm.content[slot.substringBefore('~')]?.name?.say(say.lang) ?: vm.content[rows.firstOrNull()?.term]?.name?.say(say.lang) ?: stringResource(R.string.other_paper) }
+    return rows.firstOrNull()?.name?.ifBlank { null } ?: item?.let { vm.content.itemName(it, say.lang) } ?: vm.content.termOf(slot)?.name?.say(say.lang) ?: vm.content[rows.firstOrNull()?.term]?.name?.say(say.lang) ?: stringResource(R.string.other_paper) }
 
 @Composable
 fun PropertyScreen(vm: AppViewModel, id: String) {
@@ -122,7 +122,7 @@ fun PropertyScreen(vm: AppViewModel, id: String) {
             val keys = w.all.map { it.key }.toSet()
             val earlier = d.papers.filter { it.propertyId == id && !it.slot.startsWith("x-") && it.slot !in keys }.map { it.slot }.distinct().map { it to d.rows(id, it) }.filter { (_, r) -> r.first().state == State.HAVE || d.files(r).isNotEmpty() }
             if (earlier.isNotEmpty()) { Head(stringResource(R.string.kept_papers)); Quiet(stringResource(R.string.kept_text)) }
-            earlier.forEach { (slot, r) -> val t = vm.content[r.first().term ?: slot.substringBefore('~')]; Card(paperName(vm, slot, r, null), subtitle(d, r), t?.pic, t?.colour ?: "yellow") { vm.open(Go.paper(id, slot)) } }
+            earlier.forEach { (slot, r) -> val t = vm.content.termOf(r.first().term ?: slot); Card(paperName(vm, slot, r, null), subtitle(d, r), t?.pic, t?.colour ?: "yellow") { vm.open(Go.paper(id, slot)) } }
             val mine = d.own(id)
             if (mine.isNotEmpty()) Head(stringResource(R.string.own_papers))
             mine.forEach { x -> Card(x.name.ifBlank { stringResource(R.string.other_paper) }, subtitle(d, listOf(x)), "sign", "yellow") { vm.open(Go.paper(id, x.slot)) } }
@@ -170,14 +170,14 @@ private fun Card(name: String, sub: String, pic: String?, colour: String?, onCli
     Row(Modifier.graphicsLayer { translationX = slide.value * 60.dp.toPx() }.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(if (colour == null) Color(0xFFE6EBE8) else Ink.soft(colour)).clickable(onClick = onClick).padding(10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Pic(pic, 60.dp, if (colour == null) 0.5f else 1f)
         Column(Modifier.weight(1f)) { Text(name, style = MaterialTheme.typography.titleLarge); Text(sub, style = MaterialTheme.typography.bodySmall) }
-        if (colour != null) Box(Modifier.size(38.dp).clip(CircleShape).background(Color.White), Alignment.Center) { Ic(R.drawable.ic_check, Ink.green, 28.dp) }
+        if (colour != null) Box(Modifier.size(38.dp).clip(CircleShape).background(Color.White), Alignment.Center) { Ic(R.drawable.ic_check, Ink.green, 28.dp, stringResource(R.string.state_have)) }
     }
 }
 
 @Composable
 fun NameDialog(title: String, label: String, start: String, onClose: () -> Unit, onDone: (String) -> Unit) {
     var t by rememberSaveable { mutableStateOf(start) }
-    AlertDialog(onClose, title = { Text(title, style = MaterialTheme.typography.titleLarge) }, text = { Field(t, { t = it.take(80) }, label) },
+    AlertDialog(onClose, modifier = Modifier.imePadding(), properties = Typing, title = { Text(title, style = MaterialTheme.typography.titleLarge) }, text = { Field(t, { t = it.take(80) }, label) },
         confirmButton = { TextButton({ onClose(); onDone(t.trim()) }, enabled = t.isNotBlank()) { Text(stringResource(R.string.ok)) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } })
 }
 
@@ -243,7 +243,7 @@ fun StoryScreen(vm: AppViewModel, id: String) {
 @Composable
 private fun StepDialog(s: Step, old: Boolean, onClose: () -> Unit, onSave: (Step) -> Unit, onDelete: (String) -> Unit) {
     var person by rememberSaveable(s.id) { mutableStateOf(s.person) }; var how by rememberSaveable(s.id) { mutableStateOf(s.how) }; var year by rememberSaveable(s.id) { mutableStateOf(s.year) }; var notes by rememberSaveable(s.id) { mutableStateOf(s.notes) }
-    AlertDialog(onClose, title = { Text(stringResource(R.string.story_step), style = MaterialTheme.typography.titleLarge) }, text = {
+    AlertDialog(onClose, modifier = Modifier.imePadding(), properties = Typing, title = { Text(stringResource(R.string.story_step), style = MaterialTheme.typography.titleLarge) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
             Field(person, { person = it.take(80) }, stringResource(R.string.story_person)); Text(stringResource(R.string.story_how), style = MaterialTheme.typography.titleSmall)
             Choices(How.GOT, how, { stringResource(howNames.getValue(it)) }) { how = it }

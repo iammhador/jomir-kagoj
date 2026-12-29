@@ -19,7 +19,7 @@ class SeedReceiver : BroadcastReceiver() {
                 val flat = Property(kind = "flat", how = "bought", area = "dhaka", name = "মিরপুরের ফ্ল্যাট", created = 3)
                 val shop = Property(kind = "dokan", how = "rented", area = "other", name = "বাজারের দোকান", created = 4)
                 listOf(land, house, flat, shop).forEach { d.save(it) }
-                val khatian = Paper(propertyId = land.id, slot = "khatian", term = "khatian", state = "have", original = "লাল ফাইল", details = """{"khatianNo":"০০০","dag":"০০০"}""")
+                val khatian = Paper(propertyId = land.id, slot = "khatian-last", term = "khatian", state = "have", original = "লাল ফাইল", details = """{"khatianNo":"০০০","dag":"০০০"}""")
                 d.save(khatian); d.save(Paper(propertyId = land.id, slot = "dakhila", term = "dakhila", state = "have", original = "আলমারি"))
                 val w = app.content.wanted("flat", "bought", "dhaka"); w.needed.forEach { d.save(Paper(propertyId = flat.id, slot = it.key, term = it.term, state = "have")) }
                 app.content.wanted("house", "bought", "dhaka").needed.drop(1).forEach { d.save(Paper(propertyId = house.id, slot = it.key, term = it.term, state = "have")) }

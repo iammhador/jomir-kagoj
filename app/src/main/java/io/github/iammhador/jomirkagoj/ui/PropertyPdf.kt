@@ -28,7 +28,7 @@ class PropertyPdf(private val app: App) {
         val d = Snapshot(dao.properties().first(), dao.papers().first(), dao.attachments().first(), dao.steps().first())
         val p = d.properties.first { it.id == id }; val w = app.content.wanted(p.kind, p.how, p.area)
         val order = (w.all.map { it.key } + d.papers.map { it.slot }).distinct().filter { it in slots }
-        fun name(slot: String): String = d.rows(id, slot).firstOrNull()?.name?.ifBlank { null } ?: w.all.firstOrNull { it.key == slot }?.let { app.content.itemName(it, lang) } ?: app.content[slot.substringBefore('~')]?.name?.say(lang) ?: c.getString(R.string.other_paper)
+        fun name(slot: String): String = d.rows(id, slot).firstOrNull()?.name?.ifBlank { null } ?: w.all.firstOrNull { it.key == slot }?.let { app.content.itemName(it, lang) } ?: app.content.termOf(slot)?.name?.say(lang) ?: c.getString(R.string.other_paper)
         val doc = PdfDocument()
         try {
             val t = Writer(doc, say)

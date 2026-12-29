@@ -250,8 +250,12 @@ class Backups(private val app: App) {
      * Only files made by this installation are ever removed: the folder may hold another phone's backups. */
     fun runAuto(): Int {
         val tree = Uri.parse(app.settings.now.autoFolder ?: return 0)
+        // Opening the data finds out if it is damaged. An empty copy must never push out a good one.
+        app.db.openHelper.writableDatabase
+        if (app.settings.now.dataDamaged) return 0
         val r = app.contentResolver
         val made = make(app.vault.unseal(secret.readBytes()).decodeToString().toCharArray()); val f = made.file
+        if (app.settings.now.dataDamaged) { f.delete(); return 0 }
         val mark = AUTO + app.settings.installId + "-"
         try {
             val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))

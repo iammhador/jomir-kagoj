@@ -98,8 +98,8 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
     if (remove) Confirm(stringResource(R.string.delete_reminder), stringResource(R.string.delete_reminder_text), stringResource(R.string.delete), { remove = false }) { vm.deleteReminder(old!!.id) }
     val p = d.properties.firstOrNull { it.id == owner }; val rules = if (p == null) emptyList() else vm.content.deadlines.filter { it.fits(p.kind, p.how, p.area) }
     Page(vm, stringResource(if (old == null) R.string.new_reminder else R.string.reminder), listOfNotNull(title.ifBlank { null }, due?.let { say.date(LocalDate.ofEpochDay(it)) }, x?.text?.say(say.lang)).joinToString("। "), bottom = {
-        MainButton(stringResource(R.string.save), enabled = title.isNotBlank() && due != null) { ask {
-            vm.saveReminder(filled(true)!!) { vm.backFrom(here) } } }
+        MainButton(stringResource(R.string.save), enabled = title.isNotBlank() && due != null) {
+            filled(true)?.let { r -> vm.saveReminder(r) { ask { vm.backFrom(here) } } } }
     }) {
         if (old != null && !old.done) SoftButton(stringResource(if (old.yearly) R.string.done_this_year else R.string.mark_done), Modifier.fillMaxWidth(), R.drawable.ic_check, Ink.dark, Color.White) { vm.reminderDone(filled(false) ?: old); vm.backFrom(here) }
         if (old == null && d.properties.isNotEmpty()) { Head(stringResource(R.string.which_property)); Choices(d.properties, p, { it.name }) { owner = it.id; if (x != null && !x.fits(it.kind, it.how, it.area)) choose(null) } }

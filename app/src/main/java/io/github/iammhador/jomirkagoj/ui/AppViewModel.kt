@@ -56,6 +56,9 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     var locked by mutableStateOf(prefs.value.appLock)
     /** The phone's own unlock screen is open. Kept here, because turning the phone makes a new activity. */
     var asking = false
+    /** Finished work that the screen must pass on: something to share, or a PDF to save. Kept here so turning the phone does not lose it. */
+    var ready by mutableStateOf<Intent?>(null)
+    var toSave by mutableStateOf<Uri?>(null)
     /** The backup password while the person picks a place for the file. In memory only. */
     var pending: String? = null
     /** Removes the empty file that the phone made, when there is nothing to write into it. */
@@ -81,7 +84,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     /** Goes back only if that place is still on top, so two quick taps or a deleted row never skip a screen. */
     fun backFrom(place: String) { if (stack.last() == place) back() }
     /** From a notification or the widget. A half-filled form stays underneath. */
-    fun openFrom(place: String?) { if (place != null && FROM.matches(place)) { if (place !in Go.TABS) open(place) else if (stack.size == 1 || stack.last() in Go.TABS) tab(place) } }
+    fun openFrom(place: String?) { if (place != null && FROM.matches(place)) { if (place !in Go.TABS) open(place) else if (stack.last() in Go.TABS) tab(place) else open(place) } }
     fun tab(place: String) { stack.clear(); stack.add(Go.HOME); if (place != Go.HOME) stack.add(place); keep() }
 
     fun opened() {
@@ -207,9 +210,9 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     private fun full(e: Exception) = e.message?.contains("ENOSPC") == true || e.cause?.message?.contains("ENOSPC") == true
     fun saveBackup(uri: Uri, pw: String) = backupWork { result(app.backups.saveTo(uri, pw.toCharArray())) }
     private fun result(missing: Int) = if (missing > 0) R.string.backup_missing else R.string.backup_saved
-    fun shareBackup(pw: String, start: (Intent) -> Unit) = viewModelScope.launch {
+    fun shareBackup(pw: String) = viewModelScope.launch {
         busy = true
-        try { val (i, missing) = withContext(Dispatchers.IO) { app.backups.shareIntent(pw.toCharArray()) }; if (missing > 0) message = R.string.backup_missing; start(i) }
+        try { val (i, missing) = withContext(Dispatchers.IO) { app.backups.shareIntent(pw.toCharArray()) }; if (missing > 0) message = R.string.backup_missing; ready = Intent.createChooser(i, null) }
         catch (e: Exception) { if (e is CancellationException) throw e; message = if (full(e)) R.string.error_storage else R.string.error_backup } finally { busy = false }
     }
     fun setAuto(folder: Uri?, pw: String?) = backupWork { app.backups.setAuto(folder, pw?.toCharArray())?.let(::result) }

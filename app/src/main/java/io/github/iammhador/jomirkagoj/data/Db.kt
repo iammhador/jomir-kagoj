@@ -95,6 +95,10 @@ interface AppDao {
     @Transaction suspend fun deleteProperty(id: String) { papersOf(id).forEach { deletePaper(it.id) }; deleteStepsOf(id); deleteRemindersOf(id); deletePropertyRow(id) }
 }
 
+/*
+ * Before version 2: add a migration (never a destructive one), give every new column a defaultValue so that
+ * old backups still fit, and test both with app/schemas/.../1.json.
+ */
 @Database(entities = [Property::class, Paper::class, Attachment::class, Step::class, Reminder::class, ReminderLog::class], version = 1, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {

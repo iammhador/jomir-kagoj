@@ -14,7 +14,10 @@ data class Term(
     /** Bangla য় can be stored in two ways. Both must be found. */
     private fun same(t: String) = java.text.Normalizer.normalize(t, java.text.Normalizer.Form.NFC)
 }
-/** [key] tells two uses of the same term apart inside one property, such as two khatians. */
+/**
+ * [key] is saved with the family's paper, so it must never change its meaning: the last owner's khatian and an old
+ * khatian of the area have the same term but different keys. Never rename a key after a release.
+ */
 data class Item(val term: String, val whenIs: String, val name: Txt?, val note: Txt?, val key: String = term)
 data class PaperList(val kind: String, val how: String, val needed: List<Item>, val good: List<Item>, val note: Txt?, val weak: Boolean)
 data class Deadline(
@@ -60,7 +63,7 @@ class Content(terms: String, lists: String, deadlines: String) {
         if (!covered) { good = needed + good; needed = emptyList() }
         val seen = mutableMapOf<String, Int>()
         val names = mutableSetOf<Pair<String, Txt?>>()
-        fun keyed(l: List<Item>) = l.filter { names.add(it.term to it.name) }.map { i -> val n = (seen[i.term] ?: 0) + 1; seen[i.term] = n; if (n == 1) i else i.copy(key = "${i.term}~$n") }
+        fun keyed(l: List<Item>) = l.filter { names.add(it.term to it.name) }.map { i -> val n = (seen[i.key] ?: 0) + 1; seen[i.key] = n; if (n == 1) i else i.copy(key = "${i.key}~$n") }
         return Wanted(keyed(needed), keyed(good), parts.mapNotNull { it.note }, parts.any { it.weak }, covered)
     }
     /** Rules that belong on a paper's own page. A rule for any deed also belongs to a sale deed or gift deed. */
@@ -68,6 +71,8 @@ class Content(terms: String, lists: String, deadlines: String) {
         val near = when (term) { null -> return emptyList(); in DEEDS -> setOf(term, "deed"); "namjarikhatian" -> setOf(term, "namjari"); "dakhila" -> setOf(term, "landtax"); else -> setOf(term) }
         return deadlines.filter { it.term in near && it.fits(kind, how, area) }
     }
+    /** The term behind a saved key such as "khatian-last" or "khatian~2". */
+    fun termOf(key: String): Term? = this[key.substringBefore('~').substringBefore('-')]
     fun itemName(i: Item, lang: String) = (i.name ?: byId[i.term]?.name)?.say(lang) ?: i.term
 
     private companion object {
@@ -76,6 +81,6 @@ class Content(terms: String, lists: String, deadlines: String) {
         fun JSONArray?.strings(): List<String> = if (this == null) emptyList() else (0 until length()).map { getString(it) }
         fun JSONObject.txt(k: String): Txt? = optJSONObject(k)?.let { Txt(it.getString("bn"), it.getString("en")) }
         fun JSONObject.sources() = (optJSONArray("sources") ?: JSONArray()).objects { Source(it.getString("name"), it.getString("url")) }
-        fun JSONObject.items(k: String) = (optJSONArray(k) ?: JSONArray()).objects { Item(it.getString("term"), it.optString("when", "always"), it.txt("name"), it.txt("note")) }
+        fun JSONObject.items(k: String) = (optJSONArray(k) ?: JSONArray()).objects { Item(it.getString("term"), it.optString("when", "always"), it.txt("name"), it.txt("note"), it.optString("key").ifEmpty { it.getString("term") }) }
     }
 }

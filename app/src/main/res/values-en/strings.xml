@@ -365,4 +365,6 @@
     <string name="kept_text">You kept these before you changed how you got it.</string>
     <string name="share_story">The file will also say who had it before</string>
     <string name="pdf_too_big">The file is too big for this phone. Choose fewer papers and try again.</string>
+    <string name="start_again_text">The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.</string>
+    <string name="lock_gone">Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.</string>
 </resources>

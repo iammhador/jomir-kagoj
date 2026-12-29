@@ -19,4 +19,6 @@ jobs:
       - name: SDK platform
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;37.0.0" > /dev/null
       - name: Test and build
-        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+      - name: No library adds the internet permission
+        run: "! grep -rn 'android.permission.INTERNET' app/build/intermediates/merged_manifests/release"

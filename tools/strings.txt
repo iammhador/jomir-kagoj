@@ -362,3 +362,5 @@ kept_papers|আগে রাখা কাগজ|Papers kept earlier
 kept_text|“কীভাবে পেয়েছেন” বদলানোর আগে এগুলো রাখা হয়েছিল।|You kept these before you changed how you got it.
 share_story|আগে কার ছিল, তা-ও ফাইলে থাকবে|The file will also say who had it before
 pdf_too_big|ফাইলটি এই ফোনের জন্য বেশি বড় হয়ে যাচ্ছে। কম কাগজ বেছে আবার চেষ্টা করুন।|The file is too big for this phone. Choose fewer papers and try again.
+start_again_text|আগের তথ্য আর ফিরে আসবে না, আর আগের ছবিও পরে মুছে যাবে। ব্যাকআপ থাকলে আগে সেটি ফেরত আনুন।|The old data will not come back, and the old photos will be removed later. If you have a backup, restore it first.
+lock_gone|ফোনে এখন কোনো স্ক্রিন লক নেই, তাই অ্যাপের তালাও কাজ করছে না। ফোনের সেটিংসে লক দিন।|Your phone has no screen lock now, so the app lock does not work either. Set one in your phone\'s settings.

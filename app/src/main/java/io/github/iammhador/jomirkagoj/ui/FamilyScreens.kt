@@ -63,10 +63,11 @@ fun SettingsScreen(vm: AppViewModel) {
             Toggle(stringResource(R.string.easy_mode), p.easy, stringResource(R.string.easy_mode_text)) { on -> vm.settings { it.copy(easy = on) } }
             Toggle(stringResource(R.string.lock_app), p.appLock, stringResource(R.string.lock_app_text)) { on -> if (on && !c.getSystemService(KeyguardManager::class.java).isDeviceSecure) vm.message = R.string.error_no_lock else vm.settings { it.copy(appLock = on) } }
         }
+        if (p.appLock && !resumed(true) { c.getSystemService(KeyguardManager::class.java).isDeviceSecure }) Notice(stringResource(R.string.lock_gone), Ink.soft("red"), R.drawable.ic_warning)
         Head(stringResource(R.string.reminder_days)); Quiet(stringResource(R.string.reminder_days_text))
         val sameDay = stringResource(R.string.same_day)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { (OFFSETS + p.offsets).distinct().sortedDescending().forEach { n ->
-            Choice(if (n == 0) sameDay else stringResource(R.string.days_before, say.number(n)), n in p.offsets) { vm.settings { s -> val l = if (n in s.offsets) s.offsets - n else s.offsets + n; if (l.isEmpty()) s else s.copy(offsets = l.sortedDescending()) } } } }
+            Choice(if (n == 0) sameDay else stringResource(R.string.days_before, say.number(n)), n in p.offsets, role = Role.Checkbox) { vm.settings { s -> val l = if (n in s.offsets) s.offsets - n else s.offsets + n; if (l.isEmpty()) s else s.copy(offsets = l.sortedDescending()) } } } }
         Link(R.drawable.ic_time, stringResource(R.string.reminder_time), clock(p.minuteOfDay, say)) { time = true }
         Link(R.drawable.ic_bell, stringResource(R.string.check_reminders), stringResource(R.string.check_reminders_text)) { vm.open(Go.CHECK) }
         Link(R.drawable.ic_edit, stringResource(R.string.set_sizes), stringResource(R.string.set_sizes_text)) { vm.open(Go.SIZES) }
@@ -89,20 +90,20 @@ fun SizesScreen(vm: AppViewModel) {
 @Composable
 private fun PasswordDialog(onClose: () -> Unit, onOk: (String) -> Unit) {
     var a by remember { mutableStateOf("") }; var b by remember { mutableStateOf("") }; var show by remember { mutableStateOf(false) }
-    AlertDialog(onClose, confirmButton = { TextButton({ onClose(); onOk(a) }, enabled = a.length >= 8 && a == b) { Text(stringResource(R.string.next)) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } },
+    AlertDialog(onClose, modifier = Modifier.imePadding(), properties = Typing, confirmButton = { TextButton({ onClose(); onOk(a) }, enabled = a.length >= 8 && a == b) { Text(stringResource(R.string.next)) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.choose_password), style = MaterialTheme.typography.titleLarge) }, text = { Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.password_warning)); Field(a, { a = it }, stringResource(R.string.password_new), password = !show); Field(b, { b = it }, stringResource(R.string.password_again), password = !show, error = b.isNotEmpty() && a != b); Toggle(stringResource(R.string.show_password), show) { show = it } } })
 }
 
 @Composable
 fun BackupScreen(vm: AppViewModel) {
-    val p by vm.prefs.collectAsStateWithLifecycle(); val c = LocalContext.current; val say = rememberSay(); var ask by rememberSaveable { mutableStateOf("") }
+    val p by vm.prefs.collectAsStateWithLifecycle(); val say = rememberSay(); var ask by rememberSaveable { mutableStateOf("") }
     var plain by remember { mutableStateOf(false) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { u -> val x = vm.pending; vm.pending = null; if (u != null) { if (x != null) vm.saveBackup(u, x) else vm.dropEmpty(u) } }
     val folder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { u -> val x = vm.pending; vm.pending = null; if (u != null) { if (x != null) vm.setAuto(u, x) else vm.message = R.string.error_backup } }
     val zip = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { it?.let(vm::export) }
     fun <T> androidx.activity.result.ActivityResultLauncher<T>.go(x: T) = try { launch(x) } catch (e: ActivityNotFoundException) { vm.message = R.string.no_app }
-    if (ask.isNotEmpty()) { val what = ask; PasswordDialog({ ask = "" }) { x -> when (what) { "save" -> { vm.pending = x; save.go(vm.app.backups.fileName()) }; "auto" -> { vm.pending = x; folder.go(null) }; else -> vm.shareBackup(x) { i -> c.go(Intent.createChooser(i, null)) } } } }
+    if (ask.isNotEmpty()) { val what = ask; PasswordDialog({ ask = "" }) { x -> when (what) { "save" -> { vm.pending = x; save.go(vm.app.backups.fileName()) }; "auto" -> { vm.pending = x; folder.go(null) }; else -> vm.shareBackup(x) } } }
     if (plain) Confirm(stringResource(R.string.export), stringResource(R.string.export_warning), stringResource(R.string.next), { plain = false }) { zip.go("jomir-kagoj-export.zip") }
     Page(vm, stringResource(R.string.backup), stringResource(R.string.backup_detail)) {
         Panel(colour = Ink.soft(if (p.lastBackup == 0L || p.changedSinceBackup || p.photosMissing) "yellow" else "green")) { Text(stringResource(R.string.last_backup, ago(p.lastBackup, say)), style = MaterialTheme.typography.titleLarge); if (p.changedSinceBackup) Text(stringResource(R.string.changed_since)) }

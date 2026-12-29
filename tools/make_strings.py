@@ -7,6 +7,11 @@ rows = [l.split("|") for l in (here / "strings.txt").read_text(encoding="utf-8")
 assert all(len(r) == 3 for r in rows), [r for r in rows if len(r) != 3]
 names = [r[0] for r in rows]; assert len(names) == len(set(names)), [n for n in names if names.count(n) > 1]
 for n, bn, en in rows: assert sorted(re.findall(r"%\d\$s", bn)) == sorted(re.findall(r"%\d\$s", en)), n
+for n, bn, en in rows:
+    for t in (bn, en):
+        rest = re.sub(r"%\d\$s", "", t)
+        assert "%" not in rest or "%1$s" not in t, f"{n}: a lone % beside %1$s crashes the app"
+        assert '"' not in t and not re.search(r"(?<!\\)'", t), f"{n}: write \\' for an apostrophe and “ ” for quotes"
 used = set()
 for f in list(app.rglob("*.kt")) + list(app.rglob("*.xml")):
     if f.name != "strings.xml": used |= set(re.findall(r"(?:R\.string\.|@string/)(\w+)", f.read_text(encoding="utf-8")))

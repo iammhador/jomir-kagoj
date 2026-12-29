@@ -16,6 +16,11 @@ class ContentTest {
         w.all.forEach { assertNotNull("$k $h ${it.term}", c[it.term]) }
         assertEquals("keys are unique in $k $h $a", w.all.size, w.all.map { it.key }.toSet().size)
     }
+    /** A saved key must never show as another paper after the family corrects an answer. */
+    @Test fun aKeyNeverChangesItsMeaning() = Kind.ALL.forEach { k ->
+        How.of(k).flatMap { h -> c.wanted(k, h, "dhaka").all }.groupBy { it.key }.forEach { (key, l) -> assertTrue("$k $key", l.mapNotNull { it.name?.en }.distinct().size <= 1) }
+        How.of(k).flatMap { h -> c.wanted(k, h, "dhaka").all }.forEach { assertEquals(it.term, c.termOf(it.key)?.id) }
+    }
     @Test fun hillDistrictsAreNeverJudged() = everyCase.filter { it.third == Area.HILL }.forEach { (k, h, a) -> val w = c.wanted(k, h, a); assertTrue(w.needed.isEmpty()); assertFalse(w.covered) }
     @Test fun rajukPapersOnlyInTheRajukArea() {
         assertTrue(c.wanted("house", "bought", "dhaka").needed.any { it.term == "occupancy" })

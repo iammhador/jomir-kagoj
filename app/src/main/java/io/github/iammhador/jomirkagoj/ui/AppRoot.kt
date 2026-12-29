@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
@@ -31,15 +32,17 @@ fun AppRoot(vm: AppViewModel, unlock: () -> Unit) {
     val seen = remember { mutableSetOf<String>() }
     LaunchedEffect(vm.stack.toList()) {
         // A closed form is forgotten. Without this it would open again with its old contents.
-        (seen - vm.stack.toSet() - Go.TABS.toSet()).forEach(keep::removeState)
+        (seen - vm.stack.toSet() - Go.TABS.toSet() - "first").forEach(keep::removeState)
         seen.clear(); seen.addAll(vm.stack)
     }
-    val moving = rememberMoving()
+    val moving = rememberMoving(); val context = androidx.compose.ui.platform.LocalContext.current
+    vm.ready?.let { i -> LaunchedEffect(i) { vm.ready = null; if (!context.go(i)) vm.message = R.string.no_app } }
     Box(Modifier.fillMaxSize().background(Ink.paper)) {
-        when {
+        // While something is being saved, a screen reader cannot reach the buttons behind the cover either.
+        Box(if (vm.busy) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { when {
             vm.locked -> LockScreen(unlock)
             !data.loaded -> Unit
-            !prefs.onboarded -> if (vm.stack.last() == Go.RESTORE) { BackHandler { vm.back() }; RestoreScreen(vm) } else FirstStart(vm)
+            !prefs.onboarded -> if (vm.stack.last() == Go.RESTORE) { BackHandler { vm.back() }; keep.SaveableStateProvider(Go.RESTORE) { RestoreScreen(vm) } } else keep.SaveableStateProvider("first") { FirstStart(vm) }
             else -> {
                 val place = vm.stack.last()
                 BackHandler(vm.stack.size > 1) { vm.back() }
@@ -51,11 +54,11 @@ fun AppRoot(vm: AppViewModel, unlock: () -> Unit) {
                 if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Ink.paper.copy(alpha = 0f), Ink.paper))))
                 if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) BottomBar(vm, place, Modifier.align(Alignment.BottomCenter))
             }
-        }
+        } }
         NoVoice(vm)
         SnackbarHost(bars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp))
-        if (vm.busy) Box(Modifier.fillMaxSize().background(Color(0x66000000)).clickable(enabled = true, onClick = {}), Alignment.Center) {
-            Panel(Modifier.padding(40.dp).widthIn(max = 360.dp)) { Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(); Spacer(Modifier.width(18.dp)); Text(stringResource(R.string.please_wait)) } }
+        if (vm.busy) Box(Modifier.fillMaxSize().background(Color(0x66000000)).pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } }, Alignment.Center) {
+            Panel(Modifier.padding(40.dp).widthIn(max = 360.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive }) { Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(); Spacer(Modifier.width(18.dp)); Text(stringResource(R.string.please_wait)) } }
         }
     }
 }

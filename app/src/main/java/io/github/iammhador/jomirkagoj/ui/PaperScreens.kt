@@ -72,7 +72,7 @@ fun PaperScreen(vm: AppViewModel, property: String, slot: String) {
     val own = slot.startsWith("x-"); val rows = d.rows(property, slot); val row = rows.firstOrNull()
     if (own && row == null) return Gone(vm, Go.paper(property, slot))
     val item = remember(p, slot) { vm.content.wanted(p.kind, p.how, p.area).all.firstOrNull { it.key == slot } }
-    val term = vm.content[item?.term ?: row?.term ?: slot.substringBefore('~')]; val name = paperName(vm, slot, rows, item)
+    val term = vm.content.termOf(item?.term ?: row?.term ?: slot); val name = paperName(vm, slot, rows, item)
     val state = row?.state ?: State.NONE; val files = d.files(rows)
     fun edit(failed: () -> Unit = {}, how: (Paper) -> Paper) { vm.editPaper(property, slot, term?.id, failed, how) }
     val camera = rememberCamera(vm, property, slot, term?.id)
@@ -167,21 +167,22 @@ fun FileScreen(vm: AppViewModel, id: String) {
 }
 @Composable
 fun ShareScreen(vm: AppViewModel, id: String) {
-    val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay(); val c = LocalContext.current
+    val d by vm.data.collectAsStateWithLifecycle(); val say = rememberSay()
     val p = d.properties.firstOrNull { it.id == id } ?: return Gone(vm, Go.share(id)); val w = remember(p) { vm.content.wanted(p.kind, p.how, p.area) }
     val slots = (w.all.map { it.key } + d.papers.filter { it.propertyId == id }.map { it.slot }).distinct().filter { d.state(id, it) == State.HAVE }
     var off by rememberSaveable { mutableStateOf(listOf<String>()) }; var sure by remember { mutableStateOf(false) }; var saveIt by rememberSaveable { mutableStateOf<Uri?>(null) }; var story by rememberSaveable { mutableStateOf(false) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { to -> val from = saveIt; if (to != null) { if (from != null) vm.copyOut(from, to) else vm.dropEmpty(to) } }
+    vm.toSave?.let { u -> LaunchedEffect(u) { vm.toSave = null; saveIt = u; try { save.launch("jomir-kagoj.pdf") } catch (e: Exception) { vm.message = R.string.no_app } } }
     val chosen = slots.filter { it !in off }.toSet(); val title = stringResource(R.string.share_property)
     if (sure) Confirm(stringResource(R.string.share_warn_title), stringResource(R.string.share_warn), stringResource(R.string.share_yes), { sure = false }, false) {
         vm.makePdf(id, chosen, story, say.lang) { uri ->
             val i = Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = android.content.ClipData.newRawUri(null, uri) }
-            if (!c.go(Intent.createChooser(i, title))) vm.message = R.string.no_app
+            vm.ready = Intent.createChooser(i, title)
         }
     }
     Page(vm, title, stringResource(R.string.share_text) + " " + stringResource(R.string.share_warn), bottom = {
         MainButton(stringResource(R.string.share_send), enabled = chosen.isNotEmpty() || story, icon = R.drawable.ic_share) { sure = true }
-        if (chosen.isNotEmpty() || story) SoftButton(stringResource(R.string.share_save), Modifier.fillMaxWidth(), R.drawable.ic_file) { vm.makePdf(id, chosen, story, say.lang) { saveIt = it; try { save.launch("jomir-kagoj.pdf") } catch (e: Exception) { vm.message = R.string.no_app } } }
+        if (chosen.isNotEmpty() || story) SoftButton(stringResource(R.string.share_save), Modifier.fillMaxWidth(), R.drawable.ic_file) { vm.makePdf(id, chosen, story, say.lang) { vm.toSave = it } }
     }) {
         Text(stringResource(R.string.share_text), style = MaterialTheme.typography.bodyLarge); Notice(stringResource(R.string.share_warn), icon = R.drawable.ic_warning)
         if (d.steps.any { it.propertyId == id }) Panel { Toggle(stringResource(R.string.story), story, stringResource(R.string.share_story)) { story = it } }

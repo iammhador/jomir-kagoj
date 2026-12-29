@@ -56,7 +56,8 @@
           "note": {
             "bn": "এলাকাভেদে খতিয়ান আলাদা। বৃহত্তর সিলেটে সিএস নেই, আর সিটি জরিপ শুধু ঢাকা মহানগরে। না থাকলে ‘লাগবে না’ দিন।",
             "en": "Khatian types depend on the area. Greater Sylhet has no CS, and the city survey is Dhaka only. If yours has none, choose 'Not needed'."
-          }
+          },
+          "key": "khatian-area"
         },
         {
           "term": "mouzamap",
@@ -103,7 +104,8 @@
           "note": {
             "bn": "যাঁর কাছ থেকে জমি পেয়েছেন, তাঁর নামের খতিয়ান।",
             "en": "The khatian in the name of the person the land came from."
-          }
+          },
+          "key": "khatian-last"
         },
         {
           "term": "dakhila",
@@ -141,7 +143,8 @@
             "bn": "শেষ মালিকের দলিলগুলো",
             "en": "Last owner's deeds"
           },
-          "note": null
+          "note": null,
+          "key": "bayadeed-last"
         },
         {
           "term": "sharelist",
@@ -191,7 +194,8 @@
           "note": {
             "bn": "২০২৬ সালের নতুন নিয়মে দান নিবন্ধনের সময় লাগে। আগের দানে লাগবে কি না, অফিসে নিশ্চিত হয়ে নিন।",
             "en": "Under the 2026 rule it is needed when a gift is registered. For older gifts, please confirm with the office."
-          }
+          },
+          "key": "khatian-donor"
         },
         {
           "term": "namjarikhatian",
@@ -226,7 +230,8 @@
             "bn": "দাতার দলিলগুলো",
             "en": "Donor's deeds"
           },
-          "note": null
+          "note": null,
+          "key": "bayadeed-donor"
         }
       ],
       "note": {
@@ -275,7 +280,8 @@
             "bn": "অন্য পক্ষের দলিলগুলো",
             "en": "The other side's deeds"
           },
-          "note": null
+          "note": null,
+          "key": "bayadeed-other"
         },
         {
           "term": "khatian",
@@ -284,7 +290,8 @@
             "bn": "অন্য পক্ষের খতিয়ান",
             "en": "The other side's khatian"
           },
-          "note": null
+          "note": null,
+          "key": "khatian-other"
         }
       ],
       "note": null,
@@ -546,7 +553,8 @@
             "bn": "শেষ মালিকের ফ্ল্যাটের দলিল",
             "en": "Last owner's flat deed"
           },
-          "note": null
+          "note": null,
+          "key": "saledeed-last"
         }
       ],
       "good": [],
@@ -844,7 +852,8 @@
             "bn": "মার্কেট মালিকের দলিলের কপি",
             "en": "Copy of the market owner's title papers"
           },
-          "note": null
+          "note": null,
+          "key": "titlecopy-market"
         },
         {
           "term": "transferconsent",
@@ -926,7 +935,8 @@
             "bn": "দোকানের যেকোনো চুক্তি",
             "en": "Any agreement for the shop"
           },
-          "note": null
+          "note": null,
+          "key": "marketagreement-any"
         },
         {
           "term": "rentreceipt",

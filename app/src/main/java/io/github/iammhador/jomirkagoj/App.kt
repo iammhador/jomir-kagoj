@@ -17,7 +17,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        Reminders.channel(this)
+        Reminders.channel(androidx.core.content.ContextCompat.getContextForLanguage(this))
         Reminders.startDailyCheck(this)
     }
 }
