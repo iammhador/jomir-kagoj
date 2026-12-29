@@ -89,6 +89,12 @@ class Vault(private val context: Context) {
         (File(context.cacheDir, "shared").listFiles().orEmpty().toList() + context.cacheDir.listFiles().orEmpty().filter { it.isFile && it.name.startsWith("import") }).filter { it.lastModified() < old }.forEach { it.delete() }
     }
 
+    /** Takes over a file that is already sealed. If the phone stops half way, the old photo is still whole. */
+    fun adopt(from: File) {
+        val to = file(from.name); val t = File(to.parentFile, to.name + ".tmp")
+        try { t.outputStream().use { o -> from.inputStream().use { it.copyTo(o) }; o.fd.sync() }; if (!t.renameTo(to)) throw java.io.IOException("rename failed") } finally { t.delete() }
+    }
+
     private fun writeSafely(f: File, b: ByteArray) {
         val t = File(f.parentFile, f.name + ".tmp")
         t.outputStream().use { it.write(b); it.fd.sync() }

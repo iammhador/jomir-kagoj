@@ -63,7 +63,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     /** The backup password while the person picks a place for the file. In memory only. */
     var pending: String? = null
     /** Removes the empty file that the phone made, when there is nothing to write into it. */
-    fun dropEmpty(uri: Uri) { try { android.provider.DocumentsContract.deleteDocument(app.contentResolver, uri) } catch (e: Exception) { }; message = R.string.error_backup }
+    fun dropEmpty(uri: Uri) { viewModelScope.launch(Dispatchers.IO) { app.backups.dropEmpty(uri) }; message = R.string.error_backup }
     private var leftAt = 0L
     var message by mutableStateOf<Int?>(null)
     var busy by mutableStateOf(false); private set
@@ -85,7 +85,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     /** Goes back only if that place is still on top, so two quick taps or a deleted row never skip a screen. */
     fun backFrom(place: String) { if (stack.last() == place) back() }
     /** From a notification or the widget. A half-filled form stays underneath. */
-    fun openFrom(place: String?) { if (place != null && FROM.matches(place)) { if (place !in Go.TABS) open(place) else if (stack.last() in Go.TABS) tab(place) else open(place) } }
+    fun openFrom(place: String?) { if (place != null && FROM.matches(place)) { if (place !in Go.TABS) open(place) else if (stack.last() !in Go.TABS) open(place) else if (stack.size <= 2) tab(place) else swap(place) } }
     fun tab(place: String) { stack.clear(); stack.add(Go.HOME); if (place != Go.HOME) stack.add(place); keep() }
 
     fun opened() {
