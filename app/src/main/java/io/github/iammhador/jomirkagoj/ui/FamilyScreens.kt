@@ -37,7 +37,8 @@ fun FamilyScreen(vm: AppViewModel) {
     val title = stringResource(R.string.family_title); val text = stringResource(R.string.family_text); val last = stringResource(R.string.last_backup, ago(p.lastBackup, say))
     val safe = p.lastBackup > 0 && !p.changedSinceBackup && !p.photosMissing && !p.autoError
     val pane = stringResource(R.string.tab_family)
-    Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
+    val scroll = rememberScrollState()
+    Box(Modifier.fillMaxSize()) { Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(scroll).statusBarsPadding().sides().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 720.dp).fillMaxWidth().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "family", "$title। $text। $last") }
         Panel(colour = Ink.soft("yellow")) { Row(verticalAlignment = Alignment.CenterVertically) { Pic("family", 84.dp); Spacer(Modifier.width(14.dp)); Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge) } }
         MainButton(stringResource(R.string.share_property), icon = R.drawable.ic_share) { vm.open(d.properties.singleOrNull()?.let { Go.share(it.id) } ?: Go.pick("send")) }
@@ -46,7 +47,7 @@ fun FamilyScreen(vm: AppViewModel) {
         Link(R.drawable.ic_time, stringResource(R.string.restore), stringResource(R.string.restore_text)) { vm.restore = RestoreState.Idle; vm.open(Go.RESTORE) }
         Link(R.drawable.ic_gear, stringResource(R.string.settings), stringResource(R.string.settings_text)) { vm.open(Go.SETTINGS) }
         Link(R.drawable.ic_info, stringResource(R.string.about), stringResource(R.string.not_government)) { vm.open(Go.ABOUT) }
-    }
+    }; StatusShade(scroll) }
 }
 
 private val OFFSETS = listOf(60, 30, 14, 7, 3, 1, 0)
@@ -65,7 +66,7 @@ fun SettingsScreen(vm: AppViewModel) {
             Toggle(stringResource(R.string.lock_app), p.appLock, stringResource(R.string.lock_app_text)) { on -> if (on && !c.getSystemService(KeyguardManager::class.java).isDeviceSecure) vm.message = R.string.error_no_lock else vm.settings { it.copy(appLock = on) } }
         }
         if (p.appLock && !resumed(true) { c.getSystemService(KeyguardManager::class.java).isDeviceSecure }) Notice(stringResource(R.string.lock_gone), Ink.soft("red"), R.drawable.ic_warning)
-        Head(stringResource(R.string.reminder_days)); Quiet(stringResource(R.string.reminder_days_text))
+        Head(stringResource(R.string.reminder_days), detail = stringResource(R.string.reminder_days_text))
         val sameDay = stringResource(R.string.same_day)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { (OFFSETS + p.offsets).distinct().sortedDescending().forEach { n ->
             Choice(if (n == 0) sameDay else stringResource(R.string.days_before, say.number(n)), n in p.offsets, role = Role.Checkbox) { vm.settings { s -> val l = if (n in s.offsets) s.offsets - n else s.offsets + n; if (l.isEmpty()) s else s.copy(offsets = l.sortedDescending()) } } } }
@@ -80,7 +81,8 @@ fun SettingsScreen(vm: AppViewModel) {
 fun SizesScreen(vm: AppViewModel) {
     val p by vm.prefs.collectAsStateWithLifecycle(); var sizes by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.mapSaver({ it.toMap() }, { m -> m.mapValues { it.value as String } })) { mutableStateOf(p.sizes) }
     val ok = sizes.values.all { it.isBlank() || LandUnit.amount(it) != null }
-    Page(vm, stringResource(R.string.set_sizes), stringResource(R.string.sizes_text), bottom = { MainButton(stringResource(R.string.save), enabled = ok) { vm.settings { it.copy(sizes = sizes.filterValues(String::isNotBlank)) }; vm.back() } }) {
+    val leave = rememberLeave(vm, sizes.filterValues(String::isNotBlank) != p.sizes)
+    Page(vm, stringResource(R.string.set_sizes), stringResource(R.string.sizes_text), onBack = leave, bottom = { MainButton(stringResource(R.string.save), enabled = ok) { vm.settings { it.copy(sizes = sizes.filterValues(String::isNotBlank)) }; vm.back() } }) {
         Text(stringResource(R.string.sizes_text), style = MaterialTheme.typography.bodyLarge)
         LandUnit.LOCAL.forEach { u -> val v = sizes[u].orEmpty(); val name = stringResource(unitNames.getValue(u))
             Field(v, { sizes = sizes + (u to it.take(12)) }, stringResource(R.string.one_is, name), number = true, error = v.isNotBlank() && LandUnit.amount(v) == null) }
@@ -113,11 +115,15 @@ fun BackupScreen(vm: AppViewModel) {
         MainButton(stringResource(R.string.save_cloud), icon = R.drawable.ic_cloud) { ask = "save" }
         SoftButton(stringResource(R.string.send_phone), Modifier.fillMaxWidth(), R.drawable.ic_share) { ask = "share" }
         SoftButton(stringResource(R.string.restore), Modifier.fillMaxWidth(), R.drawable.ic_time) { vm.restore = RestoreState.Idle; vm.open(Go.RESTORE) }
-        Head(stringResource(R.string.auto_backup)); Quiet(stringResource(R.string.auto_detail)); if (p.autoError) Notice(stringResource(R.string.auto_failed_detail), Ink.soft("red"), R.drawable.ic_warning)
+        Head(stringResource(R.string.auto_backup), detail = stringResource(R.string.auto_detail)); if (p.autoError) Notice(stringResource(R.string.auto_failed_detail), Ink.soft("red"), R.drawable.ic_warning)
         if (p.autoFolder == null) SoftButton(stringResource(R.string.choose_folder), Modifier.fillMaxWidth(), R.drawable.ic_file) { ask = "auto" } else { Text(stringResource(R.string.auto_on)); SoftButton(stringResource(R.string.turn_off), Modifier.fillMaxWidth()) { vm.setAuto(null, null) } }
-        Head(stringResource(R.string.export)); Quiet(stringResource(R.string.export_detail)); SoftButton(stringResource(R.string.export), Modifier.fillMaxWidth(), R.drawable.ic_file) { plain = true }
+        Head(stringResource(R.string.export), detail = stringResource(R.string.export_detail)); SoftButton(stringResource(R.string.export), Modifier.fillMaxWidth(), R.drawable.ic_file) { plain = true }
     }
 }
+
+/** The one thing to do at first, and a small way back after that. */
+@Composable
+private fun PickFile(first: Boolean, onClick: () -> Unit) = if (first) MainButton(stringResource(R.string.choose_backup), icon = R.drawable.ic_cloud, onClick = onClick) else SoftButton(stringResource(R.string.choose_other), Modifier.fillMaxWidth(), R.drawable.ic_cloud, onClick = onClick)
 
 @Composable
 fun RestoreScreen(vm: AppViewModel) {
@@ -133,15 +139,16 @@ fun RestoreScreen(vm: AppViewModel) {
             is RestoreState.Working -> Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(); Spacer(Modifier.width(16.dp)); Text(stringResource(R.string.please_wait)) }
             is RestoreState.Ready -> { val x = s.preview
                 Panel { Text(stringResource(R.string.inside_backup), style = MaterialTheme.typography.titleLarge); if (x.made > 0) Info(stringResource(R.string.made_on), say.date(Instant.ofEpochMilli(x.made).atZone(ZoneId.systemDefault()).toLocalDate()))
-                    Info(stringResource(R.string.properties), say.number(x.properties)); Info(stringResource(R.string.tab_papers), say.number(x.papers)); Info(stringResource(R.string.photos), say.number(x.photos)); Info(stringResource(R.string.tab_reminders), say.number(x.reminders)) }
+                    Info(stringResource(R.string.properties), say.number(x.properties)); Info(stringResource(R.string.count_papers), say.number(x.papers)); Info(stringResource(R.string.photos), say.number(x.photos)); Info(stringResource(R.string.tab_reminders), say.number(x.reminders)) }
                 if (x.missing > 0) Notice(stringResource(R.string.photos_missing, say.number(x.missing)), icon = R.drawable.ic_warning)
                 if (d.properties.isEmpty() && d.reminders.isEmpty()) MainButton(stringResource(R.string.restore_now)) { vm.applyBackup(true) }
                 else { MainButton(stringResource(R.string.merge)) { vm.applyBackup(false) }; Quiet(stringResource(R.string.merge_detail)); SoftButton(stringResource(R.string.replace), Modifier.fillMaxWidth(), colour = Ink.red, on = Color.White) { sure = true } } }
             is RestoreState.Done -> { Panel(colour = Ink.soft("green")) { Text(stringResource(R.string.restored), style = MaterialTheme.typography.titleLarge); Text(stringResource(R.string.restored_detail)) }
                 MainButton(stringResource(R.string.done)) { ask(finish) } }
             else -> {
+                if (uri == null) Pic("restore", 170.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
                 Text(stringResource(R.string.restore_detail), style = MaterialTheme.typography.bodyLarge)
-                SoftButton(stringResource(if (uri == null) R.string.choose_backup else R.string.choose_other), Modifier.fillMaxWidth(), R.drawable.ic_cloud) { try { pick.launch(arrayOf("*/*")) } catch (e: ActivityNotFoundException) { vm.message = R.string.no_app } }
+                PickFile(uri == null) { try { pick.launch(arrayOf("*/*")) } catch (e: ActivityNotFoundException) { vm.message = R.string.no_app } }
                 if (uri != null) { Text(stringResource(R.string.file_chosen)); Field(pw, { pw = it }, stringResource(R.string.password), password = !show); Toggle(stringResource(R.string.show_password), show) { show = it }; MainButton(stringResource(R.string.open_backup), enabled = pw.isNotEmpty()) { vm.openBackup(Uri.parse(uri), pw) } }
                 if (s is RestoreState.Failed) Panel(colour = Ink.soft("red")) { Text(stringResource(s.message), style = MaterialTheme.typography.titleMedium); Text(stringResource(R.string.nothing_changed)) }
             }
@@ -152,6 +159,6 @@ fun RestoreScreen(vm: AppViewModel) {
 @Composable
 fun AboutScreen(vm: AppViewModel) { val gov = stringResource(R.string.not_government); val lines = listOf(R.string.about_what, R.string.about_not, R.string.about_private, R.string.about_draft, R.string.about_ai, R.string.about_licence, R.string.about_fonts).map { stringResource(it) }
     Page(vm, stringResource(R.string.about), (listOf(gov) + lines).joinToString(" ")) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall); Quiet(stringResource(R.string.version, rememberSay().digits(BuildConfig.VERSION_NAME)))
+        World(io.github.iammhador.jomirkagoj.domain.Kind.LAND, Modifier.width(200.dp).align(Alignment.CenterHorizontally)); Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall); Quiet(stringResource(R.string.version, rememberSay().digits(BuildConfig.VERSION_NAME)))
         Notice(gov); lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
     } }

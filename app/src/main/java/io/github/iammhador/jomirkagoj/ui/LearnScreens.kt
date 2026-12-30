@@ -24,7 +24,7 @@ fun LearnScreen(vm: AppViewModel) {
     val title = stringResource(R.string.learn_title); val intro = stringResource(R.string.learn_text)
     val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
     val pane = stringResource(R.string.tab_papers)
-    LazyVerticalGrid(if (bigText()) GridCells.Fixed(1) else GridCells.Adaptive(150.dp), Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).statusBarsPadding().imePadding(),
+    LazyVerticalGrid(if (bigText()) GridCells.Fixed(1) else GridCells.Adaptive(150.dp), Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).statusBarsPadding().sides().imePadding(),
         contentPadding = PaddingValues(16.dp, 14.dp, 16.dp, 130.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item("top", full) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -35,13 +35,21 @@ fun LearnScreen(vm: AppViewModel) {
                     colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Ink.card, unfocusedContainerColor = Ink.card))
             }
         }
-        items(found, { it.id }) { t ->
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Ink.soft(t.colour)).clickable { vm.open(Go.term(t.id)) }.heightIn(min = 204.dp).padding(12.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
-                Pic(t.pic, 84.dp); Text(t.name.say(say.lang), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center); Text(t.see.say(say.lang), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
-            }
-        }
+        // The four papers that nearly every family needs come first. A search shows everything together.
+        val first = if (q.isBlank()) COMMON.mapNotNull { vm.content[it] } else emptyList()
+        if (first.isNotEmpty()) { item("h1", full) { Head(stringResource(R.string.common_papers)) }; items(first, { it.id }) { TermTile(vm, it) }; item("h2", full) { Head(stringResource(R.string.all_papers)) } }
+        items(found.filter { it !in first }, { it.id }) { TermTile(vm, it) }
         if (found.isEmpty()) item("none", full) { Text(stringResource(R.string.nothing_found), Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center) }
     }
+}
+
+private val COMMON = listOf("deed", "khatian", "namjari", "dakhila")
+
+@Composable
+private fun TermTile(vm: AppViewModel, t: io.github.iammhador.jomirkagoj.domain.Term) { val say = rememberSay()
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Ink.soft(t.colour)).clickable { vm.open(Go.term(t.id)) }.heightIn(min = 204.dp).padding(12.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+                Pic(t.pic, 84.dp); Text(t.name.say(say.lang).replace(" (", "\n("), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center); Text(t.see.say(say.lang), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+            }
 }
 
 @Composable
@@ -56,12 +64,12 @@ fun TermScreen(vm: AppViewModel, id: String) {
         Column(Modifier.fillMaxWidth().background(deep).statusBarsPadding().padding(16.dp, 10.dp, 16.dp, 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { Round(R.drawable.ic_back, stringResource(R.string.back), onClick = vm::back)
                 Listen(vm, "term-" + t.id, listOfNotNull(name, s(t.what), s(t.notShow)?.let { "$notShow: $it" }, s(t.note)).plus(rows.map { it.second + ": " + it.third }).joinToString("। ") { it.trimEnd('।', '.', ' ') }, Color.White, Ink.text) }
-            Box(Modifier.size(150.dp).clip(CircleShape).background(Color(0x2EFFFFFF)), Alignment.Center) { Pic(t.pic, 120.dp) }
-            Text(name, Modifier.padding(top = 6.dp).semantics { heading() }, Color.White, style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+            Box(Modifier.size(150.dp).clip(CircleShape).background(Color(0x2EFFFFFF)), Alignment.Center) { Pic(t.pic, 116.dp) }
+            Text(name.replace(" (", "\n("), Modifier.padding(top = 6.dp).semantics { heading() }, Color.White, style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
             Text(t.see.say(say.lang), color = Color.White, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         }
-        Column(Modifier.offset(y = (-22).dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Ink.paper).navigationBarsPadding().padding(18.dp, 20.dp), Arrangement.spacedBy(12.dp)) {
-            Text(t.what.say(say.lang), style = MaterialTheme.typography.titleLarge.copy(lineHeight = 32.sp))
+        Column(Modifier.offset(y = (-22).dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Ink.paper).navigationBarsPadding().sides().padding(18.dp, 20.dp).wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 640.dp).fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+            Text(t.what.say(say.lang), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 30.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
             s(t.notShow)?.let { Notice("$notShow: $it", Ink.soft("red"), R.drawable.ic_warning) }
             s(t.note)?.let { Notice(it) }
             if (rows.isNotEmpty()) Panel { rows.forEachIndexed { i, (k, label, v) ->

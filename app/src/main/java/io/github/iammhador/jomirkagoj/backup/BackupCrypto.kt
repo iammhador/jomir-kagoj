@@ -41,18 +41,25 @@ object BackupCrypto {
         val prefix = ByteArray(7).also(random::nextBytes)
         val header = header(VERSION, rounds, salt, prefix)
         out.write(header)
-        return Encryptor(DataOutputStream(out), key(password, salt, rounds), prefix, header)
+        return Encryptor(DataOutputStream(out), key(same(password), salt, rounds), prefix, header)
     }
 
-    fun decrypting(input: InputStream, password: CharArray): InputStream = open(input) { salt, rounds -> key(password, salt, rounds) }
+    fun decrypting(input: InputStream, password: CharArray): InputStream = open(input) { salt, rounds -> sequence {
+        yield(key(same(password), salt, rounds))
+        // Files from before passwords were made the same.
+        if (!same(password).contentEquals(password)) yield(key(password, salt, rounds))
+    } }
+
+    /** Two Bangla keyboards can write the same letter (ড়, ঢ়, য়) in two ways. The password must fit from both. */
+    private fun same(p: CharArray): CharArray = java.text.Normalizer.normalize(String(p), java.text.Normalizer.Form.NFC).toCharArray()
 
     /**
      * Reads back what [written] (from [encrypting]) has just made, with the key it already has. Working the key out
      * from the password takes seconds on a small phone. A changed header is still noticed: it is part of the first chunk's seal.
      */
-    fun checking(input: InputStream, written: OutputStream): InputStream = open(input) { _, _ -> (written as Encryptor).key }
+    fun checking(input: InputStream, written: OutputStream): InputStream = open(input) { _, _ -> sequenceOf((written as Encryptor).key) }
 
-    private fun open(input: InputStream, key: (ByteArray, Int) -> SecretKeySpec): InputStream {
+    private fun open(input: InputStream, keys: (ByteArray, Int) -> Sequence<SecretKeySpec>): InputStream {
         val d = DataInputStream(input)
         val header = ByteArray(4 + 1 + 4 + 16 + 7)
         try { d.readFully(header) } catch (e: EOFException) { throw DamagedBackupException("short header") }
@@ -62,8 +69,8 @@ object BackupCrypto {
         if (rounds !in 1..MAX_ROUNDS) throw DamagedBackupException("rounds")
         val salt = header.copyOfRange(9, 25)
         val prefix = header.copyOfRange(25, 32)
-        val dec = Decryptor(d, key(salt, rounds), prefix, header)
-        dec.checkPassword()
+        val dec = Decryptor(d, prefix)
+        dec.checkPassword(keys(salt, rounds), header)
         return dec
     }
 
@@ -109,23 +116,28 @@ object BackupCrypto {
         }
     }
 
-    private class Decryptor(val input: DataInputStream, val key: SecretKeySpec, val prefix: ByteArray, val header: ByteArray) : InputStream() {
+    private class Decryptor(val input: DataInputStream, val prefix: ByteArray) : InputStream() {
         private var buf = ByteArray(0); private var pos = 0; private var n = 0; private var done = false
-        fun checkPassword() {
-            val plain = try { next(header) } catch (e: GeneralSecurityException) { throw WrongPasswordException() }
-            if (!plain.contentEquals(CHECK)) throw DamagedBackupException("check text")
+        private lateinit var key: SecretKeySpec
+        fun checkPassword(keys: Sequence<SecretKeySpec>, header: ByteArray) {
+            val (e, last) = chunk()
+            for (k in keys) {
+                val plain = try { cipher(Cipher.DECRYPT_MODE, k, prefix, 0, last).run { updateAAD(header); doFinal(e) } } catch (x: GeneralSecurityException) { continue }
+                if (last || !plain.contentEquals(CHECK)) throw DamagedBackupException("check text")
+                key = k; n = 1; return
+            }
+            throw WrongPasswordException()
         }
-        private fun next(aad: ByteArray? = null): ByteArray {
+        private fun chunk(): Pair<ByteArray, Boolean> {
             try {
                 val raw = input.readInt(); val last = raw < 0; val size = if (last) -raw else raw
                 if (size !in 16..CHUNK + 16) throw DamagedBackupException("chunk size")
-                val e = ByteArray(size); input.readFully(e)
-                val c = cipher(Cipher.DECRYPT_MODE, key, prefix, n++, last)
-                aad?.let(c::updateAAD)
-                val p = c.doFinal(e)
-                if (last) done = true
-                return p
+                return ByteArray(size).also(input::readFully) to last
             } catch (e: EOFException) { throw DamagedBackupException("file is cut short") }
+        }
+        private fun next(): ByteArray {
+            val (e, last) = chunk()
+            return cipher(Cipher.DECRYPT_MODE, key, prefix, n++, last).doFinal(e).also { if (last) done = true }
         }
         private fun fill(): Boolean {
             while (pos >= buf.size) {

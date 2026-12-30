@@ -46,6 +46,9 @@ class Settings(context: Context) {
         state.value = n
     }
 
+    /** Written at once: the app may be about to stop. */
+    fun markDamaged() { update { it.copy(dataDamaged = true) }; p.edit().putBoolean("dataDamaged", true).commit() }
+
     /** Only choices that make sense on another phone. */
     fun export(): JSONObject = now.let { JSONObject().put("easy", it.easy).put("offsets", it.offsets.joinToString(",")).put("minuteOfDay", it.minuteOfDay).put("sizes", JSONObject(it.sizes).toString()) }
     fun import(o: JSONObject) = update { s ->

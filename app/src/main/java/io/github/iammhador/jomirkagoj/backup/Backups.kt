@@ -1,5 +1,6 @@
 package io.github.iammhador.jomirkagoj.backup
 
+import io.github.iammhador.jomirkagoj.domain.State
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -34,6 +35,7 @@ class Backups(private val app: App) {
     // Not in the cache: Android may empty that at any moment.
     private val restoreDir = File(app.noBackupFilesDir, "restore")
     private var unpacked = 0
+    private var used = false
 
     fun fileName(): String = "jomir-kagoj-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm", java.util.Locale.ROOT)) + ".jkbackup"
 
@@ -110,7 +112,7 @@ class Backups(private val app: App) {
 
     /** Reads and checks the whole file. Nothing on the phone changes yet. */
     @Synchronized fun open(uri: Uri, password: CharArray): BackupPreview {
-        restoreDir.deleteRecursively(); File(restoreDir, "files").mkdirs()
+        used = true; restoreDir.deleteRecursively(); File(restoreDir, "files").mkdirs()
         try {
             var data: JSONObject? = null
             val raw = app.contentResolver.openInputStream(uri) ?: throw IOException("cannot open")
@@ -173,16 +175,42 @@ class Backups(private val app: App) {
                     if (db.insert(table, SQLiteDatabase.CONFLICT_REPLACE, v) == -1L) throw IOException("row refused")
                 }
             }
+            if (!replace) joinDoubles(db)
         }
         app.db.invalidationTracker.refreshVersionsAsync()
         val now = app.db.dao().attachmentIds().toSet()
         (before - now).forEach(app.vault::delete)
         if (replace) d.optJSONObject("settings")?.let(app.settings::import)
-        app.settings.update { it.copy(onboarded = true, changedSinceBackup = !replace, dataDamaged = false) }
+        app.settings.update { it.copy(onboarded = true, changedSinceBackup = !replace, dataDamaged = false, lastBackup = if (replace) d.optLong("made") else it.lastBackup) }
         if (!replace) changed()
         discard()
     }
 
+    /** Two phones may each have started the same paper. The newest text stays, and what it lacks is filled in from the other one. */
+    private fun joinDoubles(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+        class Row(val id: String, val key: String, val state: String, val text: Map<String, String?>, val date: Long?, val details: JSONObject)
+        val rows = mutableListOf<Row>()
+        db.query("SELECT * FROM papers ORDER BY updatedAt DESC, id").use { c ->
+            val text = { k: String -> c.getString(c.getColumnIndexOrThrow(k)) }; val d = c.getColumnIndexOrThrow("date")
+            while (c.moveToNext()) rows += Row(text("id"), text("propertyId") + "/" + text("slot"), text("state"), listOf("name", "original", "notes", "term").associateWith(text),
+                if (c.isNull(d)) null else c.getLong(d), try { JSONObject(text("details")) } catch (e: org.json.JSONException) { JSONObject() })
+        }
+        for (same in rows.groupBy { it.key }.values) if (same.size > 1) {
+            val first = same[0]; val v = ContentValues()
+            for (k in first.text.keys) if (first.text[k].isNullOrBlank()) same.firstOrNull { !it.text[k].isNullOrBlank() }?.let { v.put(k, it.text[k]) }
+            // A note alone leaves the answer open. The other phone, with the photos, knows that the paper is there.
+            if ((first.state == State.NONE || first.state == State.UNSURE) && same.any { it.state == State.HAVE }) v.put("state", State.HAVE)
+            if (first.date == null) same.firstNotNullOfOrNull { it.date }?.let { v.put("date", it) }
+            val all = JSONObject(first.details.toString())
+            for (r in same) for (k in r.details.keys()) if (all.optString(k).isBlank()) all.put(k, r.details.get(k))
+            v.put("details", all.toString()); v.put("updatedAt", System.currentTimeMillis())
+            db.update("papers", SQLiteDatabase.CONFLICT_ABORT, v, "id = ?", arrayOf(first.id))
+            for (r in same.drop(1)) { db.execSQL("UPDATE attachments SET paperId = ? WHERE paperId = ?", arrayOf(first.id, r.id)); db.execSQL("DELETE FROM papers WHERE id = ?", arrayOf(r.id)) }
+        }
+    }
+
+    /** What a restore left behind when the app was closed before the person decided. */
+    @Synchronized fun discardOld() { if (!used) restoreDir.deleteRecursively() }
     @Synchronized fun discard() { restoreDir.deleteRecursively() }
 
     private fun dump(): JSONObject {
@@ -251,7 +279,8 @@ class Backups(private val app: App) {
         app.contentResolver.takePersistableUriPermission(folder, RW)
         secret.writeBytes(app.vault.seal(String(password).toByteArray()))
         app.settings.update { it.copy(autoFolder = folder.toString(), autoError = false) }
-        return runAuto()
+        // The folder stays chosen, so the pages must say that it does not work yet.
+        return try { runAuto() } catch (e: Exception) { app.settings.update { it.copy(autoError = true) }; throw e }
     }
 
     /** The number of photos that could not be read, or null when no backup was made.
@@ -290,6 +319,10 @@ class Backups(private val app: App) {
             saved(made.missing); return made.missing
         } finally { f.delete() }
     }
+
+    /** The folder may only have been away for a while, like a memory card. Tried again whenever the app opens. */
+    fun retryAuto() { val s = app.settings.now
+        if (s.autoError && s.autoFolder != null && !s.dataDamaged) WorkManager.getInstance(app).enqueueUniqueWork("auto-backup", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<AutoBackup>().build()) }
 
     fun changed() {
         app.settings.update { it.copy(changedSinceBackup = true) }

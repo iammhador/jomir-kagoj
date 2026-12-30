@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M3.2 86.6 Q3.2 63.4 22 63.4 Q40.8 63.4 40.8 86.6Z" fill="#9DB0A8"/>
+<circle cx="22" cy="49" r="13" fill="#A9683F"/>
+<path d="M9 47.6 A13 13 0 0 1 35 47.6 Q22 40.3 9 47.6Z" fill="#E8E8E8"/>
+<path d="M59.2 86.6 Q59.2 63.4 78 63.4 Q96.8 63.4 96.8 86.6Z" fill="#8A4FBF"/>
+<circle cx="78" cy="49" r="13" fill="#A9683F"/>
+<path d="M65 47.6 A13 13 0 0 1 91 47.6 Q78 40.3 65 47.6Z" fill="#2A1C16"/>
+<rect x="22" y="8" width="56" height="25" rx="6" fill="#2F7FD6"/>
+<text x="50" y="27" font-size="19" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">১২/৩</text>
+<path d="M42 62 H57 M51 54 L59 62 L51 70" fill="none" stroke="#8A4FBF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

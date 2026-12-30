@@ -21,12 +21,17 @@ import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.iammhador.jomirkagoj.R
 
+private val SHORT = setOf(R.string.photo_saved, R.string.saved_file, R.string.answer_first, R.string.need_name, R.string.need_title, R.string.need_date, R.string.export_done)
+
 @Composable
 fun AppRoot(vm: AppViewModel, unlock: () -> Unit) {
     val data by vm.data.collectAsStateWithLifecycle()
     val prefs by vm.prefs.collectAsStateWithLifecycle()
     val bars = remember { SnackbarHostState() }
-    vm.message?.let { m -> val t = stringResource(m); LaunchedEffect(m, t) { bars.showSnackbar(t); vm.message = null } }
+    vm.message?.let { m -> val t = stringResource(m)
+        // Good news passes by. A problem stays until it has been read.
+        if (m in SHORT) LaunchedEffect(m, t) { bars.showSnackbar(t, duration = SnackbarDuration.Long); vm.message = null }
+        else if (!vm.locked && !vm.busy) AlertDialog({ vm.message = null }, text = { Text(t, style = MaterialTheme.typography.bodyLarge) }, confirmButton = { TextButton({ vm.message = null }) { Text(stringResource(R.string.ok)) } }) }
     // Above the lock screen, so a half-filled form survives locking.
     val keep = rememberSaveableStateHolder()
     val seen = remember { mutableSetOf<String>() }
@@ -52,14 +57,14 @@ fun AppRoot(vm: AppViewModel, unlock: () -> Unit) {
                     else if (targetState in Go.TABS) fadeIn(tween(160)) togetherWith fadeOut(tween(120))
                     else (slideInVertically(tween(260)) { it / 12 } + fadeIn(tween(200))) togetherWith fadeOut(tween(140))
                 }, label = "place") { p -> keep.SaveableStateProvider(p) { Place(vm, p) } }
-                if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Ink.paper.copy(alpha = 0f), Ink.paper))))
+                if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(130.dp).background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Ink.paper.copy(alpha = 0f), 0.6f to Ink.paper, 1f to Ink.paper)))
                 // Opened from a notification above a half-filled form: the tabs would throw that form away.
                 if (place in Go.TABS && vm.stack.size > 2) MainButton(stringResource(R.string.back), Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp, 14.dp).widthIn(max = 520.dp), icon = R.drawable.ic_back) { vm.back() }
                 else if (place in Go.TABS && !(prefs.easy && place == Go.HOME)) BottomBar(vm, place, Modifier.align(Alignment.BottomCenter))
             }
         } }
         NoVoice(vm)
-        SnackbarHost(bars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp))
+        SnackbarHost(bars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = 92.dp)) { Snackbar(Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp), shape = RoundedCornerShape(20.dp), containerColor = Ink.text, contentColor = Color.White) { Text(it.visuals.message, style = MaterialTheme.typography.titleSmall) } }
         if (vm.busy) Box(Modifier.fillMaxSize().background(Color(0x66000000)).pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } }, Alignment.Center) {
             Panel(Modifier.padding(40.dp).widthIn(max = 360.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive }) { Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(); Spacer(Modifier.width(18.dp)); Text(stringResource(R.string.please_wait)) } }
         }
@@ -105,11 +110,11 @@ private fun BottomBar(vm: AppViewModel, place: String, modifier: Modifier) {
     Row(modifier.navigationBarsPadding().padding(16.dp, 10.dp).widthIn(max = 520.dp).fillMaxWidth().clip(RoundedCornerShape(36.dp)).background(Ink.text).padding(8.dp).semantics { isTraversalGroup = true }) {
         items.forEach { (go, icon, name) ->
             val on = go == place; val c = if (on) Ink.text else Color.White; val label = stringResource(name)
-            Column(Modifier.weight(1f).clip(RoundedCornerShape(28.dp)).background(if (on) Ink.sun else Color.Transparent).clickable(role = Role.Tab) { vm.tab(go) }
-                .semantics(mergeDescendants = true) { selected = on; if (large) contentDescription = label }.heightIn(min = 56.dp).padding(2.dp, 5.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-                Ic(icon, c, if (large) 34.dp else 24.dp)
-                // At very large text sizes four names cannot fit side by side: the pictures grow instead.
-                if (!large) Text(label, color = c, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            Column(Modifier.weight(if (go == Go.LEARN) 1.25f else 1f).clip(RoundedCornerShape(28.dp)).background(if (on) Ink.sun else Color.Transparent).clickable(role = Role.Tab) { vm.tab(go) }
+                .semantics(mergeDescendants = true) { selected = on }.heightIn(min = 56.dp).padding(2.dp, 5.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+                Ic(icon, c, if (large) 30.dp else 24.dp)
+                // At very large text sizes four names cannot fit side by side at full size.
+                Text(label, color = c, style = if (large) MaterialTheme.typography.labelMedium.copy(fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 15.dp.toSp() }, lineHeight = with(androidx.compose.ui.platform.LocalDensity.current) { 21.dp.toSp() }) else MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
             }
         }
     }

@@ -21,7 +21,8 @@
     <string name="please_wait">Please wait…</string>
     <string name="version">Version %1$s</string>
     <string name="tab_home">Home</string>
-    <string name="tab_papers">Papers</string>
+    <string name="tab_papers">Know papers</string>
+    <string name="count_papers">Papers</string>
     <string name="tab_reminders">Reminders</string>
     <string name="tab_family">Family</string>
     <string name="no_voice_title">No voice found</string>
@@ -36,7 +37,7 @@
     <string name="first_text">Keep the papers of your land, house, flat and shop in one place. See easily which paper is still to add. No paper leaves this phone unless you send it.</string>
     <string name="not_government">This is not a government app.</string>
     <string name="easy_mode">Easy mode</string>
-    <string name="easy_mode_text">The first screen shows only four big pictures</string>
+    <string name="easy_mode_text">The first screen shows four big pictures</string>
     <string name="start">Start</string>
     <string name="ask_notify">Next, your phone will ask about notifications. They are used to remind you of dates such as land tax.</string>
     <string name="have_backup">I have a backup</string>
@@ -344,7 +345,7 @@
     <string name="about_draft">The rules come from laws, government websites and news, with a source for each. No lawyer has checked them yet. Rules can change, so ask the office before you act. This app does not cover vested property, land acquired by the government, or waqf and debottar land.</string>
     <string name="about_ai">AI helped make the code, pictures and text of this app.</string>
     <string name="about_licence">It is free and open source (GPL-3.0).</string>
-    <string name="about_fonts">Fonts: Baloo Da 2 and Hind Siliguri (SIL Open Font License).</string>
+    <string name="about_fonts">Fonts: Baloo Da 2 and Noto Sans Bengali (SIL Open Font License).</string>
     <string name="error_save">Could not save. Please try again.</string>
     <string name="error_too_large">The file is too large</string>
     <string name="error_photo">Could not add the photo or file</string>
@@ -378,4 +379,21 @@
     <string name="done_early_text">The last day for this is %1$s. Is it really done already?</string>
     <string name="done_early_yes">Yes, it is done</string>
     <string name="date_passed_lawyer">This date has passed. Speak to a lawyer or the office soon.</string>
+    <string name="error_locked_pdf">This PDF cannot be opened. If it has a password, remove it and try again, or add photos instead.</string>
+    <string name="pdf_cut">One PDF is very long, so its last pages were left out</string>
+    <string name="pdf_pages_left">The first %1$s pages of this file are here. The last %2$s pages are not.</string>
+    <string name="leave_title">Go back without saving?</string>
+    <string name="leave_text">What you changed will be lost.</string>
+    <string name="leave_yes">Do not save</string>
+    <string name="answer_first">Please answer this question first</string>
+    <string name="need_name">Please write a name</string>
+    <string name="need_title">Please write what to remind you of</string>
+    <string name="need_date">Please choose a date</string>
+    <string name="backup_never">There is no backup yet. If you lose the phone, everything is lost.</string>
+    <string name="share_list">What will be sent: %1$s</string>
+    <string name="shown">Open</string>
+    <string name="hidden">Closed</string>
+    <string name="moved_to">%1$s is now number %2$s</string>
+    <string name="common_papers">Needed most</string>
+    <string name="all_papers">All papers</string>
 </resources>

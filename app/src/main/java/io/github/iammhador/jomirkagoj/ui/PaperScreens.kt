@@ -88,40 +88,52 @@ fun PaperScreen(vm: AppViewModel, property: String, slot: String) {
         }
         if (term != null) SoftButton(stringResource(R.string.learn_more), Modifier.fillMaxWidth(), R.drawable.ic_info) { vm.open(Go.term(term.id)) }
         if (note != null) Notice(note)
-        Head(stringResource(R.string.do_you_have))
-        Choices(State.ALL, state.takeIf { row != null }, { stringResource(stateNames.getValue(it)) }) { s -> edit { it.copy(state = s) } }
-        Head(stringResource(R.string.photos)); Quiet(stringResource(R.string.photos_text))
+        Head(stringResource(R.string.photos), detail = stringResource(R.string.photos_text))
         if (files.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) { files.forEachIndexed { i, a -> Thumb(vm, a, i + 1) } }
-        MainButton(stringResource(R.string.take_photo), icon = R.drawable.ic_camera, colour = Ink.red, onClick = camera)
+        MainButton(stringResource(R.string.take_photo), icon = R.drawable.ic_camera, onClick = camera)
         val more: @Composable (Modifier) -> Unit = { m ->
             SoftButton(stringResource(R.string.from_gallery), m, R.drawable.ic_photo) { try { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } catch (e: Exception) { vm.message = R.string.error_photo } }
             SoftButton(stringResource(R.string.add_pdf), m, R.drawable.ic_file) { try { pdf.launch(arrayOf("application/pdf", "image/*")) } catch (e: Exception) { vm.message = R.string.error_photo } }
         }
         if (bigText()) more(Modifier.fillMaxWidth()) else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { more(Modifier.weight(1f)) }
+        Head(stringResource(R.string.do_you_have))
+        Choices(State.ALL, state.takeIf { row != null }, { stringResource(stateNames.getValue(it)) }) { s -> edit { it.copy(state = s) } }
         Head(stringResource(R.string.original)); SavedField(row?.original.orEmpty(), stringResource(R.string.original_label), stringResource(R.string.original_hint), 200) { v, f -> edit(f) { it.copy(original = v) } }
-        val fields = (term?.fields.orEmpty() + if (own) listOf("year", "office") else emptyList()).filter { it in fieldNames }
-        if (fields.isNotEmpty()) { Head(stringResource(R.string.details)); Quiet(stringResource(R.string.details_text)) }
-        fields.forEach { f -> SavedField(row?.detail(f).orEmpty(), stringResource(fieldNames.getValue(f)), null, 120) { v, failed -> edit(failed) { it.withDetail(f, v) } } }
-        DateRow(stringResource(R.string.paper_date), row?.date, { edit { it.copy(date = null) } }) { v -> edit { it.copy(date = v) } }
-        SavedField(row?.notes.orEmpty(), stringResource(R.string.notes), null, 2000, 3) { v, f -> edit(f) { it.copy(notes = v) } }
-        Quiet(stringResource(R.string.saves_itself))
         val rules = vm.content.rulesFor(term?.id, p.kind, p.how, p.area)
         rules.forEach { r -> Link(R.drawable.ic_bell, r.name.say(say.lang), stringResource(R.string.set_reminder)) { vm.open(Go.newReminder(property, r.id)) } }
+        val fields = (term?.fields.orEmpty() + if (own) listOf("year", "office") else emptyList()).filter { it in fieldNames }
+        // A long list of boxes frightens people away, so it is folded until someone wants it or has used it.
+        var unfold by rememberSaveable { mutableStateOf(row != null && (row.date != null || fields.any { row.detail(it).isNotBlank() })) }
+        val detailsName = stringResource(R.string.details); val folded = stringResource(if (unfold) R.string.shown else R.string.hidden)
+        Panel(Modifier.semantics { stateDescription = folded }, onClick = { unfold = !unfold }) { Row(verticalAlignment = Alignment.CenterVertically) { Ic(R.drawable.ic_edit, Ink.dark, 30.dp); Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) { Text(detailsName, style = MaterialTheme.typography.titleMedium); Quiet(stringResource(R.string.details_text)) }; Box(Modifier.graphicsLayer { rotationZ = if (unfold) -90f else 90f }) { Ic(R.drawable.ic_next, Ink.quiet) } } }
+        if (unfold) {
+            val one: @Composable (String, Modifier) -> Unit = { f, m -> key(f) { SavedField(row?.detail(f).orEmpty(), stringResource(fieldNames.getValue(f)), null, 120, modifier = m) { v, failed -> edit(failed) { it.withDetail(f, v) } } } }
+            // Short numbers stand side by side.
+            val short = if (bigText()) emptyList() else fields.filter { it in SHORT }
+            short.chunked(2).forEach { two -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { two.forEach { one(it, Modifier.weight(1f)) }; if (two.size == 1) Spacer(Modifier.weight(1f)) } }
+            fields.filter { it !in short }.forEach { one(it, Modifier) }
+            DateRow(stringResource(R.string.paper_date), row?.date, { edit { it.copy(date = null) } }) { v -> edit { it.copy(date = v) } }
+        }
+        SavedField(row?.notes.orEmpty(), stringResource(R.string.notes), null, 2000, 3) { v, f -> edit(f) { it.copy(notes = v) } }
+        Quiet(stringResource(R.string.saves_itself))
         if (own) SoftButton(stringResource(R.string.rename), Modifier.fillMaxWidth(), R.drawable.ic_edit) { rename = true }
         if (row != null) TextButton({ remove = true }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Ic(R.drawable.ic_trash, Ink.redText); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.delete_paper), color = Ink.redText, style = MaterialTheme.typography.labelLarge) }
     }
 }
 
+private val SHORT = setOf("deedNo", "year", "jl", "dag", "khatianNo", "holdingNo")
+
 /** Saves by itself shortly after typing stops, and at once when the screen closes. Nothing is lost by pressing back. */
 @Composable
-private fun SavedField(value: String, label: String, hint: String?, max: Int, lines: Int = 1, onSave: (String, () -> Unit) -> Unit) {
+private fun SavedField(value: String, label: String, hint: String?, max: Int, lines: Int = 1, modifier: Modifier = Modifier, onSave: (String, () -> Unit) -> Unit) {
     var t by rememberSaveable { mutableStateOf(value) }; var sent by rememberSaveable { mutableStateOf(value) }
     val save by rememberUpdatedState(onSave)
     fun push() { if (t != sent) { val before = sent; sent = t; save(t.trim()) { sent = before } } }
     LaunchedEffect(t) { delay(600); push() }
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { push() }
     DisposableEffect(Unit) { onDispose { push() } }
-    Field(t, { t = it.take(max) }, label, hint = hint, lines = lines)
+    Field(t, { t = it.take(max) }, label, modifier, hint = hint, lines = lines)
 }
 
 object Pdf {
@@ -174,7 +186,7 @@ fun ShareScreen(vm: AppViewModel, id: String) {
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { to -> val from = saveIt; if (to != null) { if (from != null) vm.copyOut(from, to) else vm.dropEmpty(to) } }
     vm.toSave?.let { (whose, u) -> LaunchedEffect(u) { vm.toSave = null; if (whose != id) return@LaunchedEffect; saveIt = u; try { save.launch("jomir-kagoj.pdf") } catch (e: Exception) { vm.message = R.string.no_app } } }
     val chosen = slots.filter { it !in off }.toSet(); val title = stringResource(R.string.share_property)
-    if (sure) Confirm(stringResource(R.string.share_warn_title), stringResource(R.string.share_warn), stringResource(R.string.share_yes), { sure = false }, false) {
+    if (sure) Confirm(stringResource(R.string.share_warn_title), stringResource(R.string.share_warn) + "\n\n" + stringResource(R.string.share_list, (slots.filter { it in chosen }.map { x -> paperName(vm, x, d.rows(id, x), w.all.firstOrNull { it.key == x }) } + if (story) listOf(stringResource(R.string.story)) else emptyList()).joinToString(", ")), stringResource(R.string.share_yes), { sure = false }, false) {
         vm.makePdf(id, chosen, story, say.lang) { uri ->
             val i = Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = android.content.ClipData.newRawUri(null, uri) }
             vm.ready = Intent.createChooser(i, title)

@@ -17,11 +17,16 @@ import kotlinx.coroutines.flow.first
 import java.io.File
 import java.time.LocalDate
 
+class TooManyPagesException : Exception()
+
 /** One property as a neat A4 file: a list first, then every photo on its own page. */
 class PropertyPdf(private val app: App) {
     private val c = ContextCompat.getContextForLanguage(app)
-    private val bold = ResourcesCompat.getFont(app, R.font.baloo_bold); private val plain = ResourcesCompat.getFont(app, R.font.hind_regular)
+    private val bold = ResourcesCompat.getFont(app, R.font.baloo_bold); private val plain = ResourcesCompat.getFont(app, R.font.noto_regular)
     private val W = 595; private val H = 842; private val M = 42
+
+    /** True when a very long PDF was not put in whole. */
+    var cut = false; private set
 
     suspend fun make(id: String, slots: Set<String>, story: Boolean, lang: String): Uri {
         val dao = app.db.dao(); val say = Say(lang)
@@ -51,11 +56,14 @@ class PropertyPdf(private val app: App) {
             val all = order.flatMap { s -> d.files(d.rows(id, s)) }
             val count = all.sumOf { a -> if (a.mime == "application/pdf") app.vault.get(a.id)?.let { b -> Pdf.open(app, b) { r -> minOf(r.pageCount, MOST) } } ?: 1 else 1 }
             val room = if (android.os.Build.VERSION.SDK_INT >= 26) 160_000_000L else Runtime.getRuntime().maxMemory() / 3
-            val width = kotlin.math.sqrt(room / (count.coerceAtLeast(1) * 2.9)).toInt().coerceIn(420, 1300)
+            val width = kotlin.math.sqrt(room / (count.coerceAtLeast(1) * 2.9)).toInt().coerceAtMost(1300)
+            // Small print could not be read on the paper any more.
+            if (width < 600) throw TooManyPagesException()
             for (s in order) for (a in d.files(d.rows(id, s))) {
                 val b = app.vault.get(a.id)
                 if (b == null) { t.picture(name(s), null); continue }
-                if (a.mime == "application/pdf") Pdf.open(app, b) { r -> for (n in 0 until minOf(r.pageCount, MOST)) t.picture(name(s), light(Pdf.draw(r, n, width))) } ?: t.picture(name(s), null)
+                if (a.mime == "application/pdf") Pdf.open(app, b) { r -> for (n in 0 until minOf(r.pageCount, MOST)) t.picture(name(s), light(Pdf.draw(r, n, width)))
+                    if (r.pageCount > MOST) { cut = true; t.end(); t.write(name(s), 14f, bold); t.write(c.getString(R.string.pdf_pages_left, say.number(MOST), say.number(r.pageCount - MOST)), 13f); t.end() } } ?: t.picture(name(s), null)
                 else t.picture(name(s), Vault.decode(b, (width * 1.4f).toInt())?.let(::light))
             }
             t.end()

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect x="21" y="12" width="58" height="80" rx="6" fill="#00000022"/>
+<rect x="18" y="8" width="58" height="80" rx="6" fill="#FFFDF6" stroke="#C4D0C9" stroke-width="2"/>
+<rect x="31.4" y="22.2" width="31.2" height="22.8" rx="3" fill="#2F7FD6"/>
+<rect x="29" y="16.2" width="36" height="9" rx="2.4" fill="#6CC8EC"/>
+<rect x="43.4" y="16.2" width="7.2" height="28.8" rx="0" fill="#FFC22E"/>
+<path d="M47 16.2 C37.4 3 31.4 11.4 47 16.2 C56.6 3 62.6 11.4 47 16.2Z" fill="#FFC22E"/>
+<rect x="27" y="53" width="40" height="4" rx="2" fill="#B9C6C0"/>
+<path d="M28 76 q4 -9 8 0 t8 -2" fill="none" stroke="#2F7FD6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="66" width="48" height="26" rx="7" fill="#17302A"/>
+<text x="72" y="84.9" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">দান</text>
+</svg>

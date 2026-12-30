@@ -45,4 +45,20 @@ class ContentTest {
         val r = LandUnit.toShotok("2", "kani", mapOf("kani" to "৪০"))!!; assertTrue(r.local); assertEquals("80", r.shotok.stripTrailingZeros().toPlainString())
         assertNull(LandUnit.toShotok("১২ শতক", "katha", emptyMap()))
     }
+
+    private val fonts = java.io.File("src/main/res/font").listFiles()!!.filter { it.extension == "ttf" }.associate { it.name to java.awt.Font.createFont(java.awt.Font.TRUETYPE_FONT, it).deriveFont(1000f) }
+
+    @Test fun everyLetterIsInEveryFont() {
+        val text = java.io.File("../tools/strings.txt").readText() + java.io.File("src/main/assets/content").listFiles()!!.joinToString("") { it.readText() } + "০১২৩৪৫৬৭৮৯৳।"
+        val signs = text.toSet().filter { it.code > 32 && !it.isSurrogate() }
+        assertTrue(fonts.size >= 4)
+        for ((name, f) in fonts) assertEquals(name, emptyList<Char>(), signs.filterNot(f::canDisplay))
+    }
+
+    /** An earlier font drew ১ much smaller than the other numbers, so "১১ জানুয়ারি" looked broken. ০ and ৩ are low letters in Bangla. */
+    @Test fun numbersAreEquallyTall() {
+        val c = java.awt.font.FontRenderContext(null, true, true)
+        for ((name, f) in fonts) { fun tall(d: Char) = f.createGlyphVector(c, d.toString()).visualBounds.height
+            for (d in "১২৫৬৭৮৯") assertTrue("$name: $d", tall(d) >= 0.9 * tall('৪')); for (d in "০৩") assertTrue("$name: $d", tall(d) >= 0.7 * tall('৪')) }
+    }
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M20 20 Q36 6 56 14 Q82 10 90 34 Q98 58 84 76 Q66 94 42 88 Q14 88 9 62 Q4 36 20 20Z" fill="#A9D98F" stroke="#0E5A3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 14 Q46 34 58 48 Q70 64 54 88" fill="none" stroke="#2F9FD0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="32" width="64" height="38" rx="8" fill="#17302A"/>
+<rect x="22" y="36" width="56" height="30" rx="5" fill="#FFFDF6"/>
+<text x="50" y="61" font-size="32" font-weight="800" text-anchor="middle" fill="#17302A" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">১২</text>
+</svg>

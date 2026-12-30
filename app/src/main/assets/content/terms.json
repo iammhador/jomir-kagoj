@@ -67,15 +67,15 @@
     },
     {
       "id": "saledeed",
-      "pic": "deed",
+      "pic": "saledeed",
       "colour": "red",
       "name": {
         "bn": "সাফ কবলা (বিক্রির দলিল)",
         "en": "Sale deed (saf kabala)"
       },
       "see": {
-        "bn": "লাল সিল আর সই",
-        "en": "Red seal and signature"
+        "bn": "দলিলে টাকা আর জমি",
+        "en": "Deed with coin and land"
       },
       "search": [
         "saf kabala",
@@ -215,15 +215,15 @@
     },
     {
       "id": "heba",
-      "pic": "gift",
+      "pic": "heba",
       "colour": "red",
       "name": {
         "bn": "হেবা",
         "en": "Heba (Muslim gift)"
       },
       "see": {
-        "bn": "উপহারের বাক্স",
-        "en": "Gift box"
+        "bn": "হাতের উপর উপহারের বাক্স",
+        "en": "Gift box on a hand"
       },
       "search": [
         "heba",
@@ -264,15 +264,15 @@
     },
     {
       "id": "hebadeclaration",
-      "pic": "gift",
+      "pic": "hebadeclaration",
       "colour": "red",
       "name": {
         "bn": "হেবার ঘোষণাপত্র",
         "en": "Heba declaration"
       },
       "see": {
-        "bn": "উপহারের বাক্স",
-        "en": "Gift box"
+        "bn": "লাল বাক্স, লেখা হেবা",
+        "en": "Red box, marked heba"
       },
       "search": [
         "heba ghoshona",
@@ -332,15 +332,15 @@
     },
     {
       "id": "giftdeclaration",
-      "pic": "gift",
+      "pic": "giftdeclaration",
       "colour": "red",
       "name": {
         "bn": "দানের ঘোষণাপত্র",
         "en": "Gift declaration"
       },
       "see": {
-        "bn": "উপহারের বাক্স",
-        "en": "Gift box"
+        "bn": "নীল বাক্স, লেখা দান",
+        "en": "Blue box, marked gift"
       },
       "search": [
         "daner ghoshona",
@@ -398,15 +398,15 @@
     },
     {
       "id": "giftdeed",
-      "pic": "gift",
+      "pic": "giftdeed",
       "colour": "red",
       "name": {
         "bn": "দানপত্র",
         "en": "Gift deed"
       },
       "see": {
-        "bn": "উপহারের বাক্স",
-        "en": "Gift box"
+        "bn": "লাল দলিলে উপহারের বাক্স",
+        "en": "Red-topped deed with gift box"
       },
       "search": [
         "danpatra",
@@ -467,15 +467,15 @@
     },
     {
       "id": "hebabilewaz",
-      "pic": "gift",
+      "pic": "hebabilewaz",
       "colour": "red",
       "name": {
         "bn": "হেবা-বিল-এওয়াজ",
         "en": "Heba-bil-ewaz"
       },
       "see": {
-        "bn": "উপহারের বাক্স",
-        "en": "Gift box"
+        "bn": "উপহার আর টাকার বদল",
+        "en": "Gift and coin swapping"
       },
       "search": [
         "heba bil ewaz",
@@ -600,15 +600,15 @@
     },
     {
       "id": "partition",
-      "pic": "share",
+      "pic": "partition",
       "colour": "green",
       "name": {
         "bn": "বণ্টননামা",
         "en": "Partition deed"
       },
       "see": {
-        "bn": "ভাগ করা জমি",
-        "en": "Land cut into shares"
+        "bn": "আলাদা করা চার টুকরা জমি",
+        "en": "Four separate pieces of land"
       },
       "search": [
         "bontonnama",
@@ -797,15 +797,15 @@
     },
     {
       "id": "correctiondeed",
-      "pic": "deed",
+      "pic": "correctiondeed",
       "colour": "red",
       "name": {
         "bn": "ভ্রম সংশোধন দলিল",
         "en": "Correction deed"
       },
       "see": {
-        "bn": "লাল সিল আর সই",
-        "en": "Red seal and signature"
+        "bn": "লাল দাগ আর পেনসিল",
+        "en": "Red line and a pencil"
       },
       "search": [
         "bhrom songshodhon",
@@ -860,15 +860,15 @@
     },
     {
       "id": "certcopy",
-      "pic": "deed",
+      "pic": "certcopy",
       "colour": "red",
       "name": {
         "bn": "সত্যায়িত কপি (নকল)",
         "en": "Certified copy"
       },
       "see": {
-        "bn": "লাল সিল আর সই",
-        "en": "Red seal and signature"
+        "bn": "দুটি কাগজ, লেখা নকল",
+        "en": "Two sheets marked copy"
       },
       "search": [
         "nokol",
@@ -995,15 +995,15 @@
     },
     {
       "id": "cskhatian",
-      "pic": "khatian",
+      "pic": "cskhatian",
       "colour": "blue",
       "name": {
         "bn": "সিএস খতিয়ান",
         "en": "CS khatian"
       },
       "see": {
-        "bn": "নাম লেখা সরকারি খাতা",
-        "en": "Blue record book with a name"
+        "bn": "বাদামি খতিয়ান, লেখা সিএস",
+        "en": "Brown record sheet marked CS"
       },
       "search": [
         "cs",
@@ -1058,15 +1058,15 @@
     },
     {
       "id": "sakhatian",
-      "pic": "khatian",
+      "pic": "sakhatian",
       "colour": "blue",
       "name": {
         "bn": "এসএ খতিয়ান",
         "en": "SA khatian"
       },
       "see": {
-        "bn": "নাম লেখা সরকারি খাতা",
-        "en": "Blue record book with a name"
+        "bn": "সবুজ খতিয়ান, লেখা এসএ",
+        "en": "Green record sheet marked SA"
       },
       "search": [
         "sa",
@@ -1120,15 +1120,15 @@
     },
     {
       "id": "rskhatian",
-      "pic": "khatian",
+      "pic": "rskhatian",
       "colour": "blue",
       "name": {
         "bn": "আরএস খতিয়ান",
         "en": "RS khatian"
       },
       "see": {
-        "bn": "নাম লেখা সরকারি খাতা",
-        "en": "Blue record book with a name"
+        "bn": "লাল খতিয়ান, লেখা আরএস",
+        "en": "Red record sheet marked RS"
       },
       "search": [
         "rs",
@@ -1183,15 +1183,15 @@
     },
     {
       "id": "bskhatian",
-      "pic": "khatian",
+      "pic": "bskhatian",
       "colour": "blue",
       "name": {
         "bn": "বিএস বা বিআরএস খতিয়ান",
         "en": "BS or BRS khatian"
       },
       "see": {
-        "bn": "নাম লেখা সরকারি খাতা",
-        "en": "Blue record book with a name"
+        "bn": "বেগুনি খতিয়ান, লেখা বিএস",
+        "en": "Purple record sheet marked BS"
       },
       "search": [
         "bs",
@@ -1247,15 +1247,15 @@
     },
     {
       "id": "citykhatian",
-      "pic": "khatian",
+      "pic": "citykhatian",
       "colour": "blue",
       "name": {
         "bn": "সিটি জরিপ খতিয়ান",
         "en": "City survey khatian"
       },
       "see": {
-        "bn": "নাম লেখা সরকারি খাতা",
-        "en": "Blue record book with a name"
+        "bn": "কালো খতিয়ান, উঁচু দালান",
+        "en": "Black record sheet with towers"
       },
       "search": [
         "city jorip",
@@ -1311,15 +1311,15 @@
     },
     {
       "id": "diara",
-      "pic": "survey",
+      "pic": "diara",
       "colour": "blue",
       "name": {
         "bn": "দিয়ারা জরিপ",
         "en": "Diara survey"
       },
       "see": {
-        "bn": "জমির জরিপ",
-        "en": "Land survey"
+        "bn": "নদীর চরে লাল-সাদা খুঁটি",
+        "en": "Red-white pole on a sandbank"
       },
       "search": [
         "diara",
@@ -1358,15 +1358,15 @@
     },
     {
       "id": "bds",
-      "pic": "survey",
+      "pic": "bds",
       "colour": "blue",
       "name": {
         "bn": "বিডিএস (ডিজিটাল জরিপ)",
         "en": "BDS (digital survey)"
       },
       "see": {
-        "bn": "জমির জরিপ",
-        "en": "Land survey"
+        "bn": "ট্যাবলেটে নকশা আর ড্রোন",
+        "en": "Map tablet and a drone"
       },
       "search": [
         "bds",
@@ -1415,15 +1415,15 @@
     },
     {
       "id": "draftkhatian",
-      "pic": "survey",
+      "pic": "draftkhatian",
       "colour": "blue",
       "name": {
         "bn": "মাঠ পর্চা ও ডিপি খতিয়ান",
         "en": "Field porcha and DP khatian"
       },
       "see": {
-        "bn": "জমির জরিপ",
-        "en": "Land survey"
+        "bn": "মাঠে ক্লিপবোর্ড আর পেনসিল",
+        "en": "Clipboard and pencil on grass"
       },
       "search": [
         "math porcha",
@@ -1538,15 +1538,15 @@
     },
     {
       "id": "namjarikhatian",
-      "pic": "namjari",
+      "pic": "namjarikhatian",
       "colour": "purple",
       "name": {
         "bn": "নামজারি খতিয়ান",
         "en": "Namjari khatian"
       },
       "see": {
-        "bn": "পুরোনো নাম থেকে নতুন নাম",
-        "en": "Old name to new name"
+        "bn": "নীল খতিয়ানে বেগুনি তীর",
+        "en": "Blue record sheet, purple arrow"
       },
       "search": [
         "namjari khatian",
@@ -1668,15 +1668,15 @@
     },
     {
       "id": "landtax",
-      "pic": "dakhila",
+      "pic": "landtax",
       "colour": "green",
       "name": {
         "bn": "ভূমি উন্নয়ন কর (খাজনা)",
         "en": "Land development tax (khajna)"
       },
       "see": {
-        "bn": "টাকার রসিদ আর টিক",
-        "en": "Money receipt with a tick"
+        "bn": "জমি আর টাকা",
+        "en": "Land and a coin"
       },
       "search": [
         "khajna",
@@ -1777,15 +1777,15 @@
     },
     {
       "id": "waiverreceipt",
-      "pic": "dakhila",
+      "pic": "waiverreceipt",
       "colour": "green",
       "name": {
         "bn": "মওকুফ দাখিলা",
         "en": "Waiver receipt"
       },
       "see": {
-        "bn": "টাকার রসিদ আর টিক",
-        "en": "Money receipt with a tick"
+        "bn": "রসিদে বড় শূন্য",
+        "en": "Receipt with a big zero"
       },
       "search": [
         "mowkuf dakhila",
@@ -1871,15 +1871,15 @@
     },
     {
       "id": "jl",
-      "pic": "mouza",
+      "pic": "jl",
       "colour": "yellow",
       "name": {
         "bn": "জেএল নম্বর",
         "en": "JL number"
       },
       "see": {
-        "bn": "মৌজা এলাকা",
-        "en": "Mouza area"
+        "bn": "এলাকার উপর বড় নম্বর",
+        "en": "Area with a big number"
       },
       "search": [
         "jl",
@@ -1910,15 +1910,15 @@
     },
     {
       "id": "dag",
-      "pic": "map",
+      "pic": "dag",
       "colour": "yellow",
       "name": {
         "bn": "দাগ নম্বর",
         "en": "Plot number (dag)"
       },
       "see": {
-        "bn": "দাগ আঁকা ভাঁজ করা নকশা",
-        "en": "Folded map with a pin"
+        "bn": "নম্বর লেখা হলুদ জমি",
+        "en": "Yellow plot with a number"
       },
       "search": [
         "dag",
@@ -2075,15 +2075,15 @@
     },
     {
       "id": "successioncert",
-      "pic": "court",
+      "pic": "successioncert",
       "colour": "purple",
       "name": {
         "bn": "উত্তরাধিকার সনদ",
         "en": "Succession certificate"
       },
       "see": {
-        "bn": "আদালতের কাগজ",
-        "en": "Court paper"
+        "bn": "দাঁড়িপাল্লার নিচে তিনজন মানুষ",
+        "en": "Scales above three people"
       },
       "search": [
         "uttoradhikar sonod",
@@ -2173,15 +2173,15 @@
     },
     {
       "id": "sharelist",
-      "pic": "share",
+      "pic": "sharelist",
       "colour": "green",
       "name": {
         "bn": "অংশের লিখিত তালিকা",
         "en": "Written list of shares"
       },
       "see": {
-        "bn": "ভাগ করা জমি",
-        "en": "Land cut into shares"
+        "bn": "তিনজন মানুষ, ছোট-বড় দাগ",
+        "en": "Three people with different bars"
       },
       "search": [
         "ongsher talika",
@@ -2273,15 +2273,15 @@
     },
     {
       "id": "preemption",
-      "pic": "court",
+      "pic": "preemption",
       "colour": "purple",
       "name": {
         "bn": "অগ্রক্রয়",
         "en": "Pre-emption"
       },
       "see": {
-        "bn": "আদালতের কাগজ",
-        "en": "Court paper"
+        "bn": "পাশের জমির উপর হাত",
+        "en": "Hand on the neighbouring plot"
       },
       "search": [
         "ogrokroy",
@@ -2316,15 +2316,15 @@
     },
     {
       "id": "courtdecree",
-      "pic": "court",
+      "pic": "courtdecree",
       "colour": "purple",
       "name": {
         "bn": "আদালতের রায় ও ডিক্রি",
         "en": "Court judgment and decree"
       },
       "see": {
-        "bn": "আদালতের কাগজ",
-        "en": "Court paper"
+        "bn": "কাগজের উপর কাঠের হাতুড়ি",
+        "en": "Wooden gavel on a paper"
       },
       "search": [
         "ray",
@@ -2477,15 +2477,15 @@
     },
     {
       "id": "kabuliyat",
-      "pic": "settlement",
+      "pic": "kabuliyat",
       "colour": "green",
       "name": {
         "bn": "কবুলিয়ত",
         "en": "Kabuliyat"
       },
       "see": {
-        "bn": "সরকারি জমির কাগজ",
-        "en": "Government land paper"
+        "bn": "কাগজে আঙুলের ছাপ",
+        "en": "Thumbprint on a paper"
       },
       "search": [
         "kobuliyat",
@@ -2535,15 +2535,15 @@
     },
     {
       "id": "possession",
-      "pic": "possession",
+      "pic": "shoppossession",
       "colour": "yellow",
       "name": {
         "bn": "পজেশন",
         "en": "Possession (shop)"
       },
       "see": {
-        "bn": "দোকান ব্যবহারের কাগজ",
-        "en": "Paper about using a shop"
+        "bn": "দোকানের শাটার আর চাবি",
+        "en": "Shop shutter and key"
       },
       "search": [
         "possession",
@@ -2582,15 +2582,15 @@
     },
     {
       "id": "marketagreement",
-      "pic": "possession",
+      "pic": "marketagreement",
       "colour": "yellow",
       "name": {
         "bn": "পজেশন বা মার্কেটের চুক্তিপত্র",
         "en": "Possession or market agreement"
       },
       "see": {
-        "bn": "দোকান ব্যবহারের কাগজ",
-        "en": "Paper about using a shop"
+        "bn": "সই করা কাগজে দোকান",
+        "en": "Shop on a signed paper"
       },
       "search": [
         "possession agreement",
@@ -2643,15 +2643,15 @@
     },
     {
       "id": "salami",
-      "pic": "advance",
+      "pic": "salami",
       "colour": "yellow",
       "name": {
         "bn": "সালামি",
         "en": "Salami (premium)"
       },
       "see": {
-        "bn": "আগাম টাকার রসিদ",
-        "en": "Advance money receipt"
+        "bn": "দোকানে হাতে হাতে টাকা",
+        "en": "Cash passing over shop counter"
       },
       "search": [
         "salami",
@@ -2693,15 +2693,15 @@
     },
     {
       "id": "advance",
-      "pic": "advance",
+      "pic": "advancereceipt",
       "colour": "yellow",
       "name": {
         "bn": "অগ্রিমের রসিদ",
         "en": "Advance receipt"
       },
       "see": {
-        "bn": "আগাম টাকার রসিদ",
-        "en": "Advance money receipt"
+        "bn": "রসিদে আটকানো টাকা",
+        "en": "Cash clipped to a receipt"
       },
       "search": [
         "ogrim",
@@ -2804,15 +2804,15 @@
     },
     {
       "id": "shortrentagreement",
-      "pic": "rent",
+      "pic": "shortrentagreement",
       "colour": "blue",
       "name": {
         "bn": "কম মেয়াদের লিখিত ভাড়ার চুক্তি",
         "en": "Written agreement for a shorter rent term"
       },
       "see": {
-        "bn": "চাবি আর কাগজ",
-        "en": "Paper and key"
+        "bn": "চাবি, কাগজ আর ক্যালেন্ডার",
+        "en": "Paper, key and calendar"
       },
       "search": [
         "short rent agreement",
@@ -3085,15 +3085,15 @@
     },
     {
       "id": "titlecopy",
-      "pic": "deed",
+      "pic": "titlecopy",
       "colour": "red",
       "name": {
         "bn": "মালিকের দলিলের কপি",
         "en": "Copy of the owner's title papers"
       },
       "see": {
-        "bn": "লাল সিল আর সই",
-        "en": "Red seal and signature"
+        "bn": "মানুষের ছবি আর চাবি",
+        "en": "Paper with person and key"
       },
       "search": [
         "malik er dolil copy",
@@ -3146,15 +3146,15 @@
     },
     {
       "id": "transferconsent",
-      "pic": "possession",
+      "pic": "transferconsent",
       "colour": "yellow",
       "name": {
         "bn": "হস্তান্তরের সম্মতিপত্র",
         "en": "Transfer consent"
       },
       "see": {
-        "bn": "দোকান ব্যবহারের কাগজ",
-        "en": "Paper about using a shop"
+        "bn": "এক হাত থেকে অন্য হাতে চাবি",
+        "en": "Key passing between hands"
       },
       "search": [
         "hostantor sommoti",
@@ -3296,15 +3296,15 @@
     },
     {
       "id": "holdingtax",
-      "pic": "holding",
+      "pic": "holdingtax",
       "colour": "yellow",
       "name": {
         "bn": "হোল্ডিং ট্যাক্স",
         "en": "Holding tax"
       },
       "see": {
-        "bn": "নম্বর লেখা বাড়ি",
-        "en": "House with a number"
+        "bn": "বাড়ি আর টাকা",
+        "en": "House and a coin"
       },
       "search": [
         "holding tax",
@@ -3361,15 +3361,15 @@
     },
     {
       "id": "holdingnamjari",
-      "pic": "holding",
+      "pic": "holdingnamjari",
       "colour": "yellow",
       "name": {
         "bn": "হোল্ডিং নামজারি",
         "en": "Holding namjari"
       },
       "see": {
-        "bn": "নম্বর লেখা বাড়ি",
-        "en": "House with a number"
+        "bn": "দুজন মানুষ, উপরে বাড়ির নম্বর",
+        "en": "Two people and house number"
       },
       "search": [
         "holding namjari",
@@ -3630,15 +3630,15 @@
     },
     {
       "id": "associationreceipts",
-      "pic": "receipts",
+      "pic": "associationreceipts",
       "colour": "green",
       "name": {
         "bn": "মালিক সমিতির রসিদ",
         "en": "Owners' association receipts"
       },
       "see": {
-        "bn": "এক গোছা রসিদ",
-        "en": "A bundle of receipts"
+        "bn": "রসিদ আর ফ্ল্যাট বাড়ি",
+        "en": "Receipt and a flat building"
       },
       "search": [
         "somiti roshid",
@@ -3733,15 +3733,15 @@
     },
     {
       "id": "undivided",
-      "pic": "share",
+      "pic": "undivided",
       "colour": "green",
       "name": {
         "bn": "জমির অবিভক্ত অংশ",
         "en": "Undivided land share"
       },
       "see": {
-        "bn": "ভাগ করা জমি",
-        "en": "Land cut into shares"
+        "bn": "এক জমিতে তিনজন মানুষ",
+        "en": "Three people on one plot"
       },
       "search": [
         "obivokto ongsho",

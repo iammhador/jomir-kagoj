@@ -18,14 +18,18 @@ object Ink {
     val paper = Color(0xFFF3FAF1); val card = Color.White; val soft = Color(0xFFE3F3DE); val text = Color(0xFF17302A); val quiet = Color(0xFF4B625A)
     val green = Color(0xFF1E8A54); val dark = Color(0xFF0E5A3C); val sun = Color(0xFFFFC22E); val red = Color(0xFFB93517); val redText = Color(0xFFA02C10)
     val sky = Color(0xFFBFE8F7); val blue = Color(0xFF1F5FA8); val line = Color(0xFFC4D6C9)
+    /** The edge of something to tap: 3 to 1 against white and paper. */
+    val edge = Color(0xFF7F978B)
+    /** Softer than the main button, but not as pale as a notice. */
+    val button = Color(0xFFCFEBC8); val buttonEdge = Color(0xFF9CC79A)
     fun soft(name: String?) = when (name) { "red" -> Color(0xFFFFD9CC); "blue" -> Color(0xFFCFE4FB); "purple" -> Color(0xFFE4D6F3); "yellow" -> Color(0xFFFFE7A6); else -> Color(0xFFD3F0CC) }
     /** Deep enough for white text. */
     fun deep(name: String?) = when (name) { "red" -> Color(0xFFA9341A); "blue" -> blue; "purple" -> Color(0xFF6B3A9A); "yellow" -> Color(0xFF80540A); else -> dark }
-    fun kind(k: String) = when (k) { "house" -> Color(0xFFFFD9CC); "dokan" -> Color(0xFFFFE7A6); "flat" -> Color(0xFFE4D6F3); else -> sky }
+    fun kind(k: String) = when (k) { "house" -> Color(0xFFFFE6D2); "dokan" -> Color(0xFFD5EEE8); "flat" -> Color(0xFFE4D6F3); else -> sky }
 }
 
 val Baloo = FontFamily(Font(R.font.baloo_bold, FontWeight.Bold), Font(R.font.baloo_extrabold, FontWeight.ExtraBold))
-val Hind = FontFamily(Font(R.font.hind_regular, FontWeight.Normal), Font(R.font.hind_semibold, FontWeight.SemiBold), Font(R.font.hind_bold, FontWeight.Bold))
+val Body = FontFamily(Font(R.font.noto_regular, FontWeight.Normal), Font(R.font.noto_semibold, FontWeight.SemiBold), Font(R.font.noto_bold, FontWeight.Bold))
 
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
@@ -39,13 +43,13 @@ fun AppTheme(content: @Composable () -> Unit) {
     // Bangla vowel signs reach far above and below the letters, so lines are kept loose.
     fun t(family: FontFamily, w: FontWeight, size: Int, line: Int) = TextStyle(fontFamily = family, fontWeight = w, fontSize = size.sp, lineHeight = line.sp,
         platformStyle = PlatformTextStyle(includeFontPadding = false), lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
-    fun big(size: Int, line: Int, w: FontWeight = FontWeight.ExtraBold) = t(Baloo, w, size, line)
+    fun big(size: Int, line: Int, w: FontWeight = FontWeight.ExtraBold) = t(Baloo, w, size, line).copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
     MaterialTheme(colours, typography = Typography(
         displayLarge = big(46, 58), displayMedium = big(40, 50), displaySmall = big(34, 44), headlineLarge = big(30, 40), headlineMedium = big(27, 36), headlineSmall = big(23, 31),
         titleLarge = big(21, 29), titleMedium = big(19, 26, FontWeight.Bold), titleSmall = big(17, 24, FontWeight.Bold),
-        bodyLarge = t(Hind, FontWeight.Normal, 18, 28), bodyMedium = t(Hind, FontWeight.Normal, 16, 24), bodySmall = t(Hind, FontWeight.Normal, 15, 22),
-        labelLarge = t(Baloo, FontWeight.Bold, 17, 24), labelMedium = t(Hind, FontWeight.SemiBold, 14, 20), labelSmall = t(Hind, FontWeight.SemiBold, 13, 18),
-    ), content = content)
+        bodyLarge = t(Body, FontWeight.Normal, 18, 28), bodyMedium = t(Body, FontWeight.Normal, 16, 24), bodySmall = t(Body, FontWeight.Normal, 15, 22),
+        labelLarge = t(Baloo, FontWeight.Bold, 17, 24), labelMedium = t(Body, FontWeight.SemiBold, 14, 20), labelSmall = t(Body, FontWeight.SemiBold, 13, 18),
+    )) { CompositionLocalProvider(LocalContentColor provides Ink.text, content = content) }
 }
 
 /** Follows the phone's "remove animations" setting. */
@@ -55,6 +59,7 @@ fun rememberMoving(): Boolean {
     return remember { Settings.Global.getFloat(c.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) } > 0f
 }
 
+private var dark = 0
 /** Light icons in the status bar while something dark is behind them. */
 @Composable
 fun DarkBars() {
@@ -62,8 +67,9 @@ fun DarkBars() {
     DisposableEffect(Unit) {
         val w = (view.context as? android.app.Activity)?.window ?: return@DisposableEffect onDispose { }
         val bars = androidx.core.view.WindowCompat.getInsetsController(w, view)
-        bars.isAppearanceLightStatusBars = false
-        onDispose { bars.isAppearanceLightStatusBars = true }
+        // Counted, because the next dark page appears before the last one is gone.
+        dark++; bars.isAppearanceLightStatusBars = false
+        onDispose { if (--dark == 0) bars.isAppearanceLightStatusBars = true }
     }
 }
 
@@ -78,13 +84,21 @@ private val pics = mapOf(
     "allot" to R.drawable.pic_allot, "dcr" to R.drawable.pic_dcr, "death" to R.drawable.pic_death, "bill" to R.drawable.pic_bill, "settlement" to R.drawable.pic_settlement, "possession" to R.drawable.pic_possession,
     "court" to R.drawable.pic_court, "receipts" to R.drawable.pic_receipts, "measure" to R.drawable.pic_measure, "survey" to R.drawable.pic_survey, "khas" to R.drawable.pic_khas, "fire" to R.drawable.pic_fire,
     "mouza" to R.drawable.pic_mouza, "idcard" to R.drawable.pic_idcard, "camera" to R.drawable.pic_camera, "family" to R.drawable.pic_family, "sign" to R.drawable.pic_sign,
-    "house" to R.drawable.pic_house, "shop" to R.drawable.pic_shop, "land" to R.drawable.pic_land)
+    "house" to R.drawable.pic_house, "shop" to R.drawable.pic_shop, "land" to R.drawable.pic_land,
+    "cskhatian" to R.drawable.pic_cskhatian, "sakhatian" to R.drawable.pic_sakhatian, "rskhatian" to R.drawable.pic_rskhatian, "bskhatian" to R.drawable.pic_bskhatian, "citykhatian" to R.drawable.pic_citykhatian,
+    "saledeed" to R.drawable.pic_saledeed, "correctiondeed" to R.drawable.pic_correctiondeed, "certcopy" to R.drawable.pic_certcopy, "titlecopy" to R.drawable.pic_titlecopy, "heba" to R.drawable.pic_heba,
+    "hebadeclaration" to R.drawable.pic_hebadeclaration, "giftdeclaration" to R.drawable.pic_giftdeclaration, "giftdeed" to R.drawable.pic_giftdeed, "hebabilewaz" to R.drawable.pic_hebabilewaz, "partition" to R.drawable.pic_partition,
+    "undivided" to R.drawable.pic_undivided, "sharelist" to R.drawable.pic_sharelist, "diara" to R.drawable.pic_diara, "bds" to R.drawable.pic_bds, "draftkhatian" to R.drawable.pic_draftkhatian,
+    "landtax" to R.drawable.pic_landtax, "waiverreceipt" to R.drawable.pic_waiverreceipt, "successioncert" to R.drawable.pic_successioncert, "preemption" to R.drawable.pic_preemption, "courtdecree" to R.drawable.pic_courtdecree,
+    "shoppossession" to R.drawable.pic_shoppossession, "marketagreement" to R.drawable.pic_marketagreement, "transferconsent" to R.drawable.pic_transferconsent, "holdingtax" to R.drawable.pic_holdingtax, "holdingnamjari" to R.drawable.pic_holdingnamjari,
+    "namjarikhatian" to R.drawable.pic_namjarikhatian, "jl" to R.drawable.pic_jl, "dag" to R.drawable.pic_dag, "kabuliyat" to R.drawable.pic_kabuliyat, "salami" to R.drawable.pic_salami,
+    "advancereceipt" to R.drawable.pic_advancereceipt, "shortrentagreement" to R.drawable.pic_shortrentagreement, "associationreceipts" to R.drawable.pic_associationreceipts, "restore" to R.drawable.pic_restore, "noreminder" to R.drawable.pic_noreminder)
 fun picture(id: String?) = pics[id] ?: R.drawable.pic_unknown
 fun world(kind: String) = when (kind) { "house" -> R.drawable.world_house; "flat" -> R.drawable.world_flat; "dokan" -> R.drawable.world_shop; else -> R.drawable.world_land }
 val kindNames = mapOf("land" to R.string.kind_land, "house" to R.string.kind_house, "flat" to R.string.kind_flat, "dokan" to R.string.kind_dokan)
 val howNames = mapOf("bought" to R.string.how_bought, "inherited" to R.string.how_inherited, "gift" to R.string.how_gift, "exchange" to R.string.how_exchange, "govt" to R.string.how_govt, "unknown" to R.string.how_unknown,
     "owned" to R.string.how_owned, "rented" to R.string.how_rented, "possession" to R.string.how_possession, "public" to R.string.how_public)
-val howPics = mapOf("bought" to "buy", "inherited" to "heir", "gift" to "gift", "exchange" to "exchange", "govt" to "govt", "owned" to "deed", "rented" to "rent", "possession" to "possession", "public" to "allot")
+val howPics = mapOf("bought" to "buy", "inherited" to "heir", "gift" to "gift", "exchange" to "exchange", "govt" to "govt", "owned" to "deed", "rented" to "rent", "possession" to "shoppossession", "public" to "allot")
 /** The middle of the sentence "এই জমি আমি … পেয়েছি". */
 val howWords = mapOf("bought" to R.string.say_bought, "inherited" to R.string.say_inherited, "gift" to R.string.say_gift, "exchange" to R.string.say_exchange, "govt" to R.string.say_govt, "unknown" to R.string.say_unknown,
     "owned" to R.string.say_owned, "rented" to R.string.say_rented, "possession" to R.string.say_possession, "public" to R.string.say_public)

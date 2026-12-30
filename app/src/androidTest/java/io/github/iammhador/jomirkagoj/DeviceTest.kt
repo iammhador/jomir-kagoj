@@ -188,4 +188,34 @@ class DeviceTest {
         val u = io.github.iammhador.jomirkagoj.ui.PropertyPdf(app).make(v.id, setOf("saledeed"), true, "bn")
         app.contentResolver.openFileDescriptor(u, "r")!!.use { android.graphics.pdf.PdfRenderer(it).use { r -> assertTrue("pages " + r.pageCount, r.pageCount > 6) } }
     }
+
+    @Test fun mergeJoinsTheSamePaperFromTwoPhones() = runBlocking {
+        val (v, p, _) = fill(1); val u = save()
+        // The other phone started the same paper by itself, later, with only a photo and a note, and never said that it has it.
+        dao.deletePaper(p.id); val mine = Paper(propertyId = v.id, slot = "saledeed", term = "saledeed", notes = "mine", updatedAt = p.updatedAt + 5000); dao.save(mine)
+        val a = Attachment(paperId = mine.id, mime = "image/jpeg"); app.vault.put(a.id, ByteArray(50)); dao.save(a)
+        app.backups.open(u, pw.toCharArray()); app.backups.apply(false)
+        val now = dao.papersOf(v.id).single()
+        assertEquals("have", now.state); assertEquals("mine", now.notes); assertEquals("SECRET-PLACE", now.original); assertEquals("১২", now.detail("deedNo")); assertEquals(LocalDate.of(2028, 2, 29), now.date)
+        assertEquals(2, dao.attachmentsNow().count { it.paperId == now.id })
+    }
+
+    private fun picture(w: Int, h: Int, png: Boolean, paint: (android.graphics.Canvas) -> Unit): Uri {
+        val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888); paint(android.graphics.Canvas(b))
+        val f = File(app.cacheDir, "pic-test"); f.outputStream().use { b.compress(if (png) android.graphics.Bitmap.CompressFormat.PNG else android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }; b.recycle(); return Uri.fromFile(f)
+    }
+    @Test fun aLongScreenshotStaysReadable() {
+        val parts = app.vault.import(picture(720, 7000, true) { it.drawColor(-1) })
+        assertTrue("parts " + parts.size, parts.size >= 5)
+        for ((_, b) in parts) assertEquals(720, Vault.decode(b, 5000)!!.width)
+        assertEquals(1, app.vault.import(picture(720, 1600, false) { it.drawColor(-1) }).size)
+    }
+    @Test fun aSeeThroughPictureGetsAWhiteBack() {
+        val b = Vault.decode(app.vault.import(picture(300, 300, true) { }).single().second, 300)!!
+        assertTrue(android.graphics.Color.red(b.getPixel(150, 150)) > 240)
+    }
+    @Test fun aBrokenPdfIsNotTakenIn() {
+        val f = File(app.cacheDir, "bad.pdf"); f.writeText("%PDF-1.4 this is not one")
+        try { app.vault.import(Uri.fromFile(f)); fail() } catch (e: LockedPdfException) { }
+    }
 }

@@ -7,7 +7,7 @@ import io.github.iammhador.jomirkagoj.domain.Content
 import io.github.iammhador.jomirkagoj.reminders.Reminders
 
 class App : Application() {
-    val db by lazy { AppDatabase.open(this) { settings.update { it.copy(dataDamaged = true) } } }
+    val db by lazy { AppDatabase.open(this) { settings.markDamaged() } }
     val settings by lazy { Settings(this) }
     val vault by lazy { Vault(this) }
     val content by lazy { Content(asset("terms"), asset("lists"), asset("deadlines")) }
@@ -19,5 +19,6 @@ class App : Application() {
         super.onCreate()
         Reminders.channel(androidx.core.content.ContextCompat.getContextForLanguage(this))
         Reminders.startDailyCheck(this)
+        kotlin.concurrent.thread { try { backups.discardOld() } catch (e: Exception) { } }
     }
 }

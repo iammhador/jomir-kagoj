@@ -31,10 +31,10 @@ import io.github.iammhador.jomirkagoj.domain.*
 fun Sky(modifier: Modifier, hills: Boolean = true, content: @Composable BoxScope.() -> Unit) {
     val drift = if (rememberMoving()) rememberInfiniteTransition(label = "sky").animateFloat(0f, 1f, infiniteRepeatable(tween(14_000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "cloud") else null
     val topInset = WindowInsets.statusBars.getTop(androidx.compose.ui.platform.LocalDensity.current).toFloat(); val big = bigText()
-    Box(modifier.background(Ink.sky).drawBehind {
+    Box(modifier.clipToBounds().background(Ink.sky).drawBehind {
         val u = minOf(size.width / 390f, 3.2f * density); val top = topInset; val x = (drift?.value ?: 0.5f) * 26 * u
         // A large title needs the place of the sun.
-        if (!big) { drawCircle(Color(0x44FFC22E), 46 * u, Offset(196 * u, top + 104 * u)); drawCircle(Ink.sun, 34 * u, Offset(196 * u, top + 104 * u)) }
+        if (!big && size.height > top + 260 * u) { drawCircle(Color(0x44FFC22E), 46 * u, Offset(size.width * 0.58f, top + 122 * u)); drawCircle(Ink.sun, 34 * u, Offset(size.width * 0.58f, top + 122 * u)) }
         fun cloud(cx: Float, cy: Float, s: Float, a: Float) { val c = Color.White.copy(alpha = a)
             drawCircle(c, 14 * s, Offset(cx, cy)); drawCircle(c, 19 * s, Offset(cx + 22 * s, cy - 7 * s)); drawCircle(c, 14 * s, Offset(cx + 44 * s, cy)); drawRoundRect(c, Offset(cx - 14 * s, cy), androidx.compose.ui.geometry.Size(72 * s, 14 * s), androidx.compose.ui.geometry.CornerRadius(7 * s)) }
         cloud(46 * u + x, top + 118 * u, 1.1f * u, 1f); cloud(size.width - 120 * u - x, top + 140 * u, 0.8f * u, 0.75f)
@@ -62,12 +62,18 @@ fun FirstStart(vm: AppViewModel) {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.settings { it.copy(onboarded = true, appLock = lock, easy = easy) } }
     val text = stringResource(R.string.first_text); val gov = stringResource(R.string.not_government)
     val scroll = rememberScrollState()
-    Box(Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
+    // Start and the way back to an old backup are always in sight.
+    val go: @Composable ColumnScope.() -> Unit = {
+        MainButton(stringResource(R.string.start)) { if (Build.VERSION.SDK_INT >= 33) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) else vm.settings { it.copy(onboarded = true, appLock = lock, easy = easy) } }
+        SoftButton(stringResource(R.string.have_backup), Modifier.fillMaxWidth(), R.drawable.ic_cloud) { vm.settings { it.copy(appLock = lock, easy = easy) }; vm.open(Go.RESTORE) }
+    }
+    val low = crowded()
+    Column(Modifier.fillMaxSize().background(Ink.paper)) { Box(Modifier.weight(1f)) { Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
         Sky(Modifier.fillMaxWidth(), hills = false) {
             Row(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(16.dp, 10.dp)) { Listen(vm, "first", stringResource(R.string.app_name) + "। " + text + " " + gov) }
-            World(Kind.LAND, Modifier.statusBarsPadding().padding(top = 52.dp, bottom = 26.dp).widthIn(max = 420.dp).fillMaxWidth(0.72f).align(Alignment.TopCenter))
+            World(Kind.LAND, Modifier.statusBarsPadding().padding(top = 40.dp, bottom = 26.dp).widthIn(max = 300.dp).fillMaxWidth(0.55f).align(Alignment.TopCenter))
         }
-        Column(Modifier.offset(y = (-22).dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Ink.paper).navigationBarsPadding().padding(20.dp, 20.dp, 20.dp, 20.dp), Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.offset(y = (-22).dp).fillMaxWidth().clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(Ink.paper).sides().padding(20.dp, 20.dp, 20.dp, 0.dp).wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 640.dp).fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.app_name), Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmall)
             Text(text, style = MaterialTheme.typography.bodyLarge)
             Notice(gov)
@@ -75,11 +81,12 @@ fun FirstStart(vm: AppViewModel) {
                 if (secure) Toggle(stringResource(R.string.lock_app), lock, stringResource(R.string.lock_app_text)) { lock = it } else Quiet(stringResource(R.string.lock_none))
                 Toggle(stringResource(R.string.easy_mode), easy, stringResource(R.string.easy_mode_text)) { easy = it }
             }
-            MainButton(stringResource(R.string.start)) { if (Build.VERSION.SDK_INT >= 33) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) else vm.settings { it.copy(onboarded = true, appLock = lock, easy = easy) } }
             if (Build.VERSION.SDK_INT >= 33) Quiet(stringResource(R.string.ask_notify))
-            SoftButton(stringResource(R.string.have_backup), Modifier.fillMaxWidth(), R.drawable.ic_cloud) { vm.settings { it.copy(appLock = lock, easy = easy) }; vm.open(Go.RESTORE) }
+            if (low) Column(Modifier.navigationBarsPadding(), Arrangement.spacedBy(10.dp), content = go)
         }
     }; StatusShade(scroll) }
+        if (!low) Column(Modifier.widthIn(max = 640.dp).align(Alignment.CenterHorizontally).navigationBarsPadding().padding(20.dp, 10.dp, 20.dp, 12.dp), Arrangement.spacedBy(10.dp), content = go)
+    }
 }
 
 @Composable
@@ -98,21 +105,29 @@ fun HomeScreen(vm: AppViewModel) {
     val scroll = rememberScrollState()
     Box(Modifier.semantics { paneTitle = title }.fillMaxSize()) { Column(Modifier.fillMaxSize().background(Ink.paper).verticalScroll(scroll)) {
         Sky(Modifier.fillMaxWidth()) {
-            Column(Modifier.statusBarsPadding().padding(20.dp, 14.dp, 20.dp, 14.dp)) {
+            Column(Modifier.statusBarsPadding().sides().padding(20.dp, 14.dp, 20.dp, 14.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge); Listen(vm, "home", spoken) }
-                World(hero?.first?.kind ?: Kind.LAND, Modifier.padding(top = 18.dp).widthIn(max = 420.dp).fillMaxWidth().align(Alignment.CenterHorizontally))
-                Spacer(Modifier.height(6.dp))
-                if (prefs.dataDamaged) { Damaged(vm); Spacer(Modifier.height(10.dp)) }
-                if (hero == null) Panel { Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineSmall); Text(stringResource(R.string.empty_text), style = MaterialTheme.typography.bodyLarge) }
-                else HeroCard(hero.first, hero.second, hero.third, say) { vm.open(Go.property(hero.first.id)) }
+                val card: @Composable () -> Unit = {
+                    if (prefs.dataDamaged) { Damaged(vm); Spacer(Modifier.height(10.dp)) }
+                    if (hero == null) Panel { Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineSmall); Text(stringResource(R.string.empty_text), style = MaterialTheme.typography.bodyLarge)
+                        MainButton(stringResource(R.string.add_new), Modifier.padding(top = 12.dp), icon = R.drawable.ic_plus) { vm.open(Go.ADD) } }
+                    else HeroCard(hero.first, hero.second, hero.third, say) { vm.open(Go.property(hero.first.id)) }
+                }
+                val kind = hero?.first?.kind ?: Kind.LAND
+                if (lowScreen()) Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { World(kind, Modifier.width(200.dp)); Column(Modifier.weight(1f)) { card() } }
+                else {
+                    // The property's card must be in sight without scrolling, also on a small phone.
+                    val most = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * (if (hero == null) 0.26f else 0.32f) * 320 / 220
+                    World(kind, Modifier.padding(top = 18.dp).widthIn(max = most.coerceAtMost(420f).dp).fillMaxWidth().align(Alignment.CenterHorizontally)); Spacer(Modifier.height(6.dp)); card()
+                }
             }
         }
-        Column(Modifier.padding(16.dp, 14.dp, 16.dp, 120.dp).navigationBarsPadding(), Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.sides().padding(16.dp, 14.dp, 16.dp, 120.dp).navigationBarsPadding(), Arrangement.spacedBy(12.dp)) {
             BackupRisk(vm)
             if (d.reminders.any { it.remind && !it.done }) RemindRisk(vm)
             // The last tile always adds a new one, so no place in the grid stays empty for long.
             val cells: List<Triple<Property, Wanted, Pair<Int, Int>>?> = rows.filter { it != hero } + null
-            cells.chunked(if (bigText()) 1 else 2).forEach { pair ->
+            if (rows.isNotEmpty()) cells.chunked(if (bigText()) 1 else 2).forEach { pair ->
                 Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
                     pair.forEach { x -> if (x == null) AddTile(Modifier.weight(1f).fillMaxHeight()) { vm.open(Go.ADD) } else PropertyTile(x.first, x.second, x.third, Modifier.weight(1f).fillMaxHeight()) { vm.open(Go.property(x.first.id)) } }
                 }
@@ -133,7 +148,7 @@ private fun HeroCard(p: Property, w: Wanted, n: Pair<Int, Int>, say: Say, onClic
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Ink.card).clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) {}.padding(16.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         if (n.second > 0 && !bigText()) Text(buildAnnotatedString { append(say.number(n.first)); withStyle(SpanStyle(fontSize = 22.sp, color = Ink.quiet)) { append("/" + say.number(n.second)) } }, color = Ink.dark, style = MaterialTheme.typography.displayMedium)
         Column(Modifier.weight(1f)) { Text(p.name, style = MaterialTheme.typography.titleLarge); Quiet(statusText(n.first, n.second, w)) }
-        Box(Modifier.clip(RoundedCornerShape(22.dp)).background(if (n.first < n.second) Ink.red else Ink.dark).padding(16.dp, 10.dp)) { Text(stringResource(R.string.see), color = Color.White, style = MaterialTheme.typography.titleMedium) }
+        Box(Modifier.clip(RoundedCornerShape(22.dp)).background(Ink.dark).padding(16.dp, 10.dp)) { Text(stringResource(R.string.see), color = Color.White, style = MaterialTheme.typography.titleMedium) }
     }
 
 @Composable
@@ -157,6 +172,8 @@ private fun EasyScreen(vm: AppViewModel) {
         Big("camera", names[1], "blue") { pick("photo") }
         Big("dakhila", names[2], "green") { vm.tab(Go.REMINDERS) }
         Big("family", names[3], "yellow") { pick("send") }
+        val more: @Composable (Modifier) -> Unit = { m -> SoftButton(stringResource(R.string.add_new), m, R.drawable.ic_plus) { vm.open(Go.ADD) }; SoftButton(stringResource(R.string.backup), m, R.drawable.ic_cloud) { vm.open(Go.BACKUP) } }
+        if (bigText()) more(Modifier.fillMaxWidth()) else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { more(Modifier.weight(1f)) }
         TextButton({ vm.settings { it.copy(easy = false) } }, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.easy_leave), style = MaterialTheme.typography.titleMedium, color = Ink.text) }
     }
 }
@@ -173,5 +190,6 @@ fun PickPropertyScreen(vm: AppViewModel, why: String) {
         if (d.properties.isEmpty()) { Text(stringResource(R.string.empty_text), style = MaterialTheme.typography.bodyLarge); MainButton(stringResource(R.string.add_new), icon = R.drawable.ic_plus) { vm.swap(Go.ADD) } }
         d.properties.forEach { p -> val w = remember(p) { vm.content.wanted(p.kind, p.how, p.area) }
             PropertyTile(p, w, d.count(p, w), Modifier.fillMaxWidth()) { if (why == "photo") vm.photoHint = p.id; vm.swap(if (why == "send") Go.share(p.id) else Go.property(p.id)) } }
+        if (d.properties.isNotEmpty() && why != "send") SoftButton(stringResource(R.string.add_new), Modifier.fillMaxWidth(), R.drawable.ic_plus) { vm.swap(Go.ADD) }
     }
 }

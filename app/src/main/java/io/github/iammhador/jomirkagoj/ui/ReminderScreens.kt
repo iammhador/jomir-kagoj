@@ -49,12 +49,13 @@ private fun pic(vm: AppViewModel, r: Reminder) = vm.content.deadlines.firstOrNul
 
 @Composable
 fun RemindersScreen(vm: AppViewModel) {
-    val d by vm.data.collectAsStateWithLifecycle(); val c = LocalContext.current; val say = rememberSay()
-    val open = d.reminders.filter { !it.done }.map { it.upcoming(vm.today, vm.prefs.value.offsets) }.sortedBy { it.due }; val done = d.reminders.filter { it.done }.sortedByDescending { it.due }; val names = d.properties.associate { it.id to it.name }
+    val d by vm.data.collectAsStateWithLifecycle(); val prefs by vm.prefs.collectAsStateWithLifecycle(); val c = LocalContext.current; val say = rememberSay()
+    val open = d.reminders.filter { !it.done }.map { it.upcoming(vm.today, prefs.offsets) }.sortedBy { it.due }; val done = d.reminders.filter { it.done }.sortedByDescending { it.due }; val names = d.properties.associate { it.id to it.name }
     val title = stringResource(R.string.reminders_title)
     fun left(r: Reminder) = Reminders.daysText(c, daysLeft(r.due, vm.today))
     val pane = stringResource(R.string.tab_reminders)
-    Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
+    val scroll = rememberScrollState()
+    Box(Modifier.fillMaxSize()) { Column(Modifier.semantics { paneTitle = pane }.fillMaxSize().background(Ink.paper).verticalScroll(scroll).statusBarsPadding().sides().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 720.dp).fillMaxWidth().padding(16.dp, 14.dp, 16.dp, 130.dp), Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             Listen(vm, "reminders", title + "। " + if (open.isEmpty()) stringResource(R.string.no_reminders) else open.joinToString("। ") { listOfNotNull(it.title, names[it.propertyId], left(it)).joinToString(", ") }) }
         if (d.reminders.any { it.remind && !it.done }) RemindRisk(vm)
@@ -66,12 +67,12 @@ fun RemindersScreen(vm: AppViewModel) {
                     Column(Modifier.weight(1f)) { Text(first.title, color = Color.White, style = MaterialTheme.typography.headlineSmall); names[first.propertyId]?.let { Text(it, color = Color.White, style = MaterialTheme.typography.bodyMedium) } } }
                 Text(left(first), color = Color.White, style = MaterialTheme.typography.displaySmall); Text(say.date(first.due), color = Color.White, style = MaterialTheme.typography.bodyLarge)
             }
-        } else if (open.isEmpty()) Panel { Pic("dakhila", 84.dp); Text(stringResource(R.string.no_reminders), style = MaterialTheme.typography.titleLarge); Quiet(stringResource(R.string.reminders_empty)) }
+        } else if (open.isEmpty()) Panel { Pic("noreminder", 150.dp, modifier = Modifier.align(Alignment.CenterHorizontally)); Text(stringResource(R.string.no_reminders), Modifier.align(Alignment.CenterHorizontally), style = MaterialTheme.typography.titleLarge); Text(stringResource(R.string.reminders_empty), Modifier.padding(top = 4.dp).align(Alignment.CenterHorizontally), Ink.quiet, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodyMedium) }
         open.filter { it != first }.forEach { r -> ReminderRow(vm, r, names[r.propertyId], if (r.remind) left(r) else stringResource(R.string.reminder_off)) }
         MainButton(stringResource(R.string.new_reminder), icon = R.drawable.ic_plus) { vm.open(Go.newReminder()) }
         Link(R.drawable.ic_check, stringResource(R.string.check_reminders), stringResource(R.string.check_reminders_text)) { vm.open(Go.CHECK) }
         if (done.isNotEmpty()) { Head(stringResource(R.string.finished)); done.forEach { ReminderRow(vm, it, names[it.propertyId], stringResource(R.string.done)) } }
-    }
+    }; StatusShade(scroll) }
 }
 
 @Composable
@@ -103,9 +104,11 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
     if (early && old != null) Confirm(stringResource(R.string.done_early), stringResource(R.string.done_early_text, say.date(old.due)), stringResource(R.string.done_early_yes), { early = false }, false) { finished() }
     if (remove) Confirm(stringResource(R.string.delete_reminder), stringResource(R.string.delete_reminder_text), stringResource(R.string.delete), { remove = false }) { vm.deleteReminder(old!!.id) }
     val p = d.properties.firstOrNull { it.id == owner }; val rules = if (p == null) emptyList() else vm.content.deadlines.filter { it.fits(p.kind, p.how, p.area) }
-    Page(vm, stringResource(if (old == null) R.string.new_reminder else R.string.reminder), listOfNotNull(title.ifBlank { null }, due?.let { say.date(LocalDate.ofEpochDay(it)) }, x?.text?.say(say.lang)).joinToString("। "), bottom = {
-        MainButton(stringResource(R.string.save), enabled = title.isNotBlank() && due != null) {
-            filled(true)?.let { r -> vm.saveReminder(r) { ask(finish) } } }
+    val leave = rememberLeave(vm, if (old == null) title.isNotBlank() && title != x?.name?.say(say.lang) || from != null || !remind || yearly != (x?.type == "yearly") || due != x?.takeIf { it.type == "yearly" }?.let { Deadlines.nextYearly(it.month, it.day, vm.today).toEpochDay() } else title != old.title || due != old.due.toEpochDay() || yearly != old.yearly || remind != old.remind)
+    Page(vm, stringResource(if (old == null) R.string.new_reminder else R.string.reminder), onBack = leave, listen = listOfNotNull(title.ifBlank { null }, due?.let { say.date(LocalDate.ofEpochDay(it)) }, x?.text?.say(say.lang)).joinToString("। "), bottom = {
+        MainButton(stringResource(R.string.save)) {
+            if (title.isBlank()) vm.message = R.string.need_title else if (due == null) vm.message = R.string.need_date
+            else filled(true)?.let { r -> vm.saveReminder(r) { ask(finish) } } }
     }) {
         if (old != null && !old.done) SoftButton(if (old.yearly) stringResource(R.string.done_this_year, say.digits(old.due.year.toString())) else stringResource(R.string.mark_done), Modifier.fillMaxWidth(), R.drawable.ic_check, Ink.dark, Color.White) { if (old.yearly && daysLeft(old.due, vm.today) > 90) early = true else finished() }
         if (old == null && d.properties.isNotEmpty()) { Head(stringResource(R.string.which_property)); Choices(d.properties, p, { it.name }) { owner = it.id; if (x != null && !x.fits(it.kind, it.how, it.area)) choose(null) } }
@@ -134,8 +137,9 @@ fun EditReminderScreen(vm: AppViewModel, id: String?, property: String?, rule: S
 @Composable
 fun BackupRisk(vm: AppViewModel) {
     val p by vm.prefs.collectAsStateWithLifecycle()
-    if (p.autoError) Panel(colour = Ink.soft("red"), onClick = { vm.open(Go.BACKUP) }) { Row(verticalAlignment = Alignment.CenterVertically) {
-        Ic(R.drawable.ic_warning, Ink.text, 28.dp); Spacer(Modifier.width(12.dp)); Text(stringResource(R.string.auto_failed_detail), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); Ic(R.drawable.ic_next, Ink.text) } }
+    val d by vm.data.collectAsStateWithLifecycle(); val never = p.lastBackup == 0L && d.attachments.isNotEmpty()
+    if (p.autoError || never) Panel(colour = Ink.soft(if (p.autoError) "red" else "yellow"), onClick = { vm.open(Go.BACKUP) }) { Row(verticalAlignment = Alignment.CenterVertically) {
+        Ic(R.drawable.ic_warning, Ink.text, 28.dp); Spacer(Modifier.width(12.dp)); Text(stringResource(if (p.autoError) R.string.auto_failed_detail else R.string.backup_never), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Ic(R.drawable.ic_next, Ink.text) } }
 }
 
 /** Shown while the phone's settings could stop the reminders. Nobody would look for this by themselves. */

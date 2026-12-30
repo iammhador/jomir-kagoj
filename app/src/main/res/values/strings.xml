@@ -21,7 +21,8 @@
     <string name="please_wait">একটু অপেক্ষা করুন…</string>
     <string name="version">সংস্করণ %1$s</string>
     <string name="tab_home">শুরু</string>
-    <string name="tab_papers">কাগজ</string>
+    <string name="tab_papers">কাগজ চিনুন</string>
+    <string name="count_papers">কাগজ</string>
     <string name="tab_reminders">রিমাইন্ডার</string>
     <string name="tab_family">পরিবার</string>
     <string name="no_voice_title">বাংলা ভয়েস পাওয়া যায়নি</string>
@@ -36,7 +37,7 @@
     <string name="first_text">জমি, বাড়ি, ফ্ল্যাট আর দোকানের সব কাগজ এক জায়গায় রাখুন। কোন কাগজ বাকি, তা সহজে দেখুন। আপনি নিজে না পাঠালে কোনো কাগজ এই ফোনের বাইরে যায় না।</string>
     <string name="not_government">এই অ্যাপ সরকারি নয়।</string>
     <string name="easy_mode">সহজ মোড</string>
-    <string name="easy_mode_text">শুরুতে শুধু চারটি বড় ছবি থাকবে</string>
+    <string name="easy_mode_text">শুরুতে চারটি বড় ছবি থাকবে</string>
     <string name="start">শুরু করুন</string>
     <string name="ask_notify">এরপর ফোন নোটিফিকেশনের অনুমতি চাইবে। অনুমতি দিলে খাজনার মতো জরুরি তারিখ মনে করিয়ে দেওয়া যাবে।</string>
     <string name="have_backup">আমার ব্যাকআপ আছে</string>
@@ -204,7 +205,7 @@
     <string name="draft">খসড়া: কোনো আইনজীবী এখনও এটি দেখেননি</string>
     <string name="please_confirm">আমরা এ তথ্য পুরো নিশ্চিত করতে পারিনি। অফিসে জেনে নিন।</string>
     <string name="source_is">সূত্র: %1$s</string>
-    <string name="reminders_title">মনে করিয়ে দেব</string>
+    <string name="reminders_title">রিমাইন্ডার</string>
     <string name="no_reminders">কোনো রিমাইন্ডার নেই</string>
     <string name="reminders_empty">খাজনা, দলিল নিবন্ধন বা লাইসেন্স নবায়নের তারিখ এখানে রাখুন। সময় হলে মনে করিয়ে দেব।</string>
     <string name="new_reminder">নতুন রিমাইন্ডার</string>
@@ -344,7 +345,7 @@
     <string name="about_draft">নিয়মকানুন সরকারি আইন, ওয়েবসাইট ও খবর থেকে নেওয়া। প্রতিটির সূত্র দেওয়া আছে। কোনো আইনজীবী এখনও এগুলো দেখেননি। নিয়ম বদলাতে পারে, তাই কাজের আগে অফিসে জেনে নিন। অর্পিত সম্পত্তি, সরকারের অধিগ্রহণ করা জমি, আর ওয়াকফ ও দেবোত্তর জমির নিয়ম এই অ্যাপে নেই।</string>
     <string name="about_ai">এই অ্যাপের কোড, ছবি ও লেখা তৈরিতে এআইয়ের সাহায্য নেওয়া হয়েছে।</string>
     <string name="about_licence">এটি ফ্রি ও ওপেন সোর্স (GPL-3.0)।</string>
-    <string name="about_fonts">ফন্ট: Baloo Da 2 ও Hind Siliguri (SIL Open Font License)।</string>
+    <string name="about_fonts">ফন্ট: Baloo Da 2 ও Noto Sans Bengali (SIL Open Font License)।</string>
     <string name="error_save">সেভ হয়নি। আবার চেষ্টা করুন।</string>
     <string name="error_too_large">ফাইলটি বেশি বড়</string>
     <string name="error_photo">ছবি বা ফাইলটি যোগ করা যায়নি</string>
@@ -378,4 +379,21 @@
     <string name="done_early_text">এর শেষ দিন %1$s। এই কাজটি কি সত্যিই হয়ে গেছে?</string>
     <string name="done_early_yes">হ্যাঁ, হয়ে গেছে</string>
     <string name="date_passed_lawyer">এই তারিখ পার হয়ে গেছে। দেরি না করে আইনজীবী বা অফিসে কথা বলুন।</string>
+    <string name="error_locked_pdf">এই পিডিএফ খোলা যায় না। পাসওয়ার্ড থাকলে তা তুলে আবার দিন, বা কাগজের ছবি দিন।</string>
+    <string name="pdf_cut">একটি পিডিএফ খুব লম্বা, তাই শেষের পাতাগুলো দেওয়া যায়নি</string>
+    <string name="pdf_pages_left">এই ফাইলের প্রথম %1$s পাতা দেওয়া হলো। শেষের %2$s পাতা এখানে নেই।</string>
+    <string name="leave_title">সেভ না করে ফিরবেন?</string>
+    <string name="leave_text">যা বদলেছেন, তা মুছে যাবে।</string>
+    <string name="leave_yes">সেভ না করে ফিরুন</string>
+    <string name="answer_first">আগে এই প্রশ্নের উত্তর দিন</string>
+    <string name="need_name">একটি নাম লিখুন</string>
+    <string name="need_title">কী মনে করিয়ে দেব, তা লিখুন</string>
+    <string name="need_date">একটি তারিখ বাছুন</string>
+    <string name="backup_never">এখনও ব্যাকআপ নেওয়া হয়নি। ফোন হারালে সব হারিয়ে যাবে।</string>
+    <string name="share_list">যা যাবে: %1$s</string>
+    <string name="shown">খোলা</string>
+    <string name="hidden">বন্ধ</string>
+    <string name="moved_to">%1$s এখন %2$s নম্বরে</string>
+    <string name="common_papers">বেশি লাগে</string>
+    <string name="all_papers">সব কাগজ</string>
 </resources>

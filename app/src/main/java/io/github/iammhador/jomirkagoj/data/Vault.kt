@@ -22,6 +22,8 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 class FileTooLargeException : Exception()
+/** Locked with a password, or broken. The app could never show it again, so it is not taken in. */
+class LockedPdfException : Exception()
 
 /**
  * Encrypted storage for paper photos and PDFs (AES-256-GCM).
@@ -101,8 +103,8 @@ class Vault(private val context: Context) {
         if (!t.renameTo(f)) { t.delete(); throw java.io.IOException("rename failed") }
     }
 
-    /** Reads a picked file. Photos are turned upright and made smaller; PDFs are kept as they are. */
-    fun import(uri: Uri): Pair<String, ByteArray> {
+    /** Reads a picked file. Photos are turned upright and made smaller; PDFs are kept as they are. A very long screenshot becomes several pictures. */
+    fun import(uri: Uri): List<Pair<String, ByteArray>> {
         val mime = context.contentResolver.getType(uri) ?: ""
         // Through a short-lived private file, because a large photo would not fit in memory on a small phone.
         val temp = File.createTempFile("import", null, context.cacheDir)
@@ -113,13 +115,36 @@ class Vault(private val context: Context) {
             } }
             if (mime == "application/pdf" || temp.inputStream().use { val h = ByteArray(4); it.read(h) == 4 && h.startsWith("%PDF") }) {
                 if (temp.length() > MAX_PDF) throw FileTooLargeException()
-                return "application/pdf" to temp.readBytes()
+                val pages = try { android.os.ParcelFileDescriptor.open(temp, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> android.graphics.pdf.PdfRenderer(fd).use { it.pageCount } } } catch (e: Exception) { 0 }
+                if (pages < 1) throw LockedPdfException()
+                return listOf("application/pdf" to temp.readBytes())
             }
+            slices(temp)?.let { return it }
             val bmp = decodeFile(temp, 2200) ?: throw java.io.IOException("not a picture")
-            val out = ByteArrayOutputStream()
-            bmp.compress(Bitmap.CompressFormat.JPEG, 85, out)
-            return "image/jpeg" to out.toByteArray()
+            return listOf("image/jpeg" to jpeg(bmp))
         } finally { temp.delete() }
+    }
+
+    private fun jpeg(b: Bitmap): ByteArray {
+        // JPEG has no see-through parts: without white behind them they would turn black, and hide black text.
+        val solid = if (!b.hasAlpha()) b else Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888).also { android.graphics.Canvas(it).run { drawColor(android.graphics.Color.WHITE); drawBitmap(b, 0f, 0f, null) }; b.recycle() }
+        return ByteArrayOutputStream().also { solid.compress(Bitmap.CompressFormat.JPEG, 85, it); solid.recycle() }.toByteArray()
+    }
+
+    /** A long scrolling screenshot made smaller as one picture could not be read any more. Null for every other picture. */
+    @Suppress("DEPRECATION")
+    private fun slices(f: File): List<Pair<String, ByteArray>>? {
+        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }; BitmapFactory.decodeFile(f.path, o)
+        val w = o.outWidth; val h = o.outHeight
+        if (w !in 200..2200 || h < w * 2.8 || h > w * 60L) return null
+        // A camera panorama lies on its side in the file. It is turned as one picture.
+        if (try { ExifInterface(f.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) } catch (e: java.io.IOException) { 1 } > 1) return null
+        val r = try { android.graphics.BitmapRegionDecoder.newInstance(f.path, false) } catch (e: java.io.IOException) { null } ?: return null
+        try {
+            // The pieces overlap a little, so a line of text is always whole in one of them.
+            val tall = w * 2; val over = w / 8; val out = mutableListOf<Pair<String, ByteArray>>(); var y = 0
+            while (true) { val end = minOf(h, y + tall); out += "image/jpeg" to jpeg(r.decodeRegion(android.graphics.Rect(0, y, w, end), null) ?: return null); if (end == h) return out; y = end - over }
+        } finally { r.recycle() }
     }
 
     companion object {

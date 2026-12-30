@@ -18,7 +18,8 @@ details|কাগজের লেখা তথ্য|What the paper says
 please_wait|একটু অপেক্ষা করুন…|Please wait…
 version|সংস্করণ %1$s|Version %1$s
 tab_home|শুরু|Home
-tab_papers|কাগজ|Papers
+tab_papers|কাগজ চিনুন|Know papers
+count_papers|কাগজ|Papers
 tab_reminders|রিমাইন্ডার|Reminders
 tab_family|পরিবার|Family
 no_voice_title|বাংলা ভয়েস পাওয়া যায়নি|No voice found
@@ -33,7 +34,7 @@ error_no_lock|আগে ফোনের সেটিংসে স্ক্রি
 first_text|জমি, বাড়ি, ফ্ল্যাট আর দোকানের সব কাগজ এক জায়গায় রাখুন। কোন কাগজ বাকি, তা সহজে দেখুন। আপনি নিজে না পাঠালে কোনো কাগজ এই ফোনের বাইরে যায় না।|Keep the papers of your land, house, flat and shop in one place. See easily which paper is still to add. No paper leaves this phone unless you send it.
 not_government|এই অ্যাপ সরকারি নয়।|This is not a government app.
 easy_mode|সহজ মোড|Easy mode
-easy_mode_text|শুরুতে শুধু চারটি বড় ছবি থাকবে|The first screen shows only four big pictures
+easy_mode_text|শুরুতে চারটি বড় ছবি থাকবে|The first screen shows four big pictures
 start|শুরু করুন|Start
 ask_notify|এরপর ফোন নোটিফিকেশনের অনুমতি চাইবে। অনুমতি দিলে খাজনার মতো জরুরি তারিখ মনে করিয়ে দেওয়া যাবে।|Next, your phone will ask about notifications. They are used to remind you of dates such as land tax.
 have_backup|আমার ব্যাকআপ আছে|I have a backup
@@ -201,7 +202,7 @@ t_checked|দেখা হয়েছে: %1$s|Checked on %1$s
 draft|খসড়া: কোনো আইনজীবী এখনও এটি দেখেননি|Draft: no lawyer has checked this yet
 please_confirm|আমরা এ তথ্য পুরো নিশ্চিত করতে পারিনি। অফিসে জেনে নিন।|We could not fully confirm this. Please ask the office.
 source_is|সূত্র: %1$s|Source: %1$s
-reminders_title|মনে করিয়ে দেব|Reminders
+reminders_title|রিমাইন্ডার|Reminders
 no_reminders|কোনো রিমাইন্ডার নেই|No reminders
 reminders_empty|খাজনা, দলিল নিবন্ধন বা লাইসেন্স নবায়নের তারিখ এখানে রাখুন। সময় হলে মনে করিয়ে দেব।|Keep dates here, such as land tax, deed registration or licence renewal. We will remind you in time.
 new_reminder|নতুন রিমাইন্ডার|New reminder
@@ -341,7 +342,7 @@ about_private|আপনি নিজে না পাঠালে বা বা�
 about_draft|নিয়মকানুন সরকারি আইন, ওয়েবসাইট ও খবর থেকে নেওয়া। প্রতিটির সূত্র দেওয়া আছে। কোনো আইনজীবী এখনও এগুলো দেখেননি। নিয়ম বদলাতে পারে, তাই কাজের আগে অফিসে জেনে নিন। অর্পিত সম্পত্তি, সরকারের অধিগ্রহণ করা জমি, আর ওয়াকফ ও দেবোত্তর জমির নিয়ম এই অ্যাপে নেই।|The rules come from laws, government websites and news, with a source for each. No lawyer has checked them yet. Rules can change, so ask the office before you act. This app does not cover vested property, land acquired by the government, or waqf and debottar land.
 about_ai|এই অ্যাপের কোড, ছবি ও লেখা তৈরিতে এআইয়ের সাহায্য নেওয়া হয়েছে।|AI helped make the code, pictures and text of this app.
 about_licence|এটি ফ্রি ও ওপেন সোর্স (GPL-3.0)।|It is free and open source (GPL-3.0).
-about_fonts|ফন্ট: Baloo Da 2 ও Hind Siliguri (SIL Open Font License)।|Fonts: Baloo Da 2 and Hind Siliguri (SIL Open Font License).
+about_fonts|ফন্ট: Baloo Da 2 ও Noto Sans Bengali (SIL Open Font License)।|Fonts: Baloo Da 2 and Noto Sans Bengali (SIL Open Font License).
 error_save|সেভ হয়নি। আবার চেষ্টা করুন।|Could not save. Please try again.
 error_too_large|ফাইলটি বেশি বড়|The file is too large
 error_photo|ছবি বা ফাইলটি যোগ করা যায়নি|Could not add the photo or file
@@ -375,3 +376,20 @@ done_early|এত আগে?|So early?
 done_early_text|এর শেষ দিন %1$s। এই কাজটি কি সত্যিই হয়ে গেছে?|The last day for this is %1$s. Is it really done already?
 done_early_yes|হ্যাঁ, হয়ে গেছে|Yes, it is done
 date_passed_lawyer|এই তারিখ পার হয়ে গেছে। দেরি না করে আইনজীবী বা অফিসে কথা বলুন।|This date has passed. Speak to a lawyer or the office soon.
+error_locked_pdf|এই পিডিএফ খোলা যায় না। পাসওয়ার্ড থাকলে তা তুলে আবার দিন, বা কাগজের ছবি দিন।|This PDF cannot be opened. If it has a password, remove it and try again, or add photos instead.
+pdf_cut|একটি পিডিএফ খুব লম্বা, তাই শেষের পাতাগুলো দেওয়া যায়নি|One PDF is very long, so its last pages were left out
+pdf_pages_left|এই ফাইলের প্রথম %1$s পাতা দেওয়া হলো। শেষের %2$s পাতা এখানে নেই।|The first %1$s pages of this file are here. The last %2$s pages are not.
+leave_title|সেভ না করে ফিরবেন?|Go back without saving?
+leave_text|যা বদলেছেন, তা মুছে যাবে।|What you changed will be lost.
+leave_yes|সেভ না করে ফিরুন|Do not save
+answer_first|আগে এই প্রশ্নের উত্তর দিন|Please answer this question first
+need_name|একটি নাম লিখুন|Please write a name
+need_title|কী মনে করিয়ে দেব, তা লিখুন|Please write what to remind you of
+need_date|একটি তারিখ বাছুন|Please choose a date
+backup_never|এখনও ব্যাকআপ নেওয়া হয়নি। ফোন হারালে সব হারিয়ে যাবে।|There is no backup yet. If you lose the phone, everything is lost.
+share_list|যা যাবে: %1$s|What will be sent: %1$s
+shown|খোলা|Open
+hidden|বন্ধ|Closed
+moved_to|%1$s এখন %2$s নম্বরে|%1$s is now number %2$s
+common_papers|বেশি লাগে|Needed most
+all_papers|সব কাগজ|All papers

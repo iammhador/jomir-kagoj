@@ -44,4 +44,11 @@ class BackupCryptoTest {
         val b = lock(Random(2).nextBytes(100_000)); b[b.size - 30] = (b[b.size - 30] + 1).toByte()
         try { open(b); fail() } catch (e: DamagedBackupException) { }
     }
+
+    /** One keyboard writes য় as one sign, another as two. */
+    @Test fun aBanglaPasswordOpensFromAnyKeyboard() {
+        val one = "নয়ন ১২৩\u09DF"; val two = "নয়ন ১২৩\u09AF\u09BC"; val data = Random(5).nextBytes(900)
+        fun lock(p: String) = ByteArrayOutputStream().also { o -> BackupCrypto.encrypting(o, p.toCharArray(), 1000).use { it.write(data) } }.toByteArray()
+        for (a in listOf(one, two)) for (b in listOf(one, two)) assertArrayEquals(data, open(lock(a), b))
+    }
 }

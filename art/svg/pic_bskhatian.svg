@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect x="17" y="16" width="66" height="70" rx="7" fill="#00000022"/>
+<rect x="14" y="12" width="66" height="70" rx="7" fill="#6B3A9A"/>
+<rect x="21" y="18" width="54" height="58" rx="3" fill="#FFFDF6"/>
+<circle cx="35" cy="31" r="6" fill="#A9683F"/>
+<path d="M26 44 q9 -10 18 0Z" fill="#6B3A9A"/>
+<rect x="49" y="27" width="20" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="49" y="35" width="14" height="4" rx="2" fill="#B9C6C0"/>
+<path d="M27 51 H69 M27 59 H69 M27 67 H69 M41 51 V74 M57 51 V74" fill="none" stroke="#6B3A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="66" width="48" height="26" rx="7" fill="#17302A"/>
+<text x="72" y="84.9" font-size="18" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">বিএস</text>
+</svg>

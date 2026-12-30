@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect x="17" y="16" width="66" height="70" rx="7" fill="#00000022"/>
+<rect x="14" y="12" width="66" height="70" rx="7" fill="#17302A"/>
+<rect x="21" y="18" width="54" height="58" rx="3" fill="#FFFDF6"/>
+<rect x="26" y="33" width="6" height="11" rx="0" fill="#17302A"/>
+<rect x="33" y="25" width="7" height="19" rx="0" fill="#17302A"/>
+<rect x="41" y="30" width="5" height="14" rx="0" fill="#17302A"/>
+<rect x="49" y="27" width="20" height="4" rx="2" fill="#B9C6C0"/>
+<rect x="49" y="35" width="14" height="4" rx="2" fill="#B9C6C0"/>
+<path d="M27 51 H69 M27 59 H69 M27 67 H69 M41 51 V74 M57 51 V74" fill="none" stroke="#17302A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="66" width="48" height="26" rx="7" fill="#17302A"/>
+<text x="72" y="86" font-size="16" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">সিটি</text>
+</svg>

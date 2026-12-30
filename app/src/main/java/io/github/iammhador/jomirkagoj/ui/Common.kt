@@ -28,22 +28,30 @@ import io.github.iammhador.jomirkagoj.R
 import java.time.*
 
 @Composable fun Ic(id: Int, tint: Color = LocalContentColor.current, size: Dp = 24.dp, label: String? = null) = Icon(painterResource(id), label, Modifier.size(size), tint)
-@Composable fun Pic(id: String?, size: Dp, alpha: Float = 1f, label: String? = null) = Image(painterResource(picture(id)), label, Modifier.size(size), alpha = alpha)
+@Composable fun Pic(id: String?, size: Dp, alpha: Float = 1f, label: String? = null, modifier: Modifier = Modifier) = Image(painterResource(picture(id)), label, modifier.size(size), alpha = alpha)
+/** Pictures in buttons grow with the text, up to a point. */
+@Composable fun Dp.withText() = this * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+/** A phone on its side: every bit of height counts, so nothing is pinned there. */
+@Composable fun lowScreen() = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
+/** The same trouble with very large text on a small phone: fixed buttons would leave no room to read. */
+@Composable fun crowded() = lowScreen() || androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp / LocalDensity.current.fontScale < 400
+/** Keeps content away from side buttons and the camera hole when the phone is on its side. */
+@Composable fun Modifier.sides() = windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 /** Large text settings leave less room beside a picture, so side-by-side layouts turn into columns. */
 @Composable fun bigText() = LocalDensity.current.fontScale >= 1.5f
 
 @Composable
 fun MainButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, icon: Int? = null, colour: Color = Ink.dark, on: Color = Color.White, onClick: () -> Unit) =
-    Button(onClick, modifier.fillMaxWidth().heightIn(min = 58.dp), enabled, shape = RoundedCornerShape(29.dp), colors = ButtonDefaults.buttonColors(colour, on)) {
-        if (icon != null) { Ic(icon); Spacer(Modifier.width(10.dp)) }
+    Button(onClick, modifier.fillMaxWidth().heightIn(min = 58.dp), enabled, shape = RoundedCornerShape(29.dp), colors = ButtonDefaults.buttonColors(colour, on, Color(0xFFD5DED9), Ink.quiet)) {
+        if (icon != null) { Ic(icon, size = 24.dp.withText()); Spacer(Modifier.width(10.dp)) }
         Text(text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
     }
 
 @Composable
-fun SoftButton(text: String, modifier: Modifier = Modifier, icon: Int? = null, colour: Color = Ink.soft, on: Color = Ink.text, onClick: () -> Unit) =
-    Surface(onClick, modifier.semantics { role = Role.Button }.heightIn(min = 54.dp), shape = RoundedCornerShape(22.dp), color = colour, contentColor = on) {
+fun SoftButton(text: String, modifier: Modifier = Modifier, icon: Int? = null, colour: Color = Ink.button, on: Color = Ink.text, onClick: () -> Unit) =
+    Surface(onClick, modifier.semantics { role = Role.Button }.heightIn(min = 54.dp), shape = RoundedCornerShape(22.dp), color = colour, contentColor = on, border = if (colour == Ink.button) BorderStroke(1.dp, Ink.buttonEdge) else null) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.Center, Alignment.CenterVertically) {
-            if (icon != null) { Ic(icon, size = 24.dp); Spacer(Modifier.width(8.dp)) }
+            if (icon != null) { Ic(icon, size = 24.dp.withText()); Spacer(Modifier.width(8.dp)) }
             Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
         }
     }
@@ -52,7 +60,7 @@ fun SoftButton(text: String, modifier: Modifier = Modifier, icon: Int? = null, c
 fun Panel(modifier: Modifier = Modifier, colour: Color = Ink.card, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) =
     Column(modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(colour).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(16.dp), content = content)
 
-@Composable fun Head(text: String, modifier: Modifier = Modifier) = Text(text, modifier.padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+@Composable fun Head(text: String, modifier: Modifier = Modifier, detail: String? = null) = Column(modifier.padding(top = 14.dp)) { Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge); if (detail != null) Quiet(detail) }
 @Composable fun Quiet(text: String, modifier: Modifier = Modifier, colour: Color = Ink.quiet) = Text(text, modifier, colour, style = MaterialTheme.typography.bodyMedium)
 
 @Composable
@@ -78,7 +86,7 @@ fun NoVoice(vm: AppViewModel) {
 
 /** Keeps the clock readable while the page moves under it. */
 @Composable
-fun BoxScope.StatusShade(scroll: ScrollState, colour: Color = Ink.paper) { val on by remember { derivedStateOf { scroll.value > 40 } }; if (on) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(colour.copy(alpha = 0.94f))) }
+fun BoxScope.StatusShade(scroll: ScrollState, colour: Color = Ink.paper) { val on by remember { derivedStateOf { scroll.value > 40 } }; if (on) Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(colour)) }
 
 /** The saved data was damaged. Nothing old is removed until the person decides. */
 @Composable
@@ -99,23 +107,25 @@ fun Context.web(url: String): Boolean = go(Intent(Intent.ACTION_VIEW, Uri.parse(
 
 /** A screen with a back button, a title and room for one more button. */
 @Composable
-fun Page(vm: AppViewModel, title: String, listen: String? = null, colour: Color = Ink.paper, bottom: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+fun Page(vm: AppViewModel, title: String, listen: String? = null, colour: Color = Ink.paper, bottom: (@Composable ColumnScope.() -> Unit)? = null, onBack: () -> Unit = vm::back, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.semantics { paneTitle = title }.fillMaxSize().background(colour).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Row(Modifier.fillMaxWidth().padding(16.dp, 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Round(R.drawable.ic_back, stringResource(R.string.back), onClick = vm::back)
+        val low = crowded(); val wide = Modifier.widthIn(max = 640.dp).align(Alignment.CenterHorizontally)
+        Row(wide.fillMaxWidth().padding(16.dp, if (low) 4.dp else 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Round(R.drawable.ic_back, stringResource(R.string.back), onClick = onBack)
             if (listen != null) Listen(vm, "page:" + vm.stack.last().substringBefore('/'), "$title। $listen")
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp, 4.dp, 16.dp, 28.dp).widthIn(max = 640.dp).align(Alignment.CenterHorizontally), Arrangement.spacedBy(12.dp)) {
+        Column(wide.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp, 4.dp, 16.dp, 28.dp), Arrangement.spacedBy(12.dp)) {
             Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             content()
+            if (bottom != null && low) Column(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp), content = bottom)
         }
-        if (bottom != null) Column(Modifier.fillMaxWidth().padding(16.dp, 8.dp, 16.dp, 12.dp), Arrangement.spacedBy(8.dp), content = bottom)
+        if (bottom != null && !low) Column(wide.fillMaxWidth().padding(16.dp, 8.dp, 16.dp, 12.dp), Arrangement.spacedBy(8.dp), content = bottom)
     }
 }
 
 @Composable
 fun Choice(text: String, chosen: Boolean, modifier: Modifier = Modifier, pic: String? = null, role: Role = Role.RadioButton, onClick: () -> Unit) =
-    Row(modifier.clip(RoundedCornerShape(20.dp)).background(if (chosen) Ink.dark else Ink.card).border(2.dp, if (chosen) Ink.dark else Ink.line, RoundedCornerShape(20.dp))
+    Row(modifier.clip(RoundedCornerShape(20.dp)).background(if (chosen) Ink.dark else Ink.card).border(2.dp, if (chosen) Ink.dark else Ink.edge, RoundedCornerShape(20.dp))
         .selectable(chosen, role = role, onClick = onClick).heightIn(min = 52.dp).padding(14.dp, 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         val on = if (chosen) Color.White else Ink.text
         if (chosen) Ic(R.drawable.ic_check, on, 22.dp)
@@ -148,7 +158,16 @@ fun Field(value: String, onChange: (String) -> Unit, label: String, modifier: Mo
         colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Ink.card, unfocusedContainerColor = Ink.card, errorContainerColor = Ink.card))
 
 /** For a window with a text box. Together with imePadding it stays above the keyboard. */
-val Typing = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false)
+val Typing = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false, dismissOnClickOutside = false)
+
+/** Asks before typed text is thrown away, for both back buttons. */
+@Composable
+fun rememberLeave(vm: AppViewModel, changed: Boolean): () -> Unit {
+    var ask by remember { mutableStateOf(false) }
+    if (ask) Confirm(stringResource(R.string.leave_title), stringResource(R.string.leave_text), stringResource(R.string.leave_yes), { ask = false }) { vm.back() }
+    androidx.activity.compose.BackHandler(changed && !vm.busy) { ask = true }
+    return { if (changed) ask = true else vm.back() }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -160,10 +179,10 @@ fun DateDialog(start: LocalDate?, onClose: () -> Unit, onPick: (LocalDate) -> Un
 }
 
 @Composable
-fun DateRow(label: String, date: LocalDate?, onClear: (() -> Unit)? = null, onPick: (LocalDate) -> Unit) {
+fun DateRow(label: String, date: LocalDate?, onClear: (() -> Unit)? = null, modifier: Modifier = Modifier, onPick: (LocalDate) -> Unit) {
     var open by remember { mutableStateOf(false) }; val say = rememberSay()
     if (open) DateDialog(date, { open = false }, onPick)
-    Surface({ open = true }, Modifier.semantics { role = Role.Button }.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(18.dp), color = Ink.card, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+    Surface({ open = true }, modifier.padding(top = 8.dp).semantics { role = Role.Button }.fillMaxWidth().heightIn(min = 64.dp), shape = RoundedCornerShape(18.dp), color = Ink.card, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
         Row(Modifier.padding(16.dp, 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { Quiet(label); Text(date?.let(say::date) ?: stringResource(R.string.choose_date), style = MaterialTheme.typography.bodyLarge) }
             if (date != null && onClear != null) IconButton(onClear) { Ic(R.drawable.ic_close, label = stringResource(R.string.clear)) } else Ic(R.drawable.ic_calendar, Ink.quiet)
@@ -174,7 +193,7 @@ fun DateRow(label: String, date: LocalDate?, onClear: (() -> Unit)? = null, onPi
 @Composable
 fun Confirm(title: String, text: String, yes: String, onClose: () -> Unit, danger: Boolean = true, onYes: () -> Unit) = AlertDialog(onClose,
     confirmButton = { TextButton({ onClose(); onYes() }) { Text(yes, color = if (danger) Ink.red else Ink.dark) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } },
-    title = { Text(title, style = MaterialTheme.typography.titleLarge) }, text = { Text(text) })
+    title = { Text(title, style = MaterialTheme.typography.titleLarge) }, text = { Text(text, Modifier.verticalScroll(rememberScrollState())) })
 
 fun Modifier.dashed(colour: Color, radius: Dp) = drawBehind {
     val w = 3.dp.toPx()
@@ -193,4 +212,4 @@ fun Link(icon: Int, title: String, detail: String? = null, onClick: () -> Unit) 
     Row(verticalAlignment = Alignment.CenterVertically) { Ic(icon, Ink.dark, 30.dp); Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { Text(title, style = MaterialTheme.typography.titleMedium); if (detail != null) Quiet(detail) }; Ic(R.drawable.ic_next, Ink.quiet) }
 }
 @Composable fun Notice(text: String, colour: Color = Ink.soft("yellow"), icon: Int = R.drawable.ic_info) =
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colour).padding(14.dp), Arrangement.spacedBy(10.dp)) { Ic(icon, Ink.text); Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ink.text) }
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colour).padding(14.dp), Arrangement.spacedBy(10.dp)) { Ic(icon, Ink.text, 24.dp.withText()); Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Ink.text) }

@@ -8,8 +8,8 @@ A free, offline Android app that helps families in Bangladesh keep the papers of
 
 <p>
   <img src="docs/screens/home.webp" width="19%" alt="Home: every property and how many papers are still to add">
-  <img src="docs/screens/add.webp" width="19%" alt="Adding a shop by tapping pictures">
-  <img src="docs/screens/papers.webp" width="19%" alt="The papers of a house, one not added yet">
+  <img src="docs/screens/add.webp" width="19%" alt="Adding land by tapping pictures">
+  <img src="docs/screens/papers.webp" width="19%" alt="The papers of inherited land, two not added yet">
   <img src="docs/screens/term.webp" width="19%" alt="A sale deed explained in simple Bangla">
   <img src="docs/screens/reminders.webp" width="19%" alt="Reminders for land tax and a trade licence">
 </p>
@@ -86,4 +86,4 @@ Claude, an AI model by Anthropic, wrote the code, pictures, texts and research i
 
 ## Licence
 
-The app is free software under the [GNU General Public License, version 3](LICENSE) or later. The fonts, Baloo Da 2 and Hind Siliguri, are under the SIL Open Font License. See [licenses](licenses).
+The app is free software under the [GNU General Public License, version 3](LICENSE) or later. The fonts, Baloo Da 2 and Noto Sans Bengali, are under the SIL Open Font License. See [licenses](licenses).

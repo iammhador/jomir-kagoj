@@ -50,6 +50,9 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     val voice = Voice(application)
 
     val data: StateFlow<Snapshot> = combine(dao.properties(), dao.papers(), dao.attachments(), dao.steps(), dao.reminders()) { a, b, c, d, e -> Snapshot(a, b, c, d, e, true) }
+        // Reading damaged data fails once or twice, until Android has made a new, empty database. Then the start page tells the person.
+        // It never gives up, so papers from a restored backup show up at once.
+        .retryWhen { _, n -> delay(if (n < 5) 300 else 3000); prefs.value.dataDamaged.also { if (it && n >= 5) emit(Snapshot(loaded = true)) } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, Snapshot())
 
     var today by mutableStateOf(LocalDate.now()); private set
@@ -93,7 +96,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
         if (prefs.value.appLock && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt > 30_000) locked = true
         leftAt = 0
         viewModelScope.launch(Dispatchers.Default) { 
-            app.reminders.check(); app.vault.sweepCache()
+            app.reminders.check(); app.vault.sweepCache(); app.backups.retryAuto()
             // With no rows at all, something may be wrong with the data: leave the photos alone.
             try { val ids = dao.attachmentIds().toSet(); if (ids.isNotEmpty() && !prefs.value.dataDamaged) app.vault.sweep(ids) } catch (e: Exception) { }
         }
@@ -162,13 +165,14 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
                 var kept = 0; var bad = false
                 // One bad file must not stop the others.
                 for (u in uris) try {
-                    val (mime, bytes) = app.vault.import(u)
+                    val parts = app.vault.import(u)
                     one.withLock {
-                        val p = row(property, slot, term).copy(state = State.HAVE, updatedAt = System.currentTimeMillis())
-                        val a = Attachment(paperId = p.id, mime = mime)
-                        app.vault.put(a.id, bytes); dao.save(p); dao.save(a)
+                        val now = System.currentTimeMillis(); val p = row(property, slot, term).copy(state = State.HAVE, updatedAt = now)
+                        val new = parts.mapIndexed { i, (mime, _) -> Attachment(paperId = p.id, mime = mime, updatedAt = now + i) } // in order, top to bottom
+                        new.forEachIndexed { i, a -> app.vault.put(a.id, parts[i].second) }; dao.save(p); new.forEach { dao.save(it) }
                     }; kept++
                 } catch (e: FileTooLargeException) { bad = true; message = R.string.error_too_large }
+                catch (e: LockedPdfException) { bad = true; message = R.string.error_locked_pdf }
                 catch (e: Exception) { if (e is CancellationException) throw e; bad = true; message = if (full(e)) R.string.error_storage else R.string.error_photo }
                 catch (e: OutOfMemoryError) { bad = true; message = R.string.error_too_large }
                 if (kept > 0) photoHint = null
@@ -207,7 +211,8 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     // ---- Sharing ----
     fun makePdf(property: String, slots: Set<String>, story: Boolean, lang: String, then: (Uri) -> Unit) = viewModelScope.launch {
         busy = true
-        try { then(withContext(Dispatchers.IO) { PropertyPdf(app).make(property, slots, story, lang) }) }
+        try { val pdf = PropertyPdf(app); then(withContext(Dispatchers.IO) { pdf.make(property, slots, story, lang) }); if (pdf.cut) message = R.string.pdf_cut }
+        catch (e: TooManyPagesException) { message = R.string.pdf_too_big }
         catch (e: Exception) { if (e is CancellationException) throw e; message = if (full(e)) R.string.error_storage else R.string.error_pdf } catch (e: OutOfMemoryError) { message = R.string.pdf_too_big } finally { busy = false }
     }
 

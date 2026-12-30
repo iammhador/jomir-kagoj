@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<rect x="6.8" y="39.4" width="36.4" height="26.6" rx="3.5" fill="#E8502F"/>
+<rect x="4" y="32.4" width="42" height="10.5" rx="2.8" fill="#FF7A58"/>
+<rect x="20.8" y="32.4" width="8.4" height="33.6" rx="0" fill="#FFC22E"/>
+<path d="M25 32.4 C13.8 17 6.8 26.8 25 32.4 C36.2 17 43.2 26.8 25 32.4Z" fill="#FFC22E"/>
+<circle cx="75" cy="50" r="19" fill="#FFC22E"/>
+<circle cx="75" cy="50" r="14.6" fill="#FFD766"/>
+<text x="75" y="58.5" font-size="24.1" font-weight="800" text-anchor="middle" fill="#17302A" font-family="Baloo Da 2, Noto Sans Bengali, sans-serif">৳</text>
+<path d="M36 16 H68 M60 8 L68 16 L60 24 M64 84 H32 M40 76 L32 84 L40 92" fill="none" stroke="#17302A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
