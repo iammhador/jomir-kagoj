@@ -115,7 +115,7 @@ class Vault(private val context: Context) {
             } }
             if (mime == "application/pdf" || temp.inputStream().use { val h = ByteArray(4); it.read(h) == 4 && h.startsWith("%PDF") }) {
                 if (temp.length() > MAX_PDF) throw FileTooLargeException()
-                val pages = try { android.os.ParcelFileDescriptor.open(temp, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> android.graphics.pdf.PdfRenderer(fd).use { it.pageCount } } } catch (e: Exception) { 0 }
+                val pages = try { PdfFile.open(temp) { it.pageCount } } catch (e: Exception) { 0 }
                 if (pages < 1) throw LockedPdfException()
                 return listOf("application/pdf" to temp.readBytes())
             }

@@ -4,7 +4,6 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
-import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -140,7 +139,7 @@ object Pdf {
     /** Android can only draw a PDF from a real file, so an open copy exists for the moment of drawing. */
     fun <T> open(app: App, b: ByteArray, use: (PdfRenderer) -> T): T? {
         val f = File.createTempFile("view", ".pdf", File(app.cacheDir, "shared").apply { mkdirs() })
-        return try { f.writeBytes(b); ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use(use) } }
+        return try { f.writeBytes(b); io.github.iammhador.jomirkagoj.data.PdfFile.open(f, use) }
         catch (e: Exception) { null } catch (e: OutOfMemoryError) { null } finally { f.delete() }
     }
     fun draw(r: PdfRenderer, n: Int, width: Int): Bitmap = r.openPage(n).use { p ->

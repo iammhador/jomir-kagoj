@@ -214,6 +214,17 @@ class DeviceTest {
         val b = Vault.decode(app.vault.import(picture(300, 300, true) { }).single().second, 300)!!
         assertTrue(android.graphics.Color.red(b.getPixel(150, 150)) > 240)
     }
+    /** Android 7 counts a refused PDF wrongly when it cleans up, and the next good PDF then closed the whole app. */
+    @Test fun aGoodPdfOpensAfterBrokenOnes() {
+        val good = File(app.cacheDir, "good-test.pdf"); val bad = File(app.cacheDir, "bad-test.pdf").apply { writeText("%PDF-1.4 nothing") }
+        android.graphics.pdf.PdfDocument().run { val p = startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(50, 50, 1).create()); finishPage(p); good.outputStream().use(::writeTo); close() }
+        repeat(3) {
+            repeat(2) { try { app.vault.import(Uri.fromFile(bad)); fail("broken PDF taken in") } catch (e: LockedPdfException) { } }
+            System.gc(); System.runFinalization(); Thread.sleep(200); System.gc(); System.runFinalization()
+            repeat(2) { assertEquals("application/pdf", app.vault.import(Uri.fromFile(good)).single().first) }
+        }
+        good.delete(); bad.delete()
+    }
     @Test fun aBrokenPdfIsNotTakenIn() {
         val f = File(app.cacheDir, "bad.pdf"); f.writeText("%PDF-1.4 this is not one")
         try { app.vault.import(Uri.fromFile(f)); fail() } catch (e: LockedPdfException) { }
