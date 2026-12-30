@@ -16,6 +16,15 @@ A free, offline Android app that helps families in Bangladesh keep the papers of
 
 The names and papers in these pictures are invented.
 
+## Download
+
+**[Get the test app (APK)](https://github.com/iammhador/jomir-kagoj/releases)**: open the newest release and download its `.apk` file. It needs Android 7 or newer.
+
+- It is for trying out. Use sample papers, and do not keep your only copy of a paper in it.
+- Your phone may ask you to allow an app from outside the store.
+- A newer test version installs over the older one and keeps your papers.
+- The final app will be a separate app. Your papers move to it with a backup.
+
 ## বাংলায়
 
 জমি, বাড়ি, ফ্ল্যাট আর দোকানের কাগজ এক জায়গায় রাখার একটি ফ্রি অ্যাপ।
@@ -25,15 +34,17 @@ The names and papers in these pictures are invented.
 - খাজনা বা দলিল নিবন্ধনের শেষ তারিখ মনে করিয়ে দেয়।
 - ইন্টারনেট, অ্যাকাউন্ট বা বিজ্ঞাপন নেই। আপনি নিজে না পাঠালে বা বাইরে ব্যাকআপ না রাখলে, কিছু ফোনের বাইরে যায় না।
 
+**পরীক্ষার অ্যাপ:** [এখান থেকে](https://github.com/iammhador/jomir-kagoj/releases) সবচেয়ে নতুন `.apk` ফাইলটি নামান। অ্যান্ড্রয়েড ৭ বা তার নতুন ফোনে চলে। এটি শুধু পরীক্ষা করে দেখার জন্য, তাই আসল কাগজের একমাত্র কপি এখানে রাখবেন না। অ্যাপের তথ্য এখনও কোনো আইনজীবী দেখে দেননি।
+
 ## What it does
 
 - **Asks two simple questions** (what is it, and how did you get it) and shows the papers that kind of property usually needs.
 - **Keeps photos and PDFs** of each paper, encrypted, with a note of where the original is.
-- **Explains 66 land terms** in everyday Bangla and English, with a source and a date for each.
+- **Explains 66 land terms** in everyday Bangla and English, each with its own drawing, a source and a date.
 - **Reminds you** of dates such as land tax and deed registration.
 - **Records the property's story**: who had it first, and how it came to your family.
 - **Makes one PDF** of the papers you choose, to print or send to family.
-- **Backs up** to your own cloud or another phone, in one file locked with your password.
+- **Backs up** to your own cloud or another phone, in one file locked with your password. Two phones can be joined: the same paper from both becomes one, with all its photos.
 - **Easy mode** with four big pictures, and a Listen button that reads the screen aloud when the phone has an offline voice.
 
 ## What it never does
@@ -62,6 +73,8 @@ You need JDK 17 or newer and the Android SDK with platform 37.1. The app runs on
 ```
 
 The connected tests delete the app's data on that device.
+
+Version 0.1.1 passes all of these tests on Android 7 and Android 16 emulators. Its screens were also looked at on small, normal and tablet sizes, sideways, and with text at 200%. It has not been tested on real phones yet.
 
 ## Where things are
 
